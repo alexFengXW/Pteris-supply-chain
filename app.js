@@ -225,14 +225,16 @@
       }
       return true;
     }).sort(function (a, b) {
-      return (scoreTotal(b) - scoreTotal(a)) || a.name.localeCompare(b.name);
+      // 短名单优先：观察名单只在「只看观察名单」或单独筛选时才会靠前
+      var wa = a.watchlist ? 1 : 0, wb = b.watchlist ? 1 : 0;
+      return (wa - wb) || (scoreTotal(b) - scoreTotal(a)) || a.name.localeCompare(b.name);
     });
   }
 
   function renderTable() {
     var rows = filtered(), body = $("#sc-body"), cnt = $("#sc-count");
     var total = INTEL.supplier_links.length;
-    if (cnt) cnt.innerHTML = "显示 <b>" + rows.length + "</b> / " + total + " 家 · 按「垂直度 + 工序完整度」总分排序";
+    if (cnt) cnt.innerHTML = "显示 <b>" + rows.length + "</b> / " + total + " 家 · 短名单优先，同组内按两道门槛总分排序（A：垂直度 + 工序；B：live airport + BHS 实绩）";
     $$("[data-kpi-total]").forEach(function (el) { el.textContent = total; });
     if (!rows.length) {
       body.innerHTML = '<tr><td colspan="8" class="sc-empty">没有符合条件的供应商，试试放宽筛选</td></tr>';
@@ -317,8 +319,10 @@
     html.push('<div class="dlg-meta"><span>总部：' + esc(loc(r)) + "</span><span>成立：" + num(r.founded_year) +
       "</span><span>员工：" + num(r.employees) + "</span><span>厂房：" +
       (r.facility_sqft ? Number(r.facility_sqft).toLocaleString() + " sq ft" : "未披露") + "</span></div>");
-    html.push('<div class="scores"><div class="score-pill"><b>' + num(r.score_vertical) + "</b><span>行业垂直度</span></div>" +
-      '<div class="score-pill"><b>' + num(r.score_process) + "</b><span>工序完整度</span></div></div>");
+    var lab = r.vendor_category === "installer"
+      ? ["live airport 经验", "BHS 实绩"] : ["行业垂直度", "工序完整度"];
+    html.push('<div class="scores"><div class="score-pill"><b>' + num(r.score_vertical) + "</b><span>" + lab[0] + "</span></div>" +
+      '<div class="score-pill"><b>' + num(r.score_process) + "</b><span>" + lab[1] + "</span></div></div>");
     html.push('<div class="dlg-sec"><h4>五段式信息卡</h4><dl class="info5">');
     html.push("<dt>业主 / 客户</dt><dd>" + esc(dash(r.bhs_customers)) + "</dd>");
     html.push("<dt>供应商 / 承包方</dt><dd><b>" + esc(r.name) + "</b> — " + esc(dash(r.role)) + "</dd>");
