@@ -82,11 +82,13 @@
     links.forEach(function (r) { if (r.state && r.state !== "未披露") states[r.state] = 1; });
     var box = $("#kpis");
     if (!box) return;
+    var watch = links.filter(function (r) { return r.watchlist; });
     box.innerHTML = [
       [String(links.length), "家候选供应商"],
       [String(fab.length), "品类 A · 钣金加工商"],
       [String(ins.length), "品类 B · 安装承包商"],
-      [String(ok.length), "已核实（可入短名单）"],
+      [String(ok.length), "已核实 · 可入短名单"],
+      [String(watch.length), "观察名单（出局保留）"],
       [String(Object.keys(states).length), "个州 / 覆盖州数"]
     ].map(function (k, i) {
       var cls = i === 3 ? "kpi accent" : (i === 4 ? "kpi warn" : "kpi");

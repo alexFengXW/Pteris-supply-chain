@@ -1,0 +1,778 @@
+{
+ "SL002": [
+  {
+   "url": "https://www.thomasnet.com/suppliers/georgia/all-cities/metal-fabricating-50550409",
+   "status": 403,
+   "bytes": 773,
+   "chars": 57,
+   "file": "SL002/01.txt",
+   "title": "thomasnet.com",
+   "blocked": true,
+   "sha1": "e6cd5bc4547e"
+  },
+  {
+   "url": "https://www.starflexfab.com/",
+   "status": 403,
+   "bytes": 5310,
+   "chars": 16,
+   "file": "SL002/02.txt",
+   "title": "Just a moment...",
+   "blocked": true,
+   "sha1": "5db71b8d5fce"
+  },
+  {
+   "url": "https://www.starflexfab.com/about/",
+   "status": 403,
+   "bytes": 5336,
+   "chars": 16,
+   "file": "SL002/03.txt",
+   "title": "Just a moment...",
+   "blocked": true,
+   "sha1": "eec90888a688"
+  },
+  {
+   "url": "https://www.starflexfab.com/industries/",
+   "status": 403,
+   "bytes": 5356,
+   "chars": 16,
+   "file": "SL002/04.txt",
+   "title": "Just a moment...",
+   "blocked": true,
+   "sha1": "b653a087e149"
+  }
+ ],
+ "SL003": [
+  {
+   "url": "http://accufab-ga.com/",
+   "status": 200,
+   "bytes": 15011,
+   "chars": 3240,
+   "file": "SL003/01.txt",
+   "title": "Accufab - Full Service Precision Sheet Metal Fabrication Company",
+   "blocked": false,
+   "sha1": "84b14754219e"
+  },
+  {
+   "url": "https://www.thomasnet.com/suppliers/georgia/all-cities/metal-fabricating-50550409",
+   "status": 403,
+   "bytes": 773,
+   "chars": 57,
+   "file": "SL003/02.txt",
+   "title": "thomasnet.com",
+   "blocked": true,
+   "sha1": "6f726e987b69"
+  },
+  {
+   "url": "http://accufab-ga.com/contact.html",
+   "status": 200,
+   "bytes": 12883,
+   "chars": 1465,
+   "file": "SL003/03.txt",
+   "title": "Accufab - Contact Sales",
+   "blocked": false,
+   "sha1": "21f6e46dda4d"
+  },
+  {
+   "url": "http://accufab-ga.com/contact_us.php",
+   "status": 200,
+   "bytes": 7960,
+   "chars": 354,
+   "file": "SL003/04.txt",
+   "title": "contact_us",
+   "blocked": false,
+   "sha1": "3d74e13d6222"
+  }
+ ],
+ "SL004": [
+  {
+   "url": "https://www.wmkelley.com/",
+   "status": 403,
+   "bytes": 5318,
+   "chars": 16,
+   "file": "SL004/01.txt",
+   "title": "Just a moment...",
+   "blocked": true,
+   "sha1": "9f47958a1b26"
+  },
+  {
+   "url": "https://prospeo.io/c/w-m-kelley",
+   "status": 200,
+   "bytes": 118498,
+   "chars": 4276,
+   "file": "SL004/02.txt",
+   "title": "W. M. Kelley Overview, Address & Contact",
+   "blocked": false,
+   "sha1": "059331165e5f"
+  },
+  {
+   "url": "https://www.leadiq.com/c/w-m-kelley/64518c75be10691471a13fa3/employee-directory",
+   "status": 200,
+   "bytes": 99976,
+   "chars": 4867,
+   "file": "SL004/03.txt",
+   "title": "W. M. Kelley Employee Directory, Headcount & Staff | LeadIQ",
+   "blocked": false,
+   "sha1": "0578efb31042"
+  },
+  {
+   "url": "https://www.globalspec.com/Supplier/profile/WMKelley",
+   "status": 403,
+   "bytes": 38699,
+   "chars": 384,
+   "file": "SL004/04.txt",
+   "title": "GlobalSpec",
+   "blocked": true,
+   "sha1": "ef6984730054"
+  },
+  {
+   "url": "https://prospeo.io/company-search",
+   "status": 200,
+   "bytes": 358924,
+   "chars": 12901,
+   "file": "SL004/05.txt",
+   "title": "Company Search - Find Business Contacts | Prospeo",
+   "blocked": false,
+   "sha1": "7533ffa6f05e"
+  },
+  {
+   "url": "https://prospeo.io/tech-customers-and-users",
+   "status": 200,
+   "bytes": 223292,
+   "chars": 8060,
+   "file": "SL004/06.txt",
+   "title": "Find Customers & Users of Any Technology | Prospeo",
+   "blocked": false,
+   "sha1": "3f604e3683b1"
+  },
+  {
+   "url": "https://prospeo.io/terms-of-service",
+   "status": 200,
+   "bytes": 72799,
+   "chars": 26,
+   "file": "SL004/07.txt",
+   "title": "Terms of Service | Prospeo",
+   "blocked": false,
+   "sha1": "813d1026d7f6"
+  }
+ ],
+ "SL012": [
+  {
+   "url": "https://www.ccmich.com/",
+   "status": 200,
+   "bytes": 225404,
+   "chars": 3555,
+   "file": "SL012/01.txt",
+   "title": "Conveyor Concepts of MI - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "8e296d04ec26"
+  },
+  {
+   "url": "https://www.ccmich.com/equipment/",
+   "status": 200,
+   "bytes": 216948,
+   "chars": 3658,
+   "file": "SL012/02.txt",
+   "title": "Equipment - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "5c80dd51c614"
+  },
+  {
+   "url": "https://www.ccmich.com/equipment/specialty-equipment/",
+   "status": 200,
+   "bytes": 237158,
+   "chars": 2806,
+   "file": "SL012/03.txt",
+   "title": "Specialty Equipment - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "797ecf8fd743"
+  },
+  {
+   "url": "https://www.ccmich.com/about/",
+   "status": 200,
+   "bytes": 218969,
+   "chars": 3771,
+   "file": "SL012/04.txt",
+   "title": "About - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "64b2ffadb531"
+  },
+  {
+   "url": "https://www.ccmich.com/contact/",
+   "status": 200,
+   "bytes": 214911,
+   "chars": 2722,
+   "file": "SL012/05.txt",
+   "title": "Contact - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "bd4075203311"
+  },
+  {
+   "url": "https://www.ccmich.com/equipment/belt-conveyors/",
+   "status": 200,
+   "bytes": 233816,
+   "chars": 2954,
+   "file": "SL012/06.txt",
+   "title": "Belt Conveyors - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "5681d4cc5e1b"
+  },
+  {
+   "url": "https://www.ccmich.com/equipment/chain-conveyors/",
+   "status": 200,
+   "bytes": 231511,
+   "chars": 3107,
+   "file": "SL012/07.txt",
+   "title": "Chain Conveyors - Conveyor Concepts of Michigan",
+   "blocked": false,
+   "sha1": "85519877331a"
+  }
+ ],
+ "SL013": [
+  {
+   "url": "https://edgefab.com/",
+   "status": 200,
+   "bytes": 57259,
+   "chars": 2471,
+   "file": "SL013/01.txt",
+   "title": "Home Page - On the Edge",
+   "blocked": false,
+   "sha1": "b75170103792"
+  },
+  {
+   "url": "https://edgefab.com/services/",
+   "status": 200,
+   "bytes": 40123,
+   "chars": 961,
+   "file": "SL013/02.txt",
+   "title": "Services - On the Edge",
+   "blocked": false,
+   "sha1": "f3a3e3b6bbe9"
+  },
+  {
+   "url": "https://edgefab.com/contact/",
+   "status": 200,
+   "bytes": 43039,
+   "chars": 740,
+   "file": "SL013/03.txt",
+   "title": "Contact - On the Edge",
+   "blocked": false,
+   "sha1": "f3ece2edcbb7"
+  },
+  {
+   "url": "https://edgefab.com/services/laser-cutting/",
+   "status": 200,
+   "bytes": 45047,
+   "chars": 1129,
+   "file": "SL013/04.txt",
+   "title": "Laser Cutting - On the Edge",
+   "blocked": false,
+   "sha1": "8aaa5aa00acf"
+  },
+  {
+   "url": "https://edgefab.com/services/cnc-bending/",
+   "status": 200,
+   "bytes": 39888,
+   "chars": 862,
+   "file": "SL013/05.txt",
+   "title": "CNC Bending - On the Edge",
+   "blocked": false,
+   "sha1": "4e429828e87b"
+  },
+  {
+   "url": "https://edgefab.com/services/fastener-insertion/",
+   "status": 200,
+   "bytes": 38924,
+   "chars": 893,
+   "file": "SL013/06.txt",
+   "title": "Fastener Insertion - On the Edge",
+   "blocked": false,
+   "sha1": "5296dccdccef"
+  },
+  {
+   "url": "https://edgefab.com/services/welding/",
+   "status": 200,
+   "bytes": 39796,
+   "chars": 785,
+   "file": "SL013/07.txt",
+   "title": "Welding - On the Edge",
+   "blocked": false,
+   "sha1": "6f8e3e7fd759"
+  }
+ ],
+ "SL014": [
+  {
+   "url": "https://kottcampsheetmetal.com/",
+   "status": 200,
+   "bytes": 93107,
+   "chars": 2792,
+   "file": "SL014/01.txt",
+   "title": "Sheet Metal Fabrication in York, PA | Kottcamp Sheet Metal",
+   "blocked": false,
+   "sha1": "85fdba3735c6"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/services/consulting-installation-support/",
+   "status": 200,
+   "bytes": 179393,
+   "chars": 3920,
+   "file": "SL014/02.txt",
+   "title": "Consulting & Installation Support | Kottcamp Sheet Metal",
+   "blocked": false,
+   "sha1": "1bbec36c6b3b"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/services/industrial-line-improvements-loss-prevention/",
+   "status": 200,
+   "bytes": 176379,
+   "chars": 3990,
+   "file": "SL014/03.txt",
+   "title": "Industrial Line Improvements & Loss Prevention",
+   "blocked": false,
+   "sha1": "b0546d555aac"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/services/certified-welding/",
+   "status": 200,
+   "bytes": 158653,
+   "chars": 3772,
+   "file": "SL014/04.txt",
+   "title": "Certified Welding in York, PA | Kottcamp Sheet Metal",
+   "blocked": false,
+   "sha1": "cfdf5c018043"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/about/",
+   "status": 200,
+   "bytes": 89824,
+   "chars": 3406,
+   "file": "SL014/05.txt",
+   "title": "About Kottcamp Sheet Metal | 3rd-Gen Union Fabrication Shop",
+   "blocked": false,
+   "sha1": "7e094da8bfc5"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/services/",
+   "status": 200,
+   "bytes": 99770,
+   "chars": 3738,
+   "file": "SL014/06.txt",
+   "title": "Sheet Metal Fabrication Services | Custom Metalwork York PA",
+   "blocked": false,
+   "sha1": "fd408e52f8ff"
+  },
+  {
+   "url": "https://kottcampsheetmetal.com/capabilities/",
+   "status": 200,
+   "bytes": 98948,
+   "chars": 3208,
+   "file": "SL014/07.txt",
+   "title": "Metal Fabrication Services & Capabilities | Kottcamp Sheet Metal",
+   "blocked": false,
+   "sha1": "bfab0db631e2"
+  }
+ ],
+ "SL015": [
+  {
+   "url": "https://www.huimfg.com/",
+   "status": 200,
+   "bytes": 99598,
+   "chars": 6462,
+   "file": "SL015/01.txt",
+   "title": "ISO Certified Industrial Sheet Metal Fabrication | HUI Mfg.",
+   "blocked": false,
+   "sha1": "f73ea7752341"
+  },
+  {
+   "url": "https://www.huimfg.com/equipment-and-capabilities",
+   "status": 200,
+   "bytes": 92376,
+   "chars": 6329,
+   "file": "SL015/02.txt",
+   "title": "Equipment and Capabilities",
+   "blocked": false,
+   "sha1": "14603ef8a321"
+  },
+  {
+   "url": "https://www.huimfg.com/equipment-and-capabilities",
+   "status": 200,
+   "bytes": 92376,
+   "chars": 6329,
+   "file": "SL015/03.txt",
+   "title": "Equipment and Capabilities",
+   "blocked": false,
+   "sha1": "14603ef8a321"
+  },
+  {
+   "url": "https://www.huimfg.com/solutions/quality",
+   "status": 200,
+   "bytes": 57384,
+   "chars": 3089,
+   "file": "SL015/04.txt",
+   "title": "Quality Control | HUI Manufacturing",
+   "blocked": false,
+   "sha1": "2c8a016444ee"
+  },
+  {
+   "url": "https://www.huimfg.com/about",
+   "status": 200,
+   "bytes": 88670,
+   "chars": 6259,
+   "file": "SL015/05.txt",
+   "title": "About HUI Manufacturing | Wisconsin Contract Manufacturer",
+   "blocked": false,
+   "sha1": "359e7a512ba0"
+  },
+  {
+   "url": "https://www.huimfg.com/contact",
+   "status": 200,
+   "bytes": 53658,
+   "chars": 2217,
+   "file": "SL015/06.txt",
+   "title": "Contact | HUI Manufacturing",
+   "blocked": false,
+   "sha1": "9b7a26b98213"
+  },
+  {
+   "url": "https://www.huimfg.com/contact",
+   "status": 200,
+   "bytes": 53658,
+   "chars": 2217,
+   "file": "SL015/07.txt",
+   "title": "Contact | HUI Manufacturing",
+   "blocked": false,
+   "sha1": "9b7a26b98213"
+  }
+ ],
+ "SL016": [
+  {
+   "url": "https://www.vegascustomfab.com/",
+   "status": 200,
+   "bytes": 88177,
+   "chars": 2084,
+   "file": "SL016/01.txt",
+   "title": "Vegas Custom Fabrication – Custom Press Brake Services – Las Vegas",
+   "blocked": false,
+   "sha1": "f62e3cfe306e"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/about-vegas-custom-fab/",
+   "status": 200,
+   "bytes": 92385,
+   "chars": 1104,
+   "file": "SL016/02.txt",
+   "title": "ABOUT VEGAS CUSTOM FAB – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "194676864ac1"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/services-we-offer/",
+   "status": 200,
+   "bytes": 87523,
+   "chars": 1405,
+   "file": "SL016/03.txt",
+   "title": "SERVICES WE OFFER – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "43e162a23faa"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/contact-vegas-custom-fab/",
+   "status": 200,
+   "bytes": 96585,
+   "chars": 542,
+   "file": "SL016/04.txt",
+   "title": "CONTACT VEGAS CUSTOM FAB – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "8f9001af127e"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/about-vegas-custom-fab/",
+   "status": 200,
+   "bytes": 92385,
+   "chars": 1104,
+   "file": "SL016/05.txt",
+   "title": "ABOUT VEGAS CUSTOM FAB – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "2e75cb11bf08"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/contact-vegas-custom-fab/copyright-policy-for-this-website/",
+   "status": 200,
+   "bytes": 86799,
+   "chars": 1168,
+   "file": "SL016/06.txt",
+   "title": "COPYRIGHT POLICY FOR THIS WEBSITE – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "ae4f22c63af2"
+  },
+  {
+   "url": "https://www.vegascustomfab.com/contact-vegas-custom-fab/privacy-policy-for-this-website/",
+   "status": 200,
+   "bytes": 87736,
+   "chars": 1834,
+   "file": "SL016/07.txt",
+   "title": "PRIVACY POLICY FOR THIS WEBSITE – Vegas Custom Fabrication",
+   "blocked": false,
+   "sha1": "7e02ea066e34"
+  }
+ ],
+ "SL106": [
+  {
+   "url": "https://www.nkcusa.com/services/installation/",
+   "status": 200,
+   "bytes": 96872,
+   "chars": 4307,
+   "file": "SL106/01.txt",
+   "title": "NKC Installation – NKC America",
+   "blocked": false,
+   "sha1": "8f657fe7dbce"
+  },
+  {
+   "url": "https://www.nkcusa.com/about-us/",
+   "status": 200,
+   "bytes": 97858,
+   "chars": 2298,
+   "file": "SL106/02.txt",
+   "title": "About Us – NKC America",
+   "blocked": false,
+   "sha1": "6cb50be92388"
+  },
+  {
+   "url": "https://www.nkcusa.com/",
+   "status": 200,
+   "bytes": 122763,
+   "chars": 3811,
+   "file": "SL106/03.txt",
+   "title": "NKC America – NKC America",
+   "blocked": false,
+   "sha1": "09f901fa5500"
+  },
+  {
+   "url": "https://www.nkcusa.com/services/installation/",
+   "status": 200,
+   "bytes": 96872,
+   "chars": 4307,
+   "file": "SL106/04.txt",
+   "title": "NKC Installation – NKC America",
+   "blocked": false,
+   "sha1": "8f657fe7dbce"
+  },
+  {
+   "url": "https://www.nkcusa.com/services/",
+   "status": 200,
+   "bytes": 92600,
+   "chars": 985,
+   "file": "SL106/05.txt",
+   "title": "Services – NKC America",
+   "blocked": false,
+   "sha1": "4157b895bcfb"
+  },
+  {
+   "url": "https://www.nkcusa.com/contact/",
+   "status": 200,
+   "bytes": 94760,
+   "chars": 988,
+   "file": "SL106/06.txt",
+   "title": "Contact – NKC America",
+   "blocked": false,
+   "sha1": "29e79e5cf0d4"
+  }
+ ],
+ "SL107": [
+  {
+   "url": "https://www.wyco.biz/",
+   "status": 200,
+   "bytes": 860286,
+   "chars": 1047,
+   "file": "SL107/01.txt",
+   "title": "WyCo Home | Conveyor | United States | www.wyco.biz",
+   "blocked": false,
+   "sha1": "518a4d93afb9"
+  },
+  {
+   "url": "https://www.wyco.biz/services",
+   "status": 200,
+   "bytes": 608896,
+   "chars": 3514,
+   "file": "SL107/02.txt",
+   "title": "SERVICES | United States | www.wyco.biz",
+   "blocked": false,
+   "sha1": "9f38ffe1fe20"
+  },
+  {
+   "url": "https://www.wyco.biz/contact-us",
+   "status": 200,
+   "bytes": 602500,
+   "chars": 858,
+   "file": "SL107/03.txt",
+   "title": "WyCo CONTACT US | United States | www.wyco.biz",
+   "blocked": false,
+   "sha1": "e5d3ebb0e465"
+  }
+ ],
+ "SL108": [
+  {
+   "url": "https://www.conveyorsystemsllc.com/",
+   "status": 200,
+   "bytes": 540873,
+   "chars": 961,
+   "file": "SL108/01.txt",
+   "title": "Home | Conveyor Systems",
+   "blocked": false,
+   "sha1": "989163cef2b1"
+  },
+  {
+   "url": "https://www.conveyorsystemsllc.com/faqs",
+   "status": 200,
+   "bytes": 543314,
+   "chars": 1823,
+   "file": "SL108/02.txt",
+   "title": "FAQs | Conveyor Systems",
+   "blocked": false,
+   "sha1": "19662369f6dd"
+  },
+  {
+   "url": "https://www.conveyorsystemsllc.com/safety",
+   "status": 200,
+   "bytes": 538043,
+   "chars": 1777,
+   "file": "SL108/03.txt",
+   "title": "Safety | Conveyor Systems",
+   "blocked": false,
+   "sha1": "a8f296fd3c77"
+  },
+  {
+   "url": "https://www.conveyorsystemsllc.com/mission-vision",
+   "status": 200,
+   "bytes": 545613,
+   "chars": 1322,
+   "file": "SL108/04.txt",
+   "title": "Mission & Vision | Conveyor Systems",
+   "blocked": false,
+   "sha1": "8264cc9fc500"
+  }
+ ],
+ "SL110": [
+  {
+   "url": "https://www.daifuku.com/us/solution/list/baggagehandling/",
+   "status": 200,
+   "bytes": 76693,
+   "chars": 11222,
+   "file": "SL110/01.txt",
+   "title": "Baggage Handling Systems | North America Solutions | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "979c7fd3a5bc"
+  },
+  {
+   "url": "https://www.daifuku.com/us/solution/customerservice/",
+   "status": 200,
+   "bytes": 62194,
+   "chars": 6130,
+   "file": "SL110/02.txt",
+   "title": "Customer Service | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "7810a0193e0e"
+  },
+  {
+   "url": "https://www.daifuku.com/us/solution/customerservice/amus/",
+   "status": 200,
+   "bytes": 61352,
+   "chars": 6091,
+   "file": "SL110/03.txt",
+   "title": "Daifuku Automotive America Customer Service | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "2197fb5c7f78"
+  },
+  {
+   "url": "https://www.daifuku.com/us/solution/customerservice/apus/",
+   "status": 200,
+   "bytes": 61072,
+   "chars": 5854,
+   "file": "SL110/04.txt",
+   "title": "Daifuku Airport America Customer Service | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "8fda5424a998"
+  },
+  {
+   "url": "https://www.daifuku.com/us/solution/customerservice/apus/otherservices/",
+   "status": 200,
+   "bytes": 68668,
+   "chars": 10291,
+   "file": "SL110/05.txt",
+   "title": "Other Services | Customer Service | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "c3aa710e6cef"
+  },
+  {
+   "url": "https://www.daifuku.com/us/solution/customerservice/apus/bulletins/",
+   "status": 200,
+   "bytes": 64909,
+   "chars": 5992,
+   "file": "SL110/06.txt",
+   "title": "Service Bulletins | Customer Service | Solutions | DAIFUKU",
+   "blocked": false,
+   "sha1": "607613eedcd4"
+  }
+ ],
+ "SL112": [
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/airport-operations-maintenance-and-services/baggage-operations-monitoring-maintenance",
+   "status": 200,
+   "bytes": 78865,
+   "chars": 9317,
+   "file": "SL112/01.txt",
+   "title": "Airport BHS Management Solutions - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "7396d9af73e8"
+  },
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/airport-operations-maintenance-and-services/facilities-operations-monitoring-and-maintenance",
+   "status": 200,
+   "bytes": 76606,
+   "chars": 8414,
+   "file": "SL112/02.txt",
+   "title": "Airport Operations & Maintenance Services - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "caed819ecbba"
+  },
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/ground-support-equipment",
+   "status": 200,
+   "bytes": 76103,
+   "chars": 5457,
+   "file": "SL112/03.txt",
+   "title": "Comprehensive Ground Support Equipment Solutions - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "29d000dc6841"
+  },
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/ground-support-equipment/electric-gse",
+   "status": 200,
+   "bytes": 84764,
+   "chars": 10620,
+   "file": "SL112/04.txt",
+   "title": "Innovative Electric Ground Support Equipment - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "16a11c091095"
+  },
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/airport-operations-maintenance-and-services/facilities-operations-monitoring-and-maintenance",
+   "status": 200,
+   "bytes": 76606,
+   "chars": 8414,
+   "file": "SL112/05.txt",
+   "title": "Airport Operations & Maintenance Services - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "caed819ecbba"
+  },
+  {
+   "url": "https://oshkoshaerotech.com/products-and-services/ground-support-equipment",
+   "status": 200,
+   "bytes": 76103,
+   "chars": 5457,
+   "file": "SL112/06.txt",
+   "title": "Comprehensive Ground Support Equipment Solutions - Oshkosh AeroTech",
+   "blocked": false,
+   "sha1": "29d000dc6841"
+  }
+ ]
+}

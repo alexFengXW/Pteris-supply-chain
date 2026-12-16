@@ -199,6 +199,9 @@
  "points": [
   {
    "name": "IPC Lydon",
+   "names": [
+    "IPC Lydon"
+   ],
    "x": 942.9,
    "y": 173.3,
    "city": "Avon, MA",
@@ -211,12 +214,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "IPC Lydon"
-   ]
+   "kind": "ok"
   },
   {
    "name": "HUI Manufacturing, Inc.",
+   "names": [
+    "HUI Manufacturing, Inc."
+   ],
    "x": 646.5,
    "y": 182.0,
    "city": "Kiel, WI",
@@ -229,12 +233,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "HUI Manufacturing, Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "CT Conveyor, LLC",
+   "names": [
+    "CT Conveyor, LLC"
+   ],
    "x": 913.2,
    "y": 192.3,
    "city": "Bristol, CT",
@@ -247,12 +252,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "CT Conveyor, LLC"
-   ]
+   "kind": "ok"
   },
   {
    "name": "Mac Metal Products of Wisconsin Inc.",
+   "names": [
+    "Mac Metal Products of Wisconsin Inc."
+   ],
    "x": 646.6,
    "y": 198.4,
    "city": "Germantown, WI",
@@ -265,12 +271,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Mac Metal Products of Wisconsin Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "Conveyor Concepts of Michigan, LLC",
+   "names": [
+    "Conveyor Concepts of Michigan, LLC"
+   ],
    "x": 684.3,
    "y": 198.8,
    "city": "Coopersville, MI",
@@ -283,12 +290,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Conveyor Concepts of Michigan, LLC"
-   ]
+   "kind": "todo"
   },
   {
    "name": "American Metal Fab, Inc.",
+   "names": [
+    "American Metal Fab, Inc."
+   ],
    "x": 692.4,
    "y": 224.9,
    "city": "Three Rivers, MI",
@@ -301,12 +309,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "American Metal Fab, Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "Richards Sheet Metal, Inc.",
+   "names": [
+    "Richards Sheet Metal, Inc."
+   ],
    "x": 228.5,
    "y": 228.3,
    "city": "Ogden, UT",
@@ -319,12 +328,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Richards Sheet Metal, Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "Turner Paschen Aviation Partners (Turner Construction Company 牵头 JV)",
+   "names": [
+    "Turner Paschen Aviation Partners (Turner Construction Company 牵头 JV)"
+   ],
    "x": 657.7,
    "y": 229.9,
    "city": "Chicago, IL",
@@ -337,12 +347,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Turner Paschen Aviation Partners (Turner Construction Company 牵头 JV)"
-   ]
+   "kind": "todo"
   },
   {
    "name": "MetalFab Group",
+   "names": [
+    "MetalFab Group"
+   ],
    "x": 769.7,
    "y": 231.7,
    "city": "Streetsboro, OH",
@@ -355,12 +366,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "MetalFab Group"
-   ]
+   "kind": "ok"
   },
   {
    "name": "On The Edge Fabrication, LLC",
+   "names": [
+    "On The Edge Fabrication, LLC"
+   ],
    "x": 803.3,
    "y": 236.4,
    "city": "Kittanning, PA",
@@ -373,12 +385,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "On The Edge Fabrication, LLC"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Five Star Airport Alliance",
+   "names": [
+    "Five Star Airport Alliance"
+   ],
    "x": 228.1,
    "y": 239.5,
    "city": "Salt Lake City, UT",
@@ -391,12 +404,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Five Star Airport Alliance"
-   ]
+   "kind": "ok"
   },
   {
    "name": "Kottcamp Sheet Metal, Inc.",
+   "names": [
+    "Kottcamp Sheet Metal, Inc."
+   ],
    "x": 856.5,
    "y": 247.2,
    "city": "York, PA",
@@ -409,12 +423,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Kottcamp Sheet Metal, Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "Valco Industries, Inc.",
+   "names": [
+    "Valco Industries, Inc."
+   ],
    "x": 730.4,
    "y": 269.1,
    "city": "Springfield, OH",
@@ -427,12 +442,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Valco Industries, Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "W. M. Kelley Company, Inc.",
+   "names": [
+    "W. M. Kelley Company, Inc."
+   ],
    "x": 698.5,
    "y": 312.5,
    "city": "New Albany, IN",
@@ -445,12 +461,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "W. M. Kelley Company, Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "G&S Airport Conveyor",
+   "names": [
+    "G&S Airport Conveyor"
+   ],
    "x": 485.9,
    "y": 336.8,
    "city": "Wichita, KS",
@@ -463,12 +480,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "G&S Airport Conveyor"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Vegas Custom Fabrication (A & N Fabrication)",
+   "names": [
+    "Vegas Custom Fabrication (A & N Fabrication)"
+   ],
    "x": 149.0,
    "y": 336.9,
    "city": "Las Vegas, NV",
@@ -481,12 +499,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Vegas Custom Fabrication (A & N Fabrication)"
-   ]
+   "kind": "todo"
   },
   {
    "name": "Conveyor Systems, Inc.",
+   "names": [
+    "Conveyor Systems, Inc."
+   ],
    "x": 683.0,
    "y": 357.0,
    "city": "Springfield, TN",
@@ -499,12 +518,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Conveyor Systems, Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "Cupples' J&J Company Inc.",
+   "names": [
+    "Cupples' J&J Company Inc."
+   ],
    "x": 648.3,
    "y": 381.5,
    "city": "Jackson, TN",
@@ -517,12 +537,14 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Cupples' J&J Company Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "孟菲斯 · 2 家",
+   "names": [
+    "Diversified Conveyors International, LLC",
+    "NKC Conveyor Installation Co. (NKC of America, Inc.)"
+   ],
    "x": 625.4,
    "y": 394.3,
    "city": "Memphis, TN",
@@ -535,13 +557,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Diversified Conveyors International, LLC",
-    "NKC Conveyor Installation Co. (NKC of America, Inc.)"
-   ]
+   "kind": "ok"
   },
   {
    "name": "Accufab Inc.",
+   "names": [
+    "Accufab Inc."
+   ],
    "x": 741.6,
    "y": 406.1,
    "city": "Cumming, GA",
@@ -554,12 +576,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Accufab Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "Southern Metal Fabricators, Inc.",
+   "names": [
+    "Southern Metal Fabricators, Inc."
+   ],
    "x": 701.3,
    "y": 409.2,
    "city": "Albertville, AL",
@@ -572,12 +595,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Southern Metal Fabricators, Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "Starflex Fabrication, Inc.",
+   "names": [
+    "Starflex Fabrication, Inc."
+   ],
    "x": 738.1,
    "y": 417.6,
    "city": "Atlanta, GA",
@@ -590,12 +614,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Starflex Fabrication, Inc."
-   ]
+   "kind": "todo"
   },
   {
    "name": "All Metals Fabricating, Inc.",
+   "names": [
+    "All Metals Fabricating, Inc."
+   ],
    "x": 497.4,
    "y": 446.9,
    "city": "Allen, TX",
@@ -608,12 +633,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "All Metals Fabricating, Inc."
-   ]
+   "kind": "ok"
   },
   {
    "name": "Leonardo US Automation",
+   "names": [
+    "Leonardo US Automation"
+   ],
    "x": 494.8,
    "y": 454.7,
    "city": "Dallas, TX",
@@ -626,12 +652,13 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "Leonardo US Automation"
-   ]
+   "kind": "ok"
   },
   {
    "name": "WyCo Services LLC",
+   "names": [
+    "WyCo Services LLC"
+   ],
    "x": 631.3,
    "y": 506.0,
    "city": "Covington, LA",
@@ -644,9 +671,7 @@
    "img_note": "暂无公开实景图",
    "img_source": "",
    "img_kind": "",
-   "names": [
-    "WyCo Services LLC"
-   ]
+   "kind": "ok"
   }
  ],
  "unlocated": [

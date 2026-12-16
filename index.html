@@ -43,7 +43,9 @@
         收录两个品类的候选池——品类 A 精密钣金加工商（激光下料 / 折弯 / 焊接 / 拉丝 / 表面处理）、
         品类 B BHS 安装承包商（机械安装 / 钢结构 / 电气 / 调试 / 拆除）。每家主记录给出能力画像、证据级别、
         数据缺口与原始来源；证书只作加分，与集成商的关系证据降为加分项而非准入条件。
-        未取得项目级供方证据的条目一律标注「待核实」，不写成已核实。</p>
+        证据级别只写两种：<b>已核实</b>＝判定该条能否过门槛的关键项都有来源支撑（结论可能是过，也可能是不过）；
+        <b>观察名单</b>＝核实后明确不满足当期门槛（无垂直度 / 竞合 / 角色不符），并写明出局原因与复活条件。
+        截至 2026-12-16，<b>17 条待核实已全部核实完毕，池内已无「待核实」条目</b>。</p>
       <div class="kpis" id="kpis"></div>
     </div>
   </section>
@@ -53,12 +55,11 @@
       <div class="map-head">
         <div>
           <h3>美国供应商分布</h3>
-          <p>点位按<b>总部城市</b>落图，同城合并为一点。绿色＝短名单内已核实，蓝灰＝待核实，黄绿＝观察名单（出局但保留）。
+          <p>点位按<b>总部城市</b>落图，同城合并为一点。绿色＝可入短名单，黄绿＝观察名单（出局但保留）。
             点击任意点位打开该主体的五段式信息卡与来源台账。</p>
         </div>
         <div class="map-legend">
-          <span><i class="dot dot-ok"></i>已核实</span>
-          <span><i class="dot dot-todo"></i>待核实</span>
+          <span><i class="dot dot-ok"></i>已核实 · 短名单</span>
           <span><i class="dot dot-watch"></i>观察名单</span>
         </div>
       </div>
@@ -107,9 +108,8 @@
         <label class="sc-field"><span>证据级别</span>
           <select id="f-evidence">
             <option value="all">全部</option>
-            <option value="已核实">已核实</option>
-            <option value="待核实">待核实</option>
-            <option value="watch">仅观察名单</option>
+            <option value="已核实">已核实 · 短名单</option>
+            <option value="watch">观察名单</option>
           </select>
         </label>
         <label class="sc-field"><span>工序能力</span><select id="f-process"><option value="all">全部</option></select></label>
@@ -156,7 +156,7 @@
         <span class="kicker">SCREENING CRITERIA</span>
         <h2>双门槛判据</h2>
       </div>
-      <p>两个品类各设两道门槛，分值 0–5。只过一道的进「待核实」，两道都过且拿到项目级证据的才进短名单。</p>
+      <p>两个品类各设两道门槛，分值 0–5。两道都过且拿到项目级证据的进短名单；核实后明确不过的进观察名单，并写明复活条件。</p>
     </div>
     <div class="criteria">
       <div class="crit">
@@ -200,7 +200,7 @@
   <div class="wrap foot">
     <img src="assets/cimc-pteris-logo.png" alt="CIMC Pteris">
     <span>独立公开资料研究，非 CIMC Pteris 官方页面。数据快照：<span data-asof>2026-12-16</span>。
-      每条记录均指回原始来源；缺失信息写「未披露 / 待核实」，不编造。</span>
+      每条记录均指回原始来源；缺失信息写「未披露」，不编造。核实口径与逐条判定见 docs/verification-2026-12-16.md。</span>
   </div>
 </footer>
 
