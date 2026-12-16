@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b7f96">
+<meta name="description" content="北美 BHS 供应商寻源平台：精密钣金加工商与 BHS 安装承包商双品类候选池、证据分级、RFQ 问询清单与来源台账。">
+<title>北美 BHS 供应商寻源平台 · CIMC Pteris</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="sc">
+<a class="skip" href="#main">跳转到正文</a>
+
+<div class="mast">
+  <div class="wrap">
+    <span>SOURCING INTELLIGENCE / CIMC Pteris</span>
+    <span>独立研究 · <span data-asof>2026-12-16</span> 快照</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <img src="assets/cimc-pteris-logo.png" alt="CIMC Pteris">
+      <span><b>北美 BHS 供应商寻源</b><small>NORTH AMERICA SOURCING</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a class="current" href="#suppliers">供应商</a>
+      <a href="#rfq">RFQ 问询清单</a>
+      <a href="#criteria">判据</a>
+    </nav>
+    <a class="header-link" href="intel.json" download>下载数据</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section wrap hero" id="suppliers">
+    <div>
+      <span class="kicker">DUAL-CATEGORY SOURCING · 双品类能力寻源</span>
+      <h1>北美 BHS 供应链：<br>精密钣金加工商 × BHS 安装承包商</h1>
+      <p class="lede">本平台回答一个问题：<b>如果要在美国本地落地 BHS 的钣金件与外场安装，谁有能力接？</b>
+        收录两个品类的候选池——品类 A 精密钣金加工商（激光下料 / 折弯 / 焊接 / 拉丝 / 表面处理）、
+        品类 B BHS 安装承包商（机械安装 / 钢结构 / 电气 / 调试 / 拆除）。每家主记录给出能力画像、证据级别、
+        数据缺口与原始来源；证书只作加分，与集成商的关系证据降为加分项而非准入条件。
+        未取得项目级供方证据的条目一律标注「待核实」，不写成已核实。</p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="map-block">
+      <div class="map-head">
+        <div>
+          <h3>美国供应商分布</h3>
+          <p>点位按<b>总部城市</b>落图，同城合并为一点。绿色＝短名单内已核实，蓝灰＝待核实，黄绿＝观察名单（出局但保留）。
+            点击任意点位打开该主体的五段式信息卡与来源台账。</p>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot dot-ok"></i>已核实</span>
+          <span><i class="dot dot-todo"></i>待核实</span>
+          <span><i class="dot dot-watch"></i>观察名单</span>
+        </div>
+      </div>
+      <div class="us-map-shell">
+        <div class="map-ctrl" id="us-map-ctrl">
+          <button type="button" data-map-act="in" aria-label="放大" title="放大">+</button>
+          <button type="button" data-map-act="out" aria-label="缩小" title="缩小">−</button>
+          <button type="button" data-map-act="reset" aria-label="重置视图" title="重置视图">⟲</button>
+        </div>
+        <div id="supplier-us-map" class="us-map"></div>
+      </div>
+      <div class="map-foot" id="map-foot"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sc-block">
+      <div class="sc-head">
+        <div>
+          <span class="kicker">VENDOR SHORTLIST</span>
+          <h3>供应商明细</h3>
+          <p>按品类、州、证据级别、工序能力与关键词筛选；点任意行展开信息卡、能力画像、数据缺口与来源。</p>
+        </div>
+        <div class="sc-kpis">
+          <div><b data-kpi-total>—</b><span>家候选</span></div>
+          <div><b>2</b><span>个品类</span></div>
+          <div><b data-kpi-pins>25</b><span>个点位</span></div>
+        </div>
+      </div>
+
+      <div class="sc-note">
+        <b>口径说明</b>
+        <p id="method-text">双品类能力寻源：品类 A 按行业垂直度 + 工序完整度打分，品类 B 按 live airport 经验 + BHS 实绩打分，均为 0–5 分。</p>
+      </div>
+
+      <div class="sc-filters">
+        <div class="sc-field">
+          <span>品类</span>
+          <div class="sc-cat">
+            <button type="button" data-cat="all" aria-pressed="true">全部</button>
+            <button type="button" data-cat="fabricator" aria-pressed="false">钣金加工商</button>
+            <button type="button" data-cat="installer" aria-pressed="false">安装承包商</button>
+          </div>
+        </div>
+        <label class="sc-field"><span>州</span><select id="f-state"><option value="all">全部</option></select></label>
+        <label class="sc-field"><span>证据级别</span>
+          <select id="f-evidence">
+            <option value="all">全部</option>
+            <option value="已核实">已核实</option>
+            <option value="待核实">待核实</option>
+            <option value="watch">仅观察名单</option>
+          </select>
+        </label>
+        <label class="sc-field"><span>工序能力</span><select id="f-process"><option value="all">全部</option></select></label>
+        <label class="sc-field sc-search"><span>关键词</span><input id="f-q" type="search" placeholder="公司 / 客户 / 认证"></label>
+        <label class="sc-check"><input type="checkbox" id="f-watch"> 只看观察名单</label>
+        <button id="sc-reset" class="sc-reset" type="button">重置</button>
+        <button id="sc-export" class="sc-reset sc-export" type="button">导出 Excel</button>
+      </div>
+
+      <div class="sc-bar">
+        <span id="sc-count">—</span>
+        <span class="sc-hint">分数说明：垂直度＝行业垂直度（0–5），工序分＝工序完整度（0–5）</span>
+      </div>
+
+      <div class="sc-table-wrap">
+        <table class="sc-table">
+          <thead>
+            <tr>
+              <th>供应商</th><th>品类</th><th>总部</th><th>核心工序</th>
+              <th>垂直度</th><th>工序分</th><th>证据</th><th>核查日</th>
+            </tr>
+          </thead>
+          <tbody id="sc-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="rfq">
+    <div class="section-head">
+      <div>
+        <span class="kicker">REQUEST FOR QUOTATION</span>
+        <h2>RFQ 问询清单</h2>
+      </div>
+      <p>两份清单按品类分开：每个问题都对应一条判据，答不上来就降级。用来把「官网看起来很强」的厂筛成「能交付」的厂——
+        规范不等于认证，认证不等于产能，产能不等于交付过 live airport。</p>
+    </div>
+    <div class="cols2" id="rfq-cols"></div>
+  </section>
+
+  <section class="section wrap" id="criteria">
+    <div class="section-head">
+      <div>
+        <span class="kicker">SCREENING CRITERIA</span>
+        <h2>双门槛判据</h2>
+      </div>
+      <p>两个品类各设两道门槛，分值 0–5。只过一道的进「待核实」，两道都过且拿到项目级证据的才进短名单。</p>
+    </div>
+    <div class="criteria">
+      <div class="crit">
+        <h4>品类 A · 行业垂直度</h4>
+        <ul>
+          <li>5 分：官网单列机场行李 / 输送系统行业页，且有 BHS 集成商或机场客户点名</li>
+          <li>3–4 分：服务物料搬运 / 分拣 / 仓储自动化，能提供同类结构件</li>
+          <li>1–2 分：通用精密钣金，无行业证据</li>
+          <li>0 分：纯机加工 / 纯钢结构，不属本类别</li>
+        </ul>
+      </div>
+      <div class="crit">
+        <h4>品类 A · 工序完整度</h4>
+        <ul>
+          <li>5 分：激光（含厚板）+ 折弯 + 焊接 + 拉丝 + 表面处理五项闭环，检测设备可证</li>
+          <li>3–4 分：缺 1–2 项或关键项外协（美国 powder coating 外协是常态，不算硬伤）</li>
+          <li>1–2 分：仅下料 + 折弯，焊接外协</li>
+        </ul>
+      </div>
+      <div class="crit">
+        <h4>品类 B · live airport 经验</h4>
+        <ul>
+          <li>5 分：至少 2 个机场不停航（live airport）施工案例，含天窗期作业</li>
+          <li>3–4 分：1 个机场案例，或货运 / 航站楼非 BHS 段</li>
+          <li>1–2 分：仅工业厂房，无机场经验</li>
+        </ul>
+      </div>
+      <div class="crit">
+        <h4>品类 B · BHS 实绩与合规</h4>
+        <ul>
+          <li>5 分：BHS 输送线 / 分拣机安装实绩 + OSHA 30 + EMR &lt; 1.0 + 州执照 + 保额可证</li>
+          <li>3–4 分：有实绩但 EMR / 保额未披露</li>
+          <li>硬门槛：办不下机场 badge、无夜间施工能力，直接出局</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/cimc-pteris-logo.png" alt="CIMC Pteris">
+    <span>独立公开资料研究，非 CIMC Pteris 官方页面。数据快照：<span data-asof>2026-12-16</span>。
+      每条记录均指回原始来源；缺失信息写「未披露 / 待核实」，不编造。</span>
+  </div>
+</footer>
+
+<dialog id="detail-dialog">
+  <div class="dialog-top">
+    <img src="assets/cimc-pteris-logo.png" alt="CIMC Pteris">
+    <span id="detail-kind">VENDOR PROFILE</span>
+    <button id="dialog-close" type="button" aria-label="关闭">×</button>
+  </div>
+  <div id="dialog-body"></div>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>

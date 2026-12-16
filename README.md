@@ -1,0 +1,137 @@
+# 北美 BHS 供应商寻源平台 · CIMC Pteris
+
+面向中集天达（CIMC Pteris）北美 BHS 业务的**供应商寻源单页站**：美国供应商分布地图 + 双品类候选明细表 + RFQ 问询清单 + 判据说明。
+
+- 纯静态，无后端、无构建步骤，**双击 `index.html` 即可查看**（数据已内联进 `*.data.js`，`file://` 下不触发 fetch 的 CORS 拦截）
+- 配色取自 CIMC | Pteris 日间主题：主色波浪青 `#0b7f96`、强调黄绿 `#a8b400`、已核实青绿 `#0f9a7a`
+- 每条供应商记录都指回原始来源；缺失信息写「未披露 / 待核实」，不编造
+- 不设合同额口径：寻源阶段没有授标金额，不拿第三方数据库的估算值充数
+
+## 现状（数据快照 2026-12-16）
+
+| 指标 | 数值 |
+|---|---|
+| 候选供应商 | **29 家** |
+| 品类 A 精密钣金加工商 | 16 家 |
+| 品类 B BHS 安装承包商 | 13 家 |
+| 已核实（可入短名单） | 12 家 |
+| 待核实 | 17 家 |
+| 观察名单（出局但保留） | 1 家 |
+| 来源台账 | 99 条 |
+| 地图点位 | 25 个（同城合并；3 家总部未公开） |
+| RFQ 问询项 | 15 项（A 七问 / B 八问） |
+
+覆盖 16 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS。
+
+**已知局限**（都写进了记录的 `todo` 字段，不在页面上美化）：
+
+- 16 家钣金厂中，**拉丝（No.4 面）工序无一家在官网披露**；膜厚仪型号、WPS/PQR 覆盖清单同样全缺——按五项闭环严格口径，当前完全达标 0 家，只能靠 RFQ 补证
+- 13 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；9 家缺机场项目级证据（机场名 + 年份 + 范围）
+- `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
+- 3 家总部城市未在抓取页披露（Daifuku / BEUMER / Oshkosh），进 `unlocated`，不静默丢弃
+
+## 平台架构
+
+```
+采集  ──►  data/*.json  ──merge_raw.py──►  intel.json  ──to_sql.py──►  SQLite（db/sourcing.sqlite3）
+                                                              │
+                                                              ├──from_sql.py──►  intel.json / supplier-map.json
+                                                              │                        │
+                                                              │                  build_offline.py ──► 离线包 / GitHub Pages
+                                                              └──build_map.py（点位按总部城市重算）
+```
+
+**三条铁律**：
+
+1. **SQL 是唯一事实来源**——供应商、来源台账、地图点位、RFQ 都在库里，`intel.json` 与 `supplier-map.json` 是导出物，不要手改（会被下次导出覆盖）
+2. **站点只读导出物**——静态站不连库，所以离线包、GitHub Pages 都能跑
+3. **凭据不进仓库**——GitHub token 只记路径，`.gitignore` 排除 `db/*.sqlite3` 与 `build/`
+
+### 数据层（5 张表）
+
+| 表 | 内容 | 关键字段 |
+|---|---|---|
+| `meta` | 数据截止日、口径、版本 | `asof` / `method` / `version` |
+| `supplier_links` | 供应商候选（双品类共用） | `vendor_category` / `capability_json` / `score_vertical` / `score_process` / `evidence_level` / `watchlist` |
+| `sources` | 来源台账 | `url` / `grade`（S/A/B/C）/ `access_status` |
+| `map_points` | 美国地图点位 | `x`/`y`（viewBox `0 0 1000 626`）、`lat`/`lon` |
+| `rfq_items` | RFQ 问询清单 | `vendor_category` / `seq` / `question` |
+
+建表语句见 [`db/schema.sql`](db/schema.sql)，字段口径见 [`docs/data-schema.md`](docs/data-schema.md)。
+
+### 双品类字段
+
+`vendor_category` 只有两个取值，`capability_json` 按品类填不同属性：
+
+```jsonc
+// 品类 A：钣金加工商
+{"laser_max_carbon_mm":25,"laser_max_ss_mm":null,"laser_power_kw":8,"press_tonnage":200,
+ "press_bed_ft":12,"welding":["MIG","TIG","robotic"],"brushing":"未披露","powder_coating":"inhouse",
+ "film_thickness_gauge":null,
+ "processes":{"laser":"inhouse","bending":"inhouse","welding":"inhouse","brushing":"未披露","coating":"inhouse"}}
+
+// 品类 B：安装承包商
+{"service_area":["GA","TN","AL"],"airport_projects":[{"airport":"ATL","year":2023,
+ "scope":"BHS conveyor installation","amount":"未披露"}],"bhs_projects":3,"live_airport":true,
+ "osha30_count":null,"emr":null,"union_status":"union","licenses":null,
+ "bonding_capacity_usd":null,"night_work":true}
+```
+
+## 本地预览
+
+```bash
+# 方式一（推荐）：双击 index.html（数据已内联，file:// 可用）
+# 方式二：起本地服务
+python -m http.server 8080
+```
+
+## 数据更新
+
+**先改库，再导出**：
+
+```bash
+# 0) 采集件 → 归一化（幂等）
+python scripts/merge_raw.py
+
+# 1) 按总部城市重算地图点位（同城合并）
+python scripts/build_map.py
+
+# 2) 建库 / 写库后从库导出
+python scripts/to_sql.py
+python scripts/from_sql.py && python scripts/from_sql.py --check   # exit 0 = 库与导出物一致
+
+# 3) 打包离线版（JSON 内联成 <script> 全局变量）
+python scripts/build_offline.py --dir . --name 北美BHS供应商寻源
+
+# 4) 自检：占位符 + 节点渲染 + 来源引用自洽
+python scripts/verify_site.py --dir build/offline
+```
+
+`verify_site.py` 返回 `"ok": true` 才算过；`from_sql.py --check` 返回 0 表示库与导出物一致。
+
+## 目录
+
+```
+index.html            单页
+app.js                渲染逻辑（地图 / 筛选 / 表格 / 详情弹窗 / 导出）
+styles.css            样式（CIMC Pteris 日间主题，改色只改 :root）
+intel.json            ★ 站点数据（由库导出）
+supplier-map.json     美国地图点位（预投影 SVG）
+assets/               logo、favicon
+data/                 采集件（fabricators.json / installers.json，保留溯源）
+scripts/              merge_raw / to_sql / from_sql / build_map / build_offline / verify_site
+db/                   schema.sql、us-states.json（48 州州界路径）；*.sqlite3 不入库
+docs/                 字段定义、采集规则、判据、交接说明
+build/offline/        离线包产物（不入库）
+```
+
+## 部署
+
+推送到 `main` 后，仓库 Settings → Pages 选 `main` 分支根目录即可发布；纯静态站点无需构建。
+
+## 口径边界
+
+- 本表收录的是**「谁有能力做」**，不是「谁已经在做」：关系证据（是否给某集成商供过货）只作加分，不作准入
+- 证书只作加分：美国中型 job shop 普遍没有 ISO，拿证书当硬门槛会误杀
+- 证据分级：S=合同/招标公示原文，A=企业官网自述页，B=第三方目录，C=仅名录提及；**C 级只作线索，不作结论**
+- 第三方数据库的员工数、营收一律标「待核实」，不与官网原文混用

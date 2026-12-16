@@ -1,0 +1,405 @@
+/* ==========================================================================
+   北美 BHS 供应商寻源平台 · 前端渲染
+   数据：intel.json / supplier-map.json（SQLite 导出物）
+   file:// 下走 window.__INTEL__ / window.__SUPPLIERMAP__（build_offline.py 内联）
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var CAT = { fabricator: "钣金加工商", installer: "安装承包商" };
+  var STATE = { cat: "all", state: "all", evidence: "all", process: "all", watchOnly: false, q: "" };
+  var INTEL = null, MAP = null, SRC_INDEX = {};
+  var mapView = { k: 1 };
+  var STATE_NAMES = {
+    AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
+    CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho",
+    IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
+    ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+    MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
+    NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+    NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+    PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+    TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
+    WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "District of Columbia"
+  };
+  var PROC_CN = {
+    laser: "激光下料", bending: "折弯", welding: "焊接", brushing: "拉丝",
+    coating: "表面处理", assembly: "装配", drilling: "钻孔", machining: "机加工", punching: "冲压"
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function dash(s) { return (!s || s === "未披露" || s === "null") ? "未披露" : s; }
+  function num(v) { return (v === null || v === undefined || v === "") ? "—" : v; }
+  function cap(rec) {
+    var c = rec.capability_json;
+    if (!c) return {};
+    if (typeof c === "string") { try { return JSON.parse(c); } catch (e) { return; } }
+    return c;
+  }
+  function scoreTotal(r) { return (r.score_vertical || 0) + (r.score_process || 0); }
+  function evidenceBadge(r) {
+    if (r.watchlist) return '<span class="badge warn">观察名单</span>';
+    return r.evidence_level === "已核实" ? '<span class="badge ok">已核实</span>' : '<span class="badge muted">待核实</span>';
+  }
+  function catBadge(cat) {
+    return '<span class="badge ' + (cat === "fabricator" ? "info" : "ok") + '">' + (CAT[cat] || cat) + "</span>";
+  }
+  function loc(r) {
+    var city = r.city && r.city !== "未披露" ? r.city : "未披露";
+    return city + (r.state && r.state !== "未披露" ? ", " + r.state : "");
+  }
+  function stateName(abbr) { return STATE_NAMES[abbr] || abbr; }
+  function byName(name) {
+    for (var i = 0; i < INTEL.supplier_links.length; i++) {
+      if (INTEL.supplier_links[i].name === name) return INTEL.supplier_links[i];
+    }
+    return null;
+  }
+
+  /* ── 数据加载 ─────────────────────────────────────────────────────── */
+  function load() {
+    var p1 = window.__INTEL__ ? Promise.resolve(window.__INTEL__)
+      : fetch("intel.json").then(function (r) { return r.json(); });
+    var p2 = window.__SUPPLIERMAP__ ? Promise.resolve(window.__SUPPLIERMAP__)
+      : fetch("supplier-map.json").then(function (r) { return r.json(); })
+          .catch(function () { return { states: [], points: [] }; });
+    return Promise.all([p1, p2]);
+  }
+
+  /* ── KPI ──────────────────────────────────────────────────────────── */
+  function renderKPI() {
+    var links = INTEL.supplier_links;
+    var fab = links.filter(function (r) { return r.vendor_category === "fabricator"; });
+    var ins = links.filter(function (r) { return r.vendor_category === "installer"; });
+    var ok = links.filter(function (r) { return r.evidence_level === "已核实" && !r.watchlist; });
+    var states = {};
+    links.forEach(function (r) { if (r.state && r.state !== "未披露") states[r.state] = 1; });
+    var box = $("#kpis");
+    if (!box) return;
+    box.innerHTML = [
+      [String(links.length), "家候选供应商"],
+      [String(fab.length), "品类 A · 钣金加工商"],
+      [String(ins.length), "品类 B · 安装承包商"],
+      [String(ok.length), "已核实（可入短名单）"],
+      [String(Object.keys(states).length), "个州 / 覆盖州数"]
+    ].map(function (k, i) {
+      var cls = i === 3 ? "kpi accent" : (i === 4 ? "kpi warn" : "kpi");
+      return '<div class="' + cls + '"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>";
+    }).join("");
+    $$("[data-asof]").forEach(function (el) { el.textContent = INTEL.asof || ""; });
+  }
+
+  /* ── 地图 ─────────────────────────────────────────────────────────── */
+  function pinKind(p) {
+    var recs = (p.names || []).map(byName).filter(Boolean);
+    if (recs.length && recs.every(function (r) { return r.watchlist; })) return "watch";
+    return p.kind === "ok" ? "ok" : "todo";
+  }
+  function renderMap() {
+    var host = $("#supplier-us-map");
+    if (!host || !MAP) return;
+    var parts = ['<svg viewBox="' + (MAP.viewBox || "0 0 1000 626") + '" role="img" aria-label="美国供应商分布地图"><g class="states">'];
+    (MAP.states || []).forEach(function (s) {
+      parts.push('<path class="state" data-state="' + esc(s.n) + '" d="' + s.d + '"><title>' + esc(s.n) + "</title></path>");
+    });
+    parts.push('</g><g class="pins">');
+    (MAP.points || []).forEach(function (p, i) {
+      var kind = pinKind(p);
+      var label = p.city_cn || p.city || "";
+      var n = p.names ? p.names.length : 1;
+      parts.push(
+        '<g class="pin ' + kind + '" data-pin="' + i + '" transform="translate(' + p.x + "," + p.y + ')" tabindex="0" role="button">' +
+        '<circle class="halo" r="11"></circle><circle class="core" r="4.6"></circle>' +
+        (n > 1 ? '<text x="9" y="3.6">' + esc(label) + " · " + n + " 家</text>" : '<text x="9" y="3.6">' + esc(label) + "</text>") +
+        "</g>");
+    });
+    parts.push("</g></svg>");
+    host.innerHTML = parts.join("");
+    $$(".pin", host).forEach(function (g) {
+      var p = MAP.points[+g.getAttribute("data-pin")];
+      g.addEventListener("click", function () { openPin(p); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter") openPin(p); });
+      g.addEventListener("mouseenter", function () {
+        (p.names || []).forEach(function (nm) {
+          var r = byName(nm);
+          if (!r || !r.state) return;
+          var el = host.querySelector('.state[data-state="' + stateName(r.state) + '"]');
+          if (el) el.classList.add("hl");
+        });
+      });
+      g.addEventListener("mouseleave", function () {
+        $$(".state.hl", host).forEach(function (el) { el.classList.remove("hl"); });
+      });
+    });
+    var foot = $("#map-foot");
+    if (foot) {
+      var un = (MAP.unlocated || []).length;
+      foot.innerHTML = "<span>点位 " + (MAP.points || []).length + " 个 · 同城合并 · 美国 48 州 Albers 等积投影</span>" +
+        "<span>" + (un ? "未定位 " + un + " 家（总部地址未公开）" : "全部记录已定位") + "</span>";
+    }
+  }
+  function openPin(p) {
+    if (!p || !p.names || !p.names.length) return;
+    openDialog(byName(p.names[0]));
+  }
+  function bindMapControls() {
+    var ctrl = $("#us-map-ctrl");
+    if (!ctrl) return;
+    ctrl.addEventListener("click", function (e) {
+      var act = e.target.getAttribute("data-map-act");
+      if (!act) return;
+      if (act === "in") mapView.k = Math.min(4, mapView.k * 1.3);
+      if (act === "out") mapView.k = Math.max(1, mapView.k / 1.3);
+      if (act === "reset") mapView.k = 1;
+      var svg = $("#supplier-us-map svg");
+      if (!svg) return;
+      var base = (MAP.viewBox || "0 0 1000 626").split(/\s+/).map(Number);
+      var w = base[2], h = base[3], nw = w / mapView.k, nh = h / mapView.k;
+      var nx = base[0] + (w - nw) / 2, ny = base[1] + (h - nh) / 2;
+      svg.setAttribute("viewBox", [nx, ny, nw, nh].map(function (v) { return v.toFixed(1); }).join(" "));
+    });
+  }
+
+  /* ── 筛选与表格 ───────────────────────────────────────────────────── */
+  function buildFilters() {
+    var st = $("#f-state"), seen = {};
+    INTEL.supplier_links.forEach(function (r) {
+      if (r.state && r.state !== "未披露" && !seen[r.state]) { seen[r.state] = 1; }
+    });
+    Object.keys(seen).sort().forEach(function (v) {
+      st.insertAdjacentHTML("beforeend", '<option value="' + esc(v) + '">' + esc(v) + " · " + esc(STATE_NAMES[v] || v) + "</option>");
+    });
+    var proc = $("#f-process"), procs = {};
+    INTEL.supplier_links.forEach(function (r) {
+      Object.keys(cap(r).processes || {}).forEach(function (k) { procs[k] = 1; });
+    });
+    Object.keys(procs).sort().forEach(function (k) {
+      proc.insertAdjacentHTML("beforeend", '<option value="' + esc(k) + '">' + esc(PROC_CN[k] || k) + "</option>");
+    });
+    $$(".sc-cat button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        STATE.cat = b.getAttribute("data-cat");
+        $$(".sc-cat button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderTable();
+      });
+    });
+    $("#f-state").addEventListener("change", function (e) { STATE.state = e.target.value; renderTable(); });
+    $("#f-evidence").addEventListener("change", function (e) { STATE.evidence = e.target.value; renderTable(); });
+    $("#f-process").addEventListener("change", function (e) { STATE.process = e.target.value; renderTable(); });
+    $("#f-watch").addEventListener("change", function (e) { STATE.watchOnly = e.target.checked; renderTable(); });
+    $("#f-q").addEventListener("input", function (e) { STATE.q = e.target.value.trim().toLowerCase(); renderTable(); });
+    $("#sc-reset").addEventListener("click", function () {
+      STATE = { cat: "all", state: "all", evidence: "all", process: "all", watchOnly: false, q: "" };
+      $("#f-state").value = "all"; $("#f-evidence").value = "all"; $("#f-process").value = "all";
+      $("#f-watch").checked = false; $("#f-q").value = "";
+      $$(".sc-cat button").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false"); });
+      renderTable();
+    });
+    $("#sc-export").addEventListener("click", exportCSV);
+  }
+
+  function filtered() {
+    return INTEL.supplier_links.filter(function (r) {
+      if (STATE.cat !== "all" && r.vendor_category !== STATE.cat) return false;
+      if (STATE.state !== "all" && r.state !== STATE.state) return false;
+      if (STATE.evidence !== "all") {
+        var ok = STATE.evidence === "watch" ? !!r.watchlist
+          : (r.evidence_level === STATE.evidence && !r.watchlist);
+        if (!ok) return false;
+      }
+      if (STATE.process !== "all") {
+        if (!(cap(r).processes || {})[STATE.process]) return false;
+      }
+      if (STATE.watchOnly && !r.watchlist) return false;
+      if (STATE.q) {
+        var hay = [r.name, r.summary, r.role, r.industries, r.certs, r.bhs_customers, r.city, r.state].join(" ").toLowerCase();
+        if (hay.indexOf(STATE.q) < 0) return false;
+      }
+      return true;
+    }).sort(function (a, b) {
+      return (scoreTotal(b) - scoreTotal(a)) || a.name.localeCompare(b.name);
+    });
+  }
+
+  function renderTable() {
+    var rows = filtered(), body = $("#sc-body"), cnt = $("#sc-count");
+    var total = INTEL.supplier_links.length;
+    if (cnt) cnt.innerHTML = "显示 <b>" + rows.length + "</b> / " + total + " 家 · 按「垂直度 + 工序完整度」总分排序";
+    $$("[data-kpi-total]").forEach(function (el) { el.textContent = total; });
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="8" class="sc-empty">没有符合条件的供应商，试试放宽筛选</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (r) {
+      var c = cap(r);
+      var procs = Object.keys(c.processes || {}).slice(0, 4).map(function (k) {
+        var v = c.processes[k];
+        var tag = v === "inhouse" ? "自有" : (v && String(v).indexOf("outsourced") === 0 ? "外协" : "");
+        return '<span class="tag">' + esc(PROC_CN[k] || k) + (tag ? " · " + tag : "") + "</span>";
+      }).join("");
+      return '<tr data-id="' + esc(r.id) + '"' + (r.watchlist ? ' class="is-watch"' : "") + ">" +
+        '<td class="c-name">' + esc(r.name) + "<small>" + esc(dash(r.bhs_customers)).slice(0, 56) + "</small></td>" +
+        "<td>" + catBadge(r.vendor_category) + "</td>" +
+        '<td class="c-mono">' + esc(loc(r)) + "</td>" +
+        "<td>" + (procs || '<span class="tag">见详情</span>') + "</td>" +
+        '<td class="c-score">' + num(r.score_vertical) + " <i>/5</i></td>" +
+        '<td class="c-score">' + num(r.score_process) + " <i>/5</i></td>" +
+        "<td>" + evidenceBadge(r) + "</td>" +
+        '<td class="c-mono">' + dash(r.last_checked) + "</td></tr>";
+    }).join("");
+    $$("tr[data-id]", body).forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        var rec = INTEL.supplier_links.filter(function (x) { return x.id === tr.getAttribute("data-id"); })[0];
+        if (rec) openDialog(rec);
+      });
+    });
+  }
+
+  /* ── 详情弹窗 ─────────────────────────────────────────────────────── */
+  function srcById(id) {
+    if (!SRC_INDEX[id]) SRC_INDEX[id] = INTEL.sources.filter(function (s) { return s.id === id; })[0];
+    return SRC_INDEX[id];
+  }
+  function capGrid(c) {
+    if (!c || !Object.keys(c).length) return '<p class="sub">未披露</p>';
+    var items = [];
+    function add(label, v, suffix) {
+      if (v === null || v === undefined || v === "" || v === "未披露") return;
+      if (Array.isArray(v)) v = v.length ? v.join(" / ") : "";
+      if (v === "") return;
+      items.push('<div class="cap-item"><span>' + esc(label) + "</span><b>" + esc(v) + (suffix || "") + "</b></div>");
+    }
+    add("激光功率", c.laser_power_kw, " kW");
+    add("碳钢切割上限", c.laser_max_carbon_mm, " mm");
+    add("不锈钢切割上限", c.laser_max_ss_mm, " mm");
+    add("折弯吨位", c.press_tonnage, " T");
+    add("折弯台面", c.press_bed_ft, " ft");
+    add("焊接工艺", c.welding);
+    add("拉丝", c.brushing);
+    add("喷塑", c.powder_coating);
+    add("膜厚检测", c.film_thickness_gauge === true ? "有" : (c.film_thickness_gauge === false ? "无" : ""));
+    add("服务区域", c.service_area);
+    add("机场项目数", c.bhs_projects);
+    add("live airport", c.live_airport === true ? "有" : (c.live_airport === false ? "无" : ""));
+    add("OSHA 30 持证", c.osha30_count, " 人");
+    add("EMR", c.emr);
+    add("工会状态", c.union_status);
+    add("州执照", c.licenses);
+    add("保额", c.bonding_capacity_usd ? "US$" + Number(c.bonding_capacity_usd).toLocaleString() : "");
+    add("夜间施工", c.night_work === true ? "可" : (c.night_work === false ? "否" : ""));
+    return items.length ? '<div class="cap-grid">' + items.join("") + "</div>" : '<p class="sub">未披露</p>';
+  }
+  function airportList(c) {
+    var arr = c.airport_projects || [];
+    if (!arr.length) return '<p class="sub">未披露具体机场项目（见上栏客户线索）</p>';
+    return '<ul class="src-list">' + arr.map(function (p) {
+      return "<li><b>" + esc(p.airport || "未披露") + "</b>" +
+        (p.year ? ' <span class="src-meta">' + esc(p.year) + "</span>" : "") +
+        '<br><span class="src-meta">' + esc(p.scope || "") +
+        (p.amount && p.amount !== "未披露" ? " · " + esc(p.amount) : "") + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function openDialog(r) {
+    if (!r) return;
+    var c = cap(r);
+    $("#detail-kind").textContent = (CAT[r.vendor_category] || "") + " · " + r.id;
+    var srcs = (r.source_ids || []).map(srcById).filter(Boolean);
+    var html = [];
+    html.push('<div class="dlg-title"><h3>' + esc(r.name) + "</h3>" + catBadge(r.vendor_category) + evidenceBadge(r) + "</div>");
+    html.push('<div class="dlg-meta"><span>总部：' + esc(loc(r)) + "</span><span>成立：" + num(r.founded_year) +
+      "</span><span>员工：" + num(r.employees) + "</span><span>厂房：" +
+      (r.facility_sqft ? Number(r.facility_sqft).toLocaleString() + " sq ft" : "未披露") + "</span></div>");
+    html.push('<div class="scores"><div class="score-pill"><b>' + num(r.score_vertical) + "</b><span>行业垂直度</span></div>" +
+      '<div class="score-pill"><b>' + num(r.score_process) + "</b><span>工序完整度</span></div></div>");
+    html.push('<div class="dlg-sec"><h4>五段式信息卡</h4><dl class="info5">');
+    html.push("<dt>业主 / 客户</dt><dd>" + esc(dash(r.bhs_customers)) + "</dd>");
+    html.push("<dt>供应商 / 承包方</dt><dd><b>" + esc(r.name) + "</b> — " + esc(dash(r.role)) + "</dd>");
+    html.push("<dt>项目状况</dt><dd>" + esc(dash(r.industries)) + (c.service_area ? " · 服务区域：" + esc(c.service_area) : "") + "</dd>");
+    html.push("<dt>招标 / 合同</dt><dd>" + esc(dash(r.certs)) +
+      (c.bonding_capacity_usd ? " · 保额 US$" + Number(c.bonding_capacity_usd).toLocaleString() : "") +
+      (c.union_status && c.union_status !== "未披露" ? " · " + esc(c.union_status) : "") + "</dd>");
+    html.push("<dt>金额与来源</dt><dd>寻源阶段无授标金额；来源 " + srcs.length + " 条，见下</dd></dl></div>");
+    html.push('<div class="dlg-sec"><h4>能力画像</h4>' + capGrid(c) + "</div>");
+    if (r.vendor_category === "installer") html.push('<div class="dlg-sec"><h4>机场实绩</h4>' + airportList(c) + "</div>");
+    html.push('<div class="dlg-sec"><h4>一句话说明</h4><p>' + esc(dash(r.summary)) + "</p></div>");
+    if (r.todo && r.todo !== "未披露") html.push('<div class="dlg-sec"><h4>待补证 / 下一步</h4><p>' + esc(r.todo) + "</p></div>");
+    if (r.watchlist) html.push('<div class="dlg-sec"><h4>观察名单</h4><p><b>出局原因：</b>' + esc(dash(r.reject_reason)) +
+      "<br><b>复活条件：</b>" + esc(dash(r.revive_condition)) + "</p></div>");
+    html.push('<div class="dlg-sec"><h4>来源台账（' + srcs.length + "）</h4><ul class=\"src-list\">" +
+      srcs.map(function (s) {
+        return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url) + "</a>" +
+          '<span class="src-meta">' + esc(s.id) + " · " + esc(s.grade) + " 级 · " + esc(s.publisher || "") +
+          (s.access_status !== "ok" ? " · " + esc(s.access_status) : "") + "</span>" +
+          (s.note && s.note !== "未披露" ? '<br><span class="src-meta">' + esc(s.note) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></div>");
+    $("#dialog-body").innerHTML = html.join("");
+    var dlg = $("#detail-dialog");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  /* ── RFQ ──────────────────────────────────────────────────────────── */
+  function renderRFQ() {
+    var host = $("#rfq-cols");
+    if (!host) return;
+    var groups = { fabricator: [], installer: [] };
+    (INTEL.rfq_items || []).forEach(function (r) { (groups[r.vendor_category] || groups.fabricator).push(r); });
+    host.innerHTML = ["fabricator", "installer"].map(function (cat) {
+      var items = groups[cat];
+      return '<div class="card"><h3>品类 ' + (cat === "fabricator" ? "A" : "B") + " · " + CAT[cat] + "</h3>" +
+        '<p class="sub">' + items.length + " 项问询 · 每项对应一条判据，答不上来即降级</p><ol class=\"rfq\">" +
+        items.map(function (q) {
+          return "<li><b>" + esc(q.question) + "</b><span>为什么问：" + esc(q.why || "") +
+            (q.expected ? " · 期望：" + esc(q.expected) : "") + "</span></li>";
+        }).join("") + "</ol></div>";
+    }).join("");
+  }
+
+  /* ── 导出 ─────────────────────────────────────────────────────────── */
+  function exportCSV() {
+    var rows = filtered();
+    var head = ["编号", "公司", "品类", "城市", "州", "证据", "垂直度", "工序分", "观察名单", "认证", "BHS 客户", "环节", "一句话", "来源数"];
+    var lines = [head.join(",")];
+    rows.forEach(function (r) {
+      var cells = [r.id, r.name, CAT[r.vendor_category] || r.vendor_category, r.city, r.state, r.evidence_level,
+        r.score_vertical, r.score_process, r.watchlist ? "是" : "否", r.certs, r.bhs_customers, r.role, r.summary,
+        (r.source_ids || []).length];
+      lines.push(cells.map(function (v) {
+        return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+      }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "北美BHS供应商寻源_" + (INTEL.asof || "") + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  }
+
+  /* ── 启动 ─────────────────────────────────────────────────────────── */
+  function boot() {
+    load().then(function (res) {
+      INTEL = res[0]; MAP = res[1];
+      INTEL.sources.forEach(function (s) { SRC_INDEX[s.id] = s; });
+      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable(); renderRFQ();
+      var method = $("#method-text");
+      if (method) method.textContent = INTEL.method || "";
+      var close = $("#dialog-close");
+      if (close) close.addEventListener("click", function () { $("#detail-dialog").close(); });
+      var dlg = $("#detail-dialog");
+      if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    }).catch(function (err) {
+      console.error(err);
+      var b = $("#sc-body");
+      if (b) b.innerHTML = '<tr><td colspan="8" class="sc-empty">数据加载失败：' + esc(err.message) + "</td></tr>";
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
