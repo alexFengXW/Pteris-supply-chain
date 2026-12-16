@@ -297,7 +297,12 @@
     add("州执照", c.licenses);
     add("保额", c.bonding_capacity_usd ? "US$" + Number(c.bonding_capacity_usd).toLocaleString() : "");
     add("夜间施工", c.night_work === true ? "可" : (c.night_work === false ? "否" : ""));
-    return items.length ? '<div class="cap-grid">' + items.join("") + "</div>" : '<p class="sub">未披露</p>';
+    if (!items.length) return '<p class="sub">未披露</p>';
+    // 按条数排布列宽：≤5 条一行铺满；更多时按行均分，避免最后一行只剩一两张、右侧留白
+    var K = items.length <= 5 ? items.length : Math.ceil(items.length / Math.ceil(items.length / 5));
+    var basis = (100 / K).toFixed(4), gapFix = (8 * (K - 1) / K).toFixed(3);
+    var style = ' style="flex:1 1 calc(' + basis + '% - ' + gapFix + 'px)"';
+    return '<div class="cap-grid">' + items.join("").replace(/<div class="cap-item">/g, '<div class="cap-item"' + style + ">") + "</div>";
   }
   function airportList(c) {
     var arr = c.airport_projects || [];
