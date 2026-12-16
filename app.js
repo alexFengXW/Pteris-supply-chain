@@ -381,12 +381,27 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
   }
 
+  /* 单文件模式：直接从前端内存导出完整 JSON，不依赖 intel.json 文件 */
+  function bindDownload() {
+    var el = document.getElementById("dl-json");
+    if (!el) return;
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      var blob = new Blob([JSON.stringify(INTEL, null, 1)], { type: "application/json;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "北美BHS供应商寻源_" + (INTEL.asof || "") + ".json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    });
+  }
+
   /* ── 启动 ─────────────────────────────────────────────────────────── */
   function boot() {
     load().then(function (res) {
       INTEL = res[0]; MAP = res[1];
       INTEL.sources.forEach(function (s) { SRC_INDEX[s.id] = s; });
-      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable(); renderRFQ();
+      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable(); renderRFQ(); bindDownload();
       var method = $("#method-text");
       if (method) method.textContent = INTEL.method || "";
       var close = $("#dialog-close");

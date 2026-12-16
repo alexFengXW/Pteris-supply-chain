@@ -77,6 +77,16 @@
  "bonding_capacity_usd":null,"night_work":true}
 ```
 
+## 单文件版（最省事的看效果方式）
+
+```bash
+python scripts/build_single.py            # 生成 北美BHS供应商寻源平台.html
+```
+
+产出**一个 297KB 的 HTML 文件**：CSS、JS、数据、logo 全部内联，双击就打开，不需要起服务、不依赖任何外部文件，断网可用，也可以直接发微信/邮件给同事。仓库根目录的 `北美BHS供应商寻源平台.html` 就是它的产物（改数据后重跑一次脚本即可刷新）。
+
+与多文件版的关系：多文件版（`index.html` + `app.js` + `intel.json`）适合部署到 GitHub Pages、便于分块维护；单文件版适合分发和存档。两者共用同一份 `intel.json` / `supplier-map.json`，数据不会不一致。
+
 ## 本地预览
 
 ```bash
