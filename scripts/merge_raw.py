@@ -87,7 +87,8 @@ def main():
     # 安装商先入：turnkey 承包商（如 Five Star）跨品类重复时保留 installer 身份
     for cat in ("installers", "fabricators"):
         payload = raw[cat]
-        scale = 10 if cat == "installers" else 5
+        # 两个品类的采集件都已是 0–5 分制；早期安装商件曾用 0–10，已统一，勿再除 2
+        scale = 5
         for r in payload["supplier_links"]:
             name = (r.get("name") or "").strip()
             key = re.sub(r"\s*[\(（].*?[\)）]", "", name).lower().strip()
