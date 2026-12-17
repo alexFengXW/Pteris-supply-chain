@@ -1,4 +1,8 @@
-# 关键词库 v3（2026-12-17 按内部初审名单扩展）
+# 关键词库 v3.1（2026-12-17 按内部初审名单扩展 + 客户指定锚点）
+
+> **每日必跑的锚点在 `docs/daily-search-anchors.md`**（A1 Fabrication+conveyor / A2 Fabrication+sortation /
+> A3 Fabrication+baggage / A4 Metal Work / A5 manufacturing）。本文件是完整词库，锚点是其最小执行集。
+
 
 来源：对 17 家内部初审厂商的官网能力页做词频归纳，把「他们怎么描述自己」变成「我们怎么搜别人」。
 用法：每条检索式 = **角色词 × 能力词 × 垂直词 × 地域/资质词**，四段至少各取一个。
@@ -77,3 +81,14 @@ site:<domain> ("baggage" OR "sortation" OR "conveyor")
 - 命中率最高的角色词：`contract manufacturer` + `fabrication` → Cupples' J&J、AmeriTex
 - 完全失效的词：单独 `metal fabrication`（全是目录页）、`precision machining`（全是机加所，垂直不符）、
   单独缩写（SDG / Overkill / N3xt Level 这类，没有主体可锚定）
+
+## 八、v3.1 增补（客户指定锚点，2026-12-17）
+
+客户指定加入每日检索的三个词族，已写成 A1–A5 五组锚点（见 `docs/daily-search-anchors.md`）：
+
+- **Fabrication + conveyor / sortation / baggage**：把动词 `fabrication` 和行业词硬绑，逼出「给输送/分拣/行李做件的厂」。
+- **Metal Work**：美国中小加工厂首页高频原话（"custom metal work"、"metal work services"），比 `fabricator` 覆盖更广，能捞到不投 SEO 的老厂。
+- **manufacturing**：往上抬一层，命中自称 `manufacturer` 的输送设备厂（既做整机又做件），转化率高于纯钣金厂。
+
+这三个词单用都会退化（`Metal Work` 单搜出装修公司，`manufacturing` 单搜出上市公司财报），
+**必须与 conveyor / sortation / baggage / material handling 之一 AND，并带州名**。
