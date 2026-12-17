@@ -1,0 +1,79 @@
+# 关键词库 v3（2026-12-17 按内部初审名单扩展）
+
+来源：对 17 家内部初审厂商的官网能力页做词频归纳，把「他们怎么描述自己」变成「我们怎么搜别人」。
+用法：每条检索式 = **角色词 × 能力词 × 垂直词 × 地域/资质词**，四段至少各取一个。
+
+## 一、角色词（决定这家厂是干嘛的）
+
+- 加工侧：`contract manufacturer` / `job shop` / `custom fabricator` / `precision sheet metal fabricator` / `metal fabrication company` / `build-to-print`
+- 设备侧：`conveyor manufacturer` / `sortation system manufacturer` / `material handling equipment manufacturer` / `OEM`
+- 安装侧：`conveyor installation contractor` / `millwright` / `rigging contractor` / `machinery mover` / `field services` / `mechanical contractor`
+- 混合：`design-build fabricator` / `turnkey material handling` / `fabricate and install`
+
+## 二、能力词（决定能不能做 BHS 的件）
+
+**下料**
+`fiber laser`（10kW / 20kW / 50kW）/ `tube laser` / `waterjet` / `high-definition plasma` / `CNC punch` / `turret punch` / `shearing`
+
+**成形**
+`CNC press brake` / `panel bender` / `plate rolling` / `four-roll forming` / `stamping` / `deep draw` / `tube bending`
+
+**连接**
+`MIG` / `TIG` / `robotic welding` / `spot welding` / `stud welding` / `AWS D1.1` / `AWS CWF` / `certified welders`
+
+**机加**
+`CNC machining` / `boring mill` / `horizontal machining` / `vertical turning` / `Swiss turning` / `wire EDM` / `Blanchard grinding`
+
+**表面**
+`powder coating` / `wet paint` / `anodizing` / `galvanizing` / `zinc plating` / `brushing` / `graining` / `passivation`
+
+**装配与工程**
+`hardware insertion` / `assembly` / `subassembly` / `design for manufacturability` / `DFM` / `reverse engineering` / `CAD/CAM`
+
+## 三、垂直词（决定是不是这个行业，硬门槛）
+
+- 机场：`baggage handling system` / `BHS` / `baggage conveyor` / `carousel` / `tilt tray sorter` / `early bag storage` / `TSA screening` / `in-line screening`
+- 分拣与输送：`sortation` / `sorter` / `conveyor systems` / `accumulation conveyor` / `overhead conveyor` / `telescoping conveyor` / `merging` / `induction`
+- 场景：`parcel and delivery` / `package handling` / `postal sorting` / `distribution center` / `fulfillment` / `air cargo` / `warehouse automation`
+- 相近可转化：`material handling` / `automated storage and retrieval` / `ASRS`
+
+## 四、规模与资质词（决定能不能扛项目）
+
+- 规模：`sq ft facility` / `square feet manufacturing` / `employees` / `multi-site` / `second shift` / `24/7`
+- 资质：`ISO 9001:2015` / `AS9100` / `AWS D1.1` / `AWS CWF` / `CAGE code` / `ITAR` / `UL listed` / `IATF 16949`
+- 承包与合规：`EMR` / `OSHA 30` / `bonding capacity` / `prevailing wage` / `DBE` / `MBE` / `SBE` / `union` / `non-union` / `badge access`
+
+## 五、检索式模板（可直接粘）
+
+```
+# 品类 A：找能供 BHS 结构件/钣金件的厂
+("baggage handling" OR "sortation" OR "conveyor") "sheet metal" fabricator ("ISO 9001" OR "AWS") <state>
+
+# 品类 A：找厚板/大件能力（转盘、机架）
+"fiber laser" ("20kW" OR "50kW") "press brake" fabricator ("conveyor" OR "material handling") <state>
+
+# 品类 A：找既做设备又做件的（最容易转化）
+("conveyor manufacturer" OR "material handling equipment") ("custom fabrication" OR "contract manufacturing") <state>
+
+# 品类 B：找能进机场施工的分包
+("conveyor installation" OR "millwright") ("airport" OR "baggage") ("night" OR "phased" OR "badge") <state>
+
+# 品类 B：找 millwright 带加工能力的（供件+安装一体）
+millwright ("fabrication" OR "machine shop") ("conveyor" OR "sortation") <state>
+
+# 反向验证：确认真在干这行
+site:<domain> ("baggage" OR "sortation" OR "conveyor")
+```
+
+## 六、本轮新增的词（原库里没有的）
+
+`build-to-print`、`four-roll forming`、`Blanchard grinding`、`hardware insertion`、`CAGE code`、`AWS CWF`、
+`telescoping conveyor`、`overhead conveyor`、`air cargo`、`parcel and delivery`、`food and grocery distribution`、
+`badge access`、`phased installation`、`stainless skid`、`DFM / design for manufacturability`。
+
+## 七、用词的效果（本轮实证）
+
+- 命中率最高的组合：`conveyor` + `sheet metal` + 州名 → 找到 VALCO（官网自己写「serve the conveyor and sorting industry」）
+- 命中率最高的角色词：`contract manufacturer` + `fabrication` → Cupples' J&J、AmeriTex
+- 完全失效的词：单独 `metal fabrication`（全是目录页）、`precision machining`（全是机加所，垂直不符）、
+  单独缩写（SDG / Overkill / N3xt Level 这类，没有主体可锚定）
