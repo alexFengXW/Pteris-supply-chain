@@ -106,10 +106,10 @@
     if (!r) return;
     askConfirm("从供应链清单删除", "删除「" + r.name + "」后，它不再出现在供应链清单里。删除后 10 秒内可以点「撤回」恢复，记录本身不会被改动。", "删除").then(function (ok) {
       if (!ok) return;
-      DELETED.push(id); saveDeleted(); renderTable();
+      DELETED.push(id); saveDeleted(); renderTable(); renderMap();
       toast("已从清单删除「" + r.name + "」", function () {
         DELETED = DELETED.filter(function (x) { return x !== id; });
-        saveDeleted(); renderTable();
+        saveDeleted(); renderTable(); renderMap();
       });
     });
   }
@@ -192,9 +192,18 @@
   }
 
   /* ── 地图 ─────────────────────────────────────────────────────────── */
+  /* 地图点位只反映「供应链清单里还在」的供应商：清单里删掉的，点位跟着消失 */
+  function keptNames(p) {
+    return (p.names || []).filter(function (nm) {
+      var r = byName(nm);
+      if (!r) return false;
+      return DELETED.indexOf(r.id) < 0;
+    });
+  }
   function pinKind(p) {
-    var recs = (p.names || []).map(byName).filter(Boolean);
-    if (recs.length && recs.every(function (r) { return r.watchlist; })) return "watch";
+    var recs = keptNames(p).map(byName).filter(Boolean);
+    if (!recs.length) return null;
+    if (recs.every(function (r) { return r.watchlist; })) return "watch";
     return p.kind === "ok" ? "ok" : "todo";
   }
   function renderMap() {
@@ -205,10 +214,13 @@
       parts.push('<path class="state" data-state="' + esc(s.n) + '" d="' + s.d + '"><title>' + esc(s.n) + "</title></path>");
     });
     parts.push('</g><g class="pins">');
+    var shown = 0;
     (MAP.points || []).forEach(function (p, i) {
       var kind = pinKind(p);
+      if (!kind) return;                 // 该点位上的供应商已在清单里被删除
+      shown++;
       var label = p.city_cn || p.city || "";
-      var n = p.names ? p.names.length : 1;
+      var n = keptNames(p).length;
       parts.push(
         '<g class="pin ' + kind + '" data-pin="' + i + '" transform="translate(' + p.x + "," + p.y + ')" tabindex="0" role="button">' +
         '<circle class="halo" r="11"></circle><circle class="core" r="4.6"></circle>' +
@@ -222,7 +234,7 @@
       g.addEventListener("click", function () { openPin(p); });
       g.addEventListener("keydown", function (e) { if (e.key === "Enter") openPin(p); });
       g.addEventListener("mouseenter", function () {
-        (p.names || []).forEach(function (nm) {
+        keptNames(p).forEach(function (nm) {
           var r = byName(nm);
           if (!r || !r.state) return;
           var el = host.querySelector('.state[data-state="' + stateName(r.state) + '"]');
@@ -236,13 +248,16 @@
     var foot = $("#map-foot");
     if (foot) {
       var un = (MAP.unlocated || []).length;
-      foot.innerHTML = "<span>点位 " + (MAP.points || []).length + " 个 · 同城合并 · 美国 48 州 Albers 等积投影</span>" +
-        "<span>" + (un ? "未定位 " + un + " 家（总部地址未公开）" : "全部记录已定位") + "</span>";
+      var hiddenPins = (MAP.points || []).length - shown;
+      foot.innerHTML = "<span>点位 " + shown + " 个 · 同城合并 · 美国 48 州 Albers 等积投影</span>" +
+        "<span>" + (un ? "未定位 " + un + " 家（总部地址未公开）" : "全部记录已定位") +
+        (hiddenPins > 0 ? " · 已从清单删除 " + DELETED.length + " 家，数据点已同步移除" : "") + "</span>";
     }
   }
   function openPin(p) {
-    if (!p || !p.names || !p.names.length) return;
-    openDialog(byName(p.names[0]));
+    var names = keptNames(p);
+    if (!names.length) return;
+    openDialog(byName(names[0]));
   }
   function bindMapControls() {
     var ctrl = $("#us-map-ctrl");
