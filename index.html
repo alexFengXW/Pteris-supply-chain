@@ -27,6 +27,7 @@
     </a>
     <nav aria-label="主导航">
       <a class="current" href="#suppliers">供应商</a>
+      <a href="#track">跟进台账</a>
       <a href="#rfq">RFQ 问询清单</a>
       <a href="#criteria">判据</a>
     </nav>
@@ -138,6 +139,41 @@
     </div>
   </section>
 
+  <section class="section wrap" id="track">
+    <div class="section-head">
+      <div>
+        <span class="kicker">FOLLOW-UP LEDGER · 专员跟进</span>
+        <h2>跟进台账</h2>
+      </div>
+      <p>在供应商详情里点「开始跟进」，这条就转到本表：<b>保留供应商名称与品类</b>，其余九个维度由专员自己填。
+        当前状态是唯一的下拉项（S0–S6 / H / R），状态更新日由系统写；<b>任何字段一改，状态更新日自动改成当天</b>。
+        记录存在本机浏览器，换机器或清缓存会丢，重要进展请及时导出留档。</p>
+    </div>
+    <div class="card">
+      <div class="sc-bar">
+        <span id="tr-count">—</span>
+        <span class="sc-hint">点单元格直接改，改完自动保存 · 列多可左右拖动（供应商列已钉住）· 最右 × 移出跟进</span>
+      </div>
+      <p class="tr-warn" id="tr-warn" hidden>当前浏览器不允许本地存储（可能处于隐私模式），本次填写的内容刷新后会丢失。</p>
+      <div class="sc-table-wrap tr-wrap">
+        <table class="sc-table tr-table">
+          <colgroup>
+            <col style="width:132px"><col style="width:80px"><col style="width:98px"><col style="width:92px">
+            <col style="width:222px"><col style="width:200px"><col style="width:190px"><col style="width:104px">
+            <col style="width:86px"><col style="width:126px"><col style="width:150px"><col style="width:32px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>供应商</th><th>品类</th><th>当前状态</th><th>状态更新日</th><th>已具备证据</th>
+              <th>进下一状态的缺口</th><th>下一步动作</th><th>报价可采信度</th><th>负责人</th><th>目标日</th><th>备注</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tr-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section wrap" id="rfq">
     <div class="section-head">
       <div>
@@ -145,7 +181,7 @@
         <h2>RFQ 问询清单</h2>
       </div>
       <p>两份清单按品类分开：每个问题都对应一条判据，答不上来就降级。用来把「官网看起来很强」的厂筛成「能交付」的厂——
-        规范不等于认证，认证不等于产能，产能不等于交付过 live airport。</p>
+        规范不等于认证，认证不等于产能，产能不等于交付过 live airport。<b>清单可改</b>：点文字直接编辑，可无限添加节点、删除单条，改动存在本机浏览器。</p>
     </div>
     <div class="cols2" id="rfq-cols"></div>
   </section>
