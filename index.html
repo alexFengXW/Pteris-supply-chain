@@ -130,7 +130,7 @@
           <thead>
             <tr>
               <th>供应商</th><th>品类</th><th>总部</th><th>核心工序</th>
-              <th>垂直度</th><th>工序分</th><th>证据</th><th>核查日</th>
+              <th>垂直度</th><th>工序分</th><th>证据</th><th>核查日</th><th></th>
             </tr>
           </thead>
           <tbody id="sc-body"></tbody>
@@ -153,6 +153,7 @@
       <div class="sc-bar">
         <span id="tr-count">—</span>
         <span class="sc-hint">点单元格直接改，改完自动保存 · 列多可左右拖动（供应商列已钉住）· 最右 × 移出跟进</span>
+        <button id="tr-export" class="sc-reset sc-export tr-export" type="button">导出 Excel</button>
       </div>
       <p class="tr-warn" id="tr-warn" hidden>当前浏览器不允许本地存储（可能处于隐私模式），本次填写的内容刷新后会丢失。</p>
       <div class="sc-table-wrap tr-wrap">
@@ -248,6 +249,20 @@
   </div>
   <div id="dialog-body"></div>
 </dialog>
+
+<dialog id="confirm-dialog" class="confirm-dialog">
+  <h3 id="cf-title">确认操作</h3>
+  <p id="cf-text"></p>
+  <div class="cf-actions">
+    <button id="cf-cancel" class="cf-btn" type="button">取消</button>
+    <button id="cf-ok" class="cf-btn danger" type="button">确认</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden>
+  <span id="toast-msg"></span>
+  <button id="toast-undo" type="button" hidden>撤回</button>
+</div>
 
 <script src="app.js" defer></script>
 </body>
