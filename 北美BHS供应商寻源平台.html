@@ -218,6 +218,76 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
 .foot { display: flex; align-items: center; gap: 14px; padding: 22px 0; font-size: 11.5px; color: var(--txt-2); }
 .foot img { height: 24px; }
 
+/* ── 跟进台账 ───────────────────────────────────────────────────────── */
+.tr-wrap { max-height: 720px; }
+table.tr-table { min-width: 1520px; table-layout: fixed; }
+table.tr-table th { white-space: nowrap; }
+table.tr-table td { vertical-align: top; padding: 5px 7px; cursor: default; }
+table.tr-table tbody tr:hover { background: transparent; }
+/* 横向滚动时把「供应商」列钉住，避免滚到右侧后不知道在看谁 */
+table.tr-table th:first-child, table.tr-table td:first-child {
+  position: sticky; left: 0; z-index: 3; background: var(--bg-2); box-shadow: 1px 0 0 var(--line); }
+table.tr-table thead th:first-child { z-index: 4; background: var(--bg-1); }
+.tr-name b { display: block; font-size: 12.5px; line-height: 1.35; }
+.tr-name .tr-id { font-family: var(--mono); font-size: 10px; color: var(--txt-2); }
+.tr-in { display: block; width: 100%; box-sizing: border-box; border: 1px solid transparent; background: transparent;
+  border-radius: 5px; padding: 4px 6px; font-family: var(--font); font-size: 12px; line-height: 1.45;
+  color: var(--txt-0); resize: none; min-height: 26px; }
+.tr-in::placeholder { color: var(--txt-2); opacity: .65; }
+.tr-in:hover { border-color: var(--line); }
+.tr-in:focus { outline: none; border-color: var(--cyan); background: var(--bg-2); box-shadow: 0 0 0 2px rgba(11, 127, 150, .1); }
+.tr-datein { min-height: 0; padding: 2px 4px; font-size: 11.5px; font-family: var(--mono); }
+.tr-datein::-webkit-calendar-picker-indicator { opacity: .5; }
+.tr-sel { width: 100%; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg-2);
+  color: var(--txt-0); font-family: var(--font); font-size: 12px; padding: 4px 5px; cursor: pointer; }
+.tr-sel:focus { outline: 2px solid rgba(11, 127, 150, .18); border-color: var(--cyan); }
+.tr-sel.st-S6 { border-color: var(--green); color: var(--green); font-weight: 600; }
+.tr-sel.st-H { border-color: var(--amber); color: #9a6b00; }
+.tr-sel.st-R { color: var(--txt-2); }
+.tr-date { font-family: var(--mono); font-size: 11.5px; color: var(--txt-1); white-space: nowrap; }
+.tr-del { border: 0; background: transparent; color: var(--txt-2); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.tr-del:hover { color: var(--red); }
+.tr-empty { text-align: center; color: var(--txt-2); font-size: 12.5px; padding: 22px 12px !important; }
+.tr-flash td { background: rgba(11, 127, 150, .1); transition: background .5s; }
+.tr-warn { font-size: 12px; color: var(--red); background: rgba(214, 69, 69, .07);
+  border-left: 3px solid var(--red); padding: 7px 12px; border-radius: 0 6px 6px 0; margin: 0 0 10px; }
+
+/* 弹窗内「专员操作」 */
+.follow-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-follow { border: 1px solid var(--cyan); background: var(--cyan); color: #fff; border-radius: 7px;
+  padding: 7px 15px; font-family: var(--font); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.btn-follow:hover { filter: brightness(1.07); }
+.btn-follow.ghost { background: transparent; color: var(--cyan); font-weight: 500; }
+.btn-follow.ghost:hover { background: rgba(11, 127, 150, .08); }
+.follow-meta { font-size: 11.8px; color: var(--txt-2); }
+
+/* ── RFQ 可编辑 ─────────────────────────────────────────────────────── */
+.rfq-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rfq-n { font-family: var(--mono); font-size: 11px; color: var(--txt-2); white-space: nowrap; }
+.rfq-tip { margin-bottom: 6px; }
+ol.rfq li { padding-right: 28px; }
+.rfq-q, .rfq-why { border-radius: 4px; padding: 1px 4px; margin: -1px -4px; outline: none; }
+.rfq-q { font-weight: 600; color: var(--txt-0); font-size: 12.8px; }
+.rfq-why { color: var(--txt-2); font-size: 11.5px; }
+.rfq-q:hover, .rfq-why:hover { background: rgba(11, 127, 150, .06); }
+.rfq-q:focus, .rfq-why:focus { background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--cyan); }
+.rfq-w { font-size: 11.5px; color: var(--txt-2); margin-top: 3px; }
+.rfq-lbl { color: var(--cyan-dim); margin-right: 4px; }
+.rfq-lbl::after { content: "："; }
+.rfq-del { position: absolute; right: 0; top: 8px; border: 0; background: transparent; color: var(--txt-2);
+  font-size: 15px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.rfq-del:hover { color: var(--red); }
+.rfq-add, .rfq-reset { font-family: var(--font); font-size: 11.5px; border-radius: 7px; padding: 6px 11px;
+  cursor: pointer; background: transparent; }
+.rfq-add { border: 1px dashed var(--line-strong); color: var(--txt-1); width: 100%; margin-top: 8px; }
+.rfq-add:hover { border-color: var(--cyan); color: var(--cyan); }
+.rfq-reset { border: 0; color: var(--txt-2); margin-top: 4px; }
+.rfq-reset:hover { color: var(--red); }
+
+@media (max-width: 1080px) {
+  .tr-table { min-width: 1400px; }
+}
+
 @media (max-width: 1080px) {
   .wrap { width: calc(100% - 32px); }
   .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -248,6 +318,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
     </a>
     <nav aria-label="主导航">
       <a class="current" href="#suppliers">供应商</a>
+      <a href="#track">跟进台账</a>
       <a href="#rfq">RFQ 问询清单</a>
       <a href="#criteria">判据</a>
     </nav>
@@ -359,6 +430,41 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
     </div>
   </section>
 
+  <section class="section wrap" id="track">
+    <div class="section-head">
+      <div>
+        <span class="kicker">FOLLOW-UP LEDGER · 专员跟进</span>
+        <h2>跟进台账</h2>
+      </div>
+      <p>在供应商详情里点「开始跟进」，这条就转到本表：<b>保留供应商名称与品类</b>，其余九个维度由专员自己填。
+        当前状态是唯一的下拉项（S0–S6 / H / R），状态更新日由系统写；<b>任何字段一改，状态更新日自动改成当天</b>。
+        记录存在本机浏览器，换机器或清缓存会丢，重要进展请及时导出留档。</p>
+    </div>
+    <div class="card">
+      <div class="sc-bar">
+        <span id="tr-count">—</span>
+        <span class="sc-hint">点单元格直接改，改完自动保存 · 列多可左右拖动（供应商列已钉住）· 最右 × 移出跟进</span>
+      </div>
+      <p class="tr-warn" id="tr-warn" hidden>当前浏览器不允许本地存储（可能处于隐私模式），本次填写的内容刷新后会丢失。</p>
+      <div class="sc-table-wrap tr-wrap">
+        <table class="sc-table tr-table">
+          <colgroup>
+            <col style="width:132px"><col style="width:80px"><col style="width:98px"><col style="width:92px">
+            <col style="width:222px"><col style="width:200px"><col style="width:190px"><col style="width:104px">
+            <col style="width:86px"><col style="width:126px"><col style="width:150px"><col style="width:32px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>供应商</th><th>品类</th><th>当前状态</th><th>状态更新日</th><th>已具备证据</th>
+              <th>进下一状态的缺口</th><th>下一步动作</th><th>报价可采信度</th><th>负责人</th><th>目标日</th><th>备注</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tr-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section wrap" id="rfq">
     <div class="section-head">
       <div>
@@ -366,7 +472,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
         <h2>RFQ 问询清单</h2>
       </div>
       <p>两份清单按品类分开：每个问题都对应一条判据，答不上来就降级。用来把「官网看起来很强」的厂筛成「能交付」的厂——
-        规范不等于认证，认证不等于产能，产能不等于交付过 live airport。</p>
+        规范不等于认证，认证不等于产能，产能不等于交付过 live airport。<b>清单可改</b>：点文字直接编辑，可无限添加节点、删除单条，改动存在本机浏览器。</p>
     </div>
     <div class="cols2" id="rfq-cols"></div>
   </section>
@@ -461,6 +567,35 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
     TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
     WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "District of Columbia"
   };
+  /* ── 专员跟进 / RFQ 本地台账 ──────────────────────────────────────── */
+  var TRACK_KEY = "pteris.track.v1", RFQ_KEY = "pteris.rfq.v1";
+  var STAGES = [["S0", "待初筛"], ["S1", "待验证"], ["S2", "验证中"], ["S3", "已审厂"], ["S4", "已准入"],
+    ["S5", "试单中"], ["S6", "合格供方"], ["H", "暂缓"], ["R", "淘汰"]];
+  var TRACK_FIELDS = [["evidence", "已具备证据"], ["gap", "进下一状态的缺口"], ["next", "下一步动作"],
+    ["quote", "报价可采信度"], ["owner", "负责人"], ["note", "备注"]];
+  var TRACK = [], RFQ = null, STORE_OK = true, saveTimer = null;
+
+  function storeGet(k, dflt) {
+    try { var s = window.localStorage.getItem(k); return s ? JSON.parse(s) : dflt; }
+    catch (e) { STORE_OK = false; return dflt; }
+  }
+  function storeSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); STORE_OK = true; return true; }
+    catch (e) { STORE_OK = false; return false; }
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function stageLabel(k) { for (var i = 0; i < STAGES.length; i++) if (STAGES[i][0] === k) return STAGES[i][0] + " " + STAGES[i][1]; return k || "未设"; }
+  function stageBadge(k) { return k === "S6" ? "ok" : (k === "H" ? "warn" : (k === "R" ? "muted" : "info")); }
+  function byId(id) {
+    for (var i = 0; i < INTEL.supplier_links.length; i++) if (INTEL.supplier_links[i].id === id) return INTEL.supplier_links[i];
+    return null;
+  }
+  function findTrack(id) { for (var i = 0; i < TRACK.length; i++) if (TRACK[i].id === id) return TRACK[i]; return null; }
+  function loadTrack() { var d = storeGet(TRACK_KEY, []); TRACK = Array.isArray(d) ? d : []; }
+  function saveTrack() { storeSet(TRACK_KEY, TRACK); var w = $("#tr-warn"); if (w) w.hidden = STORE_OK; }
+  function autoGrow(el) { if (!el) return; el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight || 24, 150) + "px"; }
+
   var PROC_CN = {
     laser: "激光下料", bending: "折弯", welding: "焊接", brushing: "拉丝",
     coating: "表面处理", assembly: "装配", drilling: "钻孔", machining: "机加工", punching: "冲压"
@@ -781,6 +916,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
     if (r.todo && r.todo !== "未披露") html.push('<div class="dlg-sec"><h4>待补证 / 下一步</h4><p>' + esc(r.todo) + "</p></div>");
     if (r.watchlist) html.push('<div class="dlg-sec"><h4>观察名单</h4><p><b>出局原因：</b>' + esc(dash(r.reject_reason)) +
       "<br><b>复活条件：</b>" + esc(dash(r.revive_condition)) + "</p></div>");
+    html.push('<div class="dlg-sec"><h4>专员操作</h4>' + followBox(r) + "</div>");
     html.push('<div class="dlg-sec"><h4>来源台账（' + srcs.length + "）</h4><ul class=\"src-list\">" +
       srcs.map(function (s) {
         return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url) + "</a>" +
@@ -789,25 +925,202 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
           (s.note && s.note !== "未披露" ? '<br><span class="src-meta">' + esc(s.note) + "</span>" : "") + "</li>";
       }).join("") + "</ul></div>");
     $("#dialog-body").innerHTML = html.join("");
+    bindFollow(r.id);
     var dlg = $("#detail-dialog");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
+
+  /* ── 跟进台账 ─────────────────────────────────────────────────────── */
+  function startTrack(id) {
+    var r = byId(id);
+    if (!r) return;
+    if (findTrack(id)) { gotoRow(id); return; }
+    TRACK.push({
+      id: id, name: r.name, cat: r.vendor_category, status: "S0", statusDate: todayStr(),
+      evidence: "", gap: "", next: "", quote: "", owner: "", target: "", note: "", startedAt: todayStr()
+    });
+    saveTrack(); renderTrack(); gotoRow(id);
+  }
+  function gotoRow(id) {
+    var sec = $("#track");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () {
+      var tr = document.querySelector('#tr-body tr[data-tid="' + id + '"]');
+      if (!tr) return;
+      tr.classList.add("tr-flash");
+      setTimeout(function () { tr.classList.remove("tr-flash"); }, 1800);
+    }, 260);
+  }
+  function followBox(r) {
+    var t = findTrack(r.id);
+    if (!t) {
+      return '<div class="follow-box"><button class="btn-follow" type="button" id="dlg-follow">开始跟进</button>' +
+        '<span class="follow-meta">点一下，本条转入「跟进台账」：保留供应商名称与品类，其余九个维度由专员填写。</span></div>';
+    }
+    return '<div class="follow-box"><span class="badge ' + stageBadge(t.status) + '">' + esc(stageLabel(t.status)) + "</span>" +
+      '<span class="follow-meta">已在跟进 · 状态更新日 ' + esc(t.statusDate || "—") +
+      (t.owner ? " · 负责人 " + esc(t.owner) : "") + '</span>' +
+      '<button class="btn-follow ghost" type="button" id="dlg-goto-track">打开跟进台账</button></div>';
+  }
+  function bindFollow(id) {
+    var b = $("#dlg-follow"), g = $("#dlg-goto-track");
+    if (b) b.addEventListener("click", function () {
+      startTrack(id);
+      var d = $("#detail-dialog"); if (d && d.close) d.close();
+    });
+    if (g) g.addEventListener("click", function () {
+      var d = $("#detail-dialog"); if (d && d.close) d.close();
+      gotoRow(id);
+    });
+  }
+  function renderTrack() {
+    var body = $("#tr-body"); if (!body) return;
+    var cnt = $("#tr-count");
+    if (cnt) cnt.innerHTML = TRACK.length
+      ? "已跟进 <b>" + TRACK.length + "</b> 家 · 候选池共 " + INTEL.supplier_links.length + " 家"
+      : "尚未开始跟进 · 候选池共 " + INTEL.supplier_links.length + " 家";
+    var w = $("#tr-warn"); if (w) w.hidden = STORE_OK;
+    if (!TRACK.length) {
+      body.innerHTML = '<tr><td colspan="12" class="tr-empty">还没有跟进记录。打开任一供应商详情，点「开始跟进」，这条就会转到本表。</td></tr>';
+      return;
+    }
+    body.innerHTML = TRACK.map(function (t) {
+      return '<tr data-tid="' + esc(t.id) + '">' +
+        '<td class="tr-name"><b>' + esc(t.name) + '</b><span class="tr-id">' + esc(t.id) + "</span></td>" +
+        "<td>" + catBadge(t.cat) + "</td>" +
+        '<td><select class="tr-sel st-' + esc(t.status) + '" data-f="status">' +
+          STAGES.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === t.status ? " selected" : "") + ">" + s[0] + " " + s[1] + "</option>"; }).join("") +
+        "</select></td>" +
+        '<td class="tr-date" data-f="statusDate">' + esc(t.statusDate || "—") + "</td>" +
+        ["evidence", "gap", "next", "quote", "owner"].map(function (k) {
+          var label = "";
+          TRACK_FIELDS.forEach(function (f) { if (f[0] === k) label = f[1]; });
+          return "<td><textarea class=\"tr-in\" rows=\"1\" data-f=\"" + k + "\" placeholder=\"" + label + "\">" + esc(t[k] || "") + "</textarea></td>";
+        }).join("") +
+        '<td><input class="tr-in tr-datein" type="date" data-f="target" value="' + esc(t.target || "") + '"></td>' +
+        '<td><textarea class="tr-in" rows="1" data-f="note" placeholder="备注">' + esc(t.note || "") + "</textarea></td>" +
+        '<td><button class="tr-del" type="button" data-del="' + esc(t.id) + '" title="移出跟进">×</button></td>' +
+      "</tr>";
+    }).join("");
+    $$("#tr-body textarea").forEach(autoGrow);
+  }
+  function bindTrack() {
+    var body = $("#tr-body"); if (!body) return;
+    function touchRow(tr, rec, f) {
+      if (f !== "statusDate") {
+        rec.statusDate = todayStr();
+        var d = tr.querySelector('[data-f="statusDate"]');
+        if (d) d.textContent = rec.statusDate;
+      }
+      saveTrack();
+    }
+    body.addEventListener("change", function (e) {
+      var el = e.target, tr = el.closest("tr"), f = el.getAttribute("data-f");
+      if (!tr || !f) return;
+      var rec = findTrack(tr.getAttribute("data-tid"));
+      if (!rec) return;
+      rec[f] = el.value;
+      if (f === "status") el.className = "tr-sel st-" + el.value;
+      touchRow(tr, rec, f);
+    });
+    body.addEventListener("input", function (e) {
+      var el = e.target;
+      if (el.tagName !== "TEXTAREA") return;
+      autoGrow(el);
+      var tr = el.closest("tr"), f = el.getAttribute("data-f");
+      if (!tr || !f) return;
+      var rec = findTrack(tr.getAttribute("data-tid"));
+      if (!rec) return;
+      rec[f] = el.value;
+      touchRow(tr, rec, f);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveTrack, 600);
+    });
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-del]");
+      if (!b) return;
+      var id = b.getAttribute("data-del"), rec = findTrack(id);
+      if (!rec) return;
+      if (!window.confirm("把「" + rec.name + "」移出跟进台账？该行已填内容会一并删除。")) return;
+      TRACK = TRACK.filter(function (t) { return t.id !== id; });
+      saveTrack(); renderTrack();
+    });
+  }
+
+  /* ── RFQ（可编辑） ────────────────────────────────────────────────── */
+  function defaultRFQ() {
+    var g = { fabricator: [], installer: [] };
+    (INTEL.rfq_items || []).forEach(function (r) {
+      (g[r.vendor_category] || g.fabricator).push({ question: r.question || "", why: r.why || "", expected: r.expected || "" });
+    });
+    return g;
+  }
+  function loadRFQ() {
+    var saved = storeGet(RFQ_KEY, null);
+    RFQ = (saved && saved.fabricator && saved.installer) ? saved : defaultRFQ();
+  }
+  function saveRFQ() { storeSet(RFQ_KEY, RFQ); }
 
   /* ── RFQ ──────────────────────────────────────────────────────────── */
   function renderRFQ() {
     var host = $("#rfq-cols");
     if (!host) return;
-    var groups = { fabricator: [], installer: [] };
-    (INTEL.rfq_items || []).forEach(function (r) { (groups[r.vendor_category] || groups.fabricator).push(r); });
     host.innerHTML = ["fabricator", "installer"].map(function (cat) {
-      var items = groups[cat];
-      return '<div class="card"><h3>品类 ' + (cat === "fabricator" ? "A" : "B") + " · " + CAT[cat] + "</h3>" +
-        '<p class="sub">' + items.length + " 项问询 · 每项对应一条判据，答不上来即降级</p><ol class=\"rfq\">" +
-        items.map(function (q) {
-          return "<li><b>" + esc(q.question) + "</b><span>为什么问：" + esc(q.why || "") +
-            (q.expected ? " · 期望：" + esc(q.expected) : "") + "</span></li>";
-        }).join("") + "</ol></div>";
+      var items = RFQ[cat] || [];
+      return '<div class="card rfq-card" data-cat="' + cat + '">' +
+        '<div class="rfq-head"><h3>品类 ' + (cat === "fabricator" ? "A" : "B") + " · " + CAT[cat] + "</h3>" +
+          '<span class="rfq-n">' + items.length + " 项</span></div>" +
+        '<p class="sub rfq-tip">文字可直接点开修改；「＋ 添加节点」可无限追加，「×」删除单条。改动自动存在本机浏览器。</p>' +
+        '<ol class="rfq">' + items.map(function (q, i) {
+          return '<li data-i="' + i + '">' +
+            '<div class="rfq-q" contenteditable="true" data-f="question" spellcheck="false">' + esc(q.question || "") + "</div>" +
+            '<div class="rfq-w"><span class="rfq-lbl">为什么问</span>' +
+              '<span class="rfq-why" contenteditable="true" data-f="why" spellcheck="false">' + esc(q.why || "") + "</span></div>" +
+            '<div class="rfq-w"><span class="rfq-lbl">期望</span>' +
+              '<span class="rfq-why" contenteditable="true" data-f="expected" spellcheck="false">' + esc(q.expected || "") + "</span></div>" +
+            '<button class="rfq-del" type="button" data-rfq-del="' + i + '" title="删除该节点">×</button>' +
+          "</li>";
+        }).join("") + "</ol>" +
+        '<button class="rfq-add" type="button" data-rfq-add="' + cat + '">＋ 添加节点</button>' +
+        '<button class="rfq-reset" type="button" data-rfq-reset="' + cat + '">恢复默认清单</button>' +
+      "</div>";
     }).join("");
+  }
+  function bindRFQ() {
+    var host = $("#rfq-cols"); if (!host) return;
+    var t = null;
+    host.addEventListener("input", function (e) {
+      var el = e.target, li = el.closest("li[data-i]");
+      if (!li || !el.getAttribute("data-f")) return;
+      var cat = el.closest(".rfq-card").getAttribute("data-cat"), i = +li.getAttribute("data-i");
+      if (!RFQ[cat] || !RFQ[cat][i]) return;
+      RFQ[cat][i][el.getAttribute("data-f")] = el.innerText.replace(/\u00a0/g, " ").trim();
+      clearTimeout(t); t = setTimeout(saveRFQ, 600);
+    });
+    host.addEventListener("click", function (e) {
+      var add = e.target.closest("[data-rfq-add]");
+      if (add) {
+        var cat = add.getAttribute("data-rfq-add");
+        RFQ[cat].push({ question: "新问询节点", why: "", expected: "" });
+        saveRFQ(); renderRFQ();
+        var card = host.querySelector('.rfq-card[data-cat="' + cat + '"]');
+        var last = card && card.querySelector("li:last-child .rfq-q");
+        if (last) { last.focus(); document.execCommand && document.execCommand("selectAll", false, null); }
+        return;
+      }
+      var del = e.target.closest("[data-rfq-del]");
+      if (del) {
+        var c2 = del.closest(".rfq-card").getAttribute("data-cat"), i = +del.getAttribute("data-rfq-del");
+        if (!window.confirm("删除这条问询节点？")) return;
+        RFQ[c2].splice(i, 1); saveRFQ(); renderRFQ(); return;
+      }
+      var rst = e.target.closest("[data-rfq-reset]");
+      if (rst) {
+        var c3 = rst.getAttribute("data-rfq-reset");
+        if (!window.confirm("把品类 " + (c3 === "fabricator" ? "A" : "B") + " 的清单恢复成默认问询项？自定义的节点会被清掉。")) return;
+        var d = defaultRFQ(); RFQ[c3] = d[c3]; saveRFQ(); renderRFQ();
+      }
+    });
   }
 
   /* ── 导出 ─────────────────────────────────────────────────────────── */
@@ -851,7 +1164,10 @@ footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top:
     load().then(function (res) {
       INTEL = res[0]; MAP = res[1];
       INTEL.sources.forEach(function (s) { SRC_INDEX[s.id] = s; });
-      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable(); renderRFQ(); bindDownload();
+      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable();
+      loadTrack(); renderTrack(); bindTrack();
+      loadRFQ(); renderRFQ(); bindRFQ();
+      bindDownload();
       var method = $("#method-text");
       if (method) method.textContent = INTEL.method || "";
       var close = $("#dialog-close");
