@@ -22,6 +22,35 @@
     TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
     WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "District of Columbia"
   };
+  /* ── 专员跟进 / RFQ 本地台账 ──────────────────────────────────────── */
+  var TRACK_KEY = "pteris.track.v1", RFQ_KEY = "pteris.rfq.v1";
+  var STAGES = [["S0", "待初筛"], ["S1", "待验证"], ["S2", "验证中"], ["S3", "已审厂"], ["S4", "已准入"],
+    ["S5", "试单中"], ["S6", "合格供方"], ["H", "暂缓"], ["R", "淘汰"]];
+  var TRACK_FIELDS = [["evidence", "已具备证据"], ["gap", "进下一状态的缺口"], ["next", "下一步动作"],
+    ["quote", "报价可采信度"], ["owner", "负责人"], ["note", "备注"]];
+  var TRACK = [], RFQ = null, STORE_OK = true, saveTimer = null;
+
+  function storeGet(k, dflt) {
+    try { var s = window.localStorage.getItem(k); return s ? JSON.parse(s) : dflt; }
+    catch (e) { STORE_OK = false; return dflt; }
+  }
+  function storeSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); STORE_OK = true; return true; }
+    catch (e) { STORE_OK = false; return false; }
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function stageLabel(k) { for (var i = 0; i < STAGES.length; i++) if (STAGES[i][0] === k) return STAGES[i][0] + " " + STAGES[i][1]; return k || "未设"; }
+  function stageBadge(k) { return k === "S6" ? "ok" : (k === "H" ? "warn" : (k === "R" ? "muted" : "info")); }
+  function byId(id) {
+    for (var i = 0; i < INTEL.supplier_links.length; i++) if (INTEL.supplier_links[i].id === id) return INTEL.supplier_links[i];
+    return null;
+  }
+  function findTrack(id) { for (var i = 0; i < TRACK.length; i++) if (TRACK[i].id === id) return TRACK[i]; return null; }
+  function loadTrack() { var d = storeGet(TRACK_KEY, []); TRACK = Array.isArray(d) ? d : []; }
+  function saveTrack() { storeSet(TRACK_KEY, TRACK); var w = $("#tr-warn"); if (w) w.hidden = STORE_OK; }
+  function autoGrow(el) { if (!el) return; el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight || 24, 150) + "px"; }
+
   var PROC_CN = {
     laser: "激光下料", bending: "折弯", welding: "焊接", brushing: "拉丝",
     coating: "表面处理", assembly: "装配", drilling: "钻孔", machining: "机加工", punching: "冲压"
@@ -342,6 +371,7 @@
     if (r.todo && r.todo !== "未披露") html.push('<div class="dlg-sec"><h4>待补证 / 下一步</h4><p>' + esc(r.todo) + "</p></div>");
     if (r.watchlist) html.push('<div class="dlg-sec"><h4>观察名单</h4><p><b>出局原因：</b>' + esc(dash(r.reject_reason)) +
       "<br><b>复活条件：</b>" + esc(dash(r.revive_condition)) + "</p></div>");
+    html.push('<div class="dlg-sec"><h4>专员操作</h4>' + followBox(r) + "</div>");
     html.push('<div class="dlg-sec"><h4>来源台账（' + srcs.length + "）</h4><ul class=\"src-list\">" +
       srcs.map(function (s) {
         return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url) + "</a>" +
@@ -350,25 +380,202 @@
           (s.note && s.note !== "未披露" ? '<br><span class="src-meta">' + esc(s.note) + "</span>" : "") + "</li>";
       }).join("") + "</ul></div>");
     $("#dialog-body").innerHTML = html.join("");
+    bindFollow(r.id);
     var dlg = $("#detail-dialog");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
+
+  /* ── 跟进台账 ─────────────────────────────────────────────────────── */
+  function startTrack(id) {
+    var r = byId(id);
+    if (!r) return;
+    if (findTrack(id)) { gotoRow(id); return; }
+    TRACK.push({
+      id: id, name: r.name, cat: r.vendor_category, status: "S0", statusDate: todayStr(),
+      evidence: "", gap: "", next: "", quote: "", owner: "", target: "", note: "", startedAt: todayStr()
+    });
+    saveTrack(); renderTrack(); gotoRow(id);
+  }
+  function gotoRow(id) {
+    var sec = $("#track");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () {
+      var tr = document.querySelector('#tr-body tr[data-tid="' + id + '"]');
+      if (!tr) return;
+      tr.classList.add("tr-flash");
+      setTimeout(function () { tr.classList.remove("tr-flash"); }, 1800);
+    }, 260);
+  }
+  function followBox(r) {
+    var t = findTrack(r.id);
+    if (!t) {
+      return '<div class="follow-box"><button class="btn-follow" type="button" id="dlg-follow">开始跟进</button>' +
+        '<span class="follow-meta">点一下，本条转入「跟进台账」：保留供应商名称与品类，其余九个维度由专员填写。</span></div>';
+    }
+    return '<div class="follow-box"><span class="badge ' + stageBadge(t.status) + '">' + esc(stageLabel(t.status)) + "</span>" +
+      '<span class="follow-meta">已在跟进 · 状态更新日 ' + esc(t.statusDate || "—") +
+      (t.owner ? " · 负责人 " + esc(t.owner) : "") + '</span>' +
+      '<button class="btn-follow ghost" type="button" id="dlg-goto-track">打开跟进台账</button></div>';
+  }
+  function bindFollow(id) {
+    var b = $("#dlg-follow"), g = $("#dlg-goto-track");
+    if (b) b.addEventListener("click", function () {
+      startTrack(id);
+      var d = $("#detail-dialog"); if (d && d.close) d.close();
+    });
+    if (g) g.addEventListener("click", function () {
+      var d = $("#detail-dialog"); if (d && d.close) d.close();
+      gotoRow(id);
+    });
+  }
+  function renderTrack() {
+    var body = $("#tr-body"); if (!body) return;
+    var cnt = $("#tr-count");
+    if (cnt) cnt.innerHTML = TRACK.length
+      ? "已跟进 <b>" + TRACK.length + "</b> 家 · 候选池共 " + INTEL.supplier_links.length + " 家"
+      : "尚未开始跟进 · 候选池共 " + INTEL.supplier_links.length + " 家";
+    var w = $("#tr-warn"); if (w) w.hidden = STORE_OK;
+    if (!TRACK.length) {
+      body.innerHTML = '<tr><td colspan="12" class="tr-empty">还没有跟进记录。打开任一供应商详情，点「开始跟进」，这条就会转到本表。</td></tr>';
+      return;
+    }
+    body.innerHTML = TRACK.map(function (t) {
+      return '<tr data-tid="' + esc(t.id) + '">' +
+        '<td class="tr-name"><b>' + esc(t.name) + '</b><span class="tr-id">' + esc(t.id) + "</span></td>" +
+        "<td>" + catBadge(t.cat) + "</td>" +
+        '<td><select class="tr-sel st-' + esc(t.status) + '" data-f="status">' +
+          STAGES.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === t.status ? " selected" : "") + ">" + s[0] + " " + s[1] + "</option>"; }).join("") +
+        "</select></td>" +
+        '<td class="tr-date" data-f="statusDate">' + esc(t.statusDate || "—") + "</td>" +
+        ["evidence", "gap", "next", "quote", "owner"].map(function (k) {
+          var label = "";
+          TRACK_FIELDS.forEach(function (f) { if (f[0] === k) label = f[1]; });
+          return "<td><textarea class=\"tr-in\" rows=\"1\" data-f=\"" + k + "\" placeholder=\"" + label + "\">" + esc(t[k] || "") + "</textarea></td>";
+        }).join("") +
+        '<td><input class="tr-in tr-datein" type="date" data-f="target" value="' + esc(t.target || "") + '"></td>' +
+        '<td><textarea class="tr-in" rows="1" data-f="note" placeholder="备注">' + esc(t.note || "") + "</textarea></td>" +
+        '<td><button class="tr-del" type="button" data-del="' + esc(t.id) + '" title="移出跟进">×</button></td>' +
+      "</tr>";
+    }).join("");
+    $$("#tr-body textarea").forEach(autoGrow);
+  }
+  function bindTrack() {
+    var body = $("#tr-body"); if (!body) return;
+    function touchRow(tr, rec, f) {
+      if (f !== "statusDate") {
+        rec.statusDate = todayStr();
+        var d = tr.querySelector('[data-f="statusDate"]');
+        if (d) d.textContent = rec.statusDate;
+      }
+      saveTrack();
+    }
+    body.addEventListener("change", function (e) {
+      var el = e.target, tr = el.closest("tr"), f = el.getAttribute("data-f");
+      if (!tr || !f) return;
+      var rec = findTrack(tr.getAttribute("data-tid"));
+      if (!rec) return;
+      rec[f] = el.value;
+      if (f === "status") el.className = "tr-sel st-" + el.value;
+      touchRow(tr, rec, f);
+    });
+    body.addEventListener("input", function (e) {
+      var el = e.target;
+      if (el.tagName !== "TEXTAREA") return;
+      autoGrow(el);
+      var tr = el.closest("tr"), f = el.getAttribute("data-f");
+      if (!tr || !f) return;
+      var rec = findTrack(tr.getAttribute("data-tid"));
+      if (!rec) return;
+      rec[f] = el.value;
+      touchRow(tr, rec, f);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveTrack, 600);
+    });
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-del]");
+      if (!b) return;
+      var id = b.getAttribute("data-del"), rec = findTrack(id);
+      if (!rec) return;
+      if (!window.confirm("把「" + rec.name + "」移出跟进台账？该行已填内容会一并删除。")) return;
+      TRACK = TRACK.filter(function (t) { return t.id !== id; });
+      saveTrack(); renderTrack();
+    });
+  }
+
+  /* ── RFQ（可编辑） ────────────────────────────────────────────────── */
+  function defaultRFQ() {
+    var g = { fabricator: [], installer: [] };
+    (INTEL.rfq_items || []).forEach(function (r) {
+      (g[r.vendor_category] || g.fabricator).push({ question: r.question || "", why: r.why || "", expected: r.expected || "" });
+    });
+    return g;
+  }
+  function loadRFQ() {
+    var saved = storeGet(RFQ_KEY, null);
+    RFQ = (saved && saved.fabricator && saved.installer) ? saved : defaultRFQ();
+  }
+  function saveRFQ() { storeSet(RFQ_KEY, RFQ); }
 
   /* ── RFQ ──────────────────────────────────────────────────────────── */
   function renderRFQ() {
     var host = $("#rfq-cols");
     if (!host) return;
-    var groups = { fabricator: [], installer: [] };
-    (INTEL.rfq_items || []).forEach(function (r) { (groups[r.vendor_category] || groups.fabricator).push(r); });
     host.innerHTML = ["fabricator", "installer"].map(function (cat) {
-      var items = groups[cat];
-      return '<div class="card"><h3>品类 ' + (cat === "fabricator" ? "A" : "B") + " · " + CAT[cat] + "</h3>" +
-        '<p class="sub">' + items.length + " 项问询 · 每项对应一条判据，答不上来即降级</p><ol class=\"rfq\">" +
-        items.map(function (q) {
-          return "<li><b>" + esc(q.question) + "</b><span>为什么问：" + esc(q.why || "") +
-            (q.expected ? " · 期望：" + esc(q.expected) : "") + "</span></li>";
-        }).join("") + "</ol></div>";
+      var items = RFQ[cat] || [];
+      return '<div class="card rfq-card" data-cat="' + cat + '">' +
+        '<div class="rfq-head"><h3>品类 ' + (cat === "fabricator" ? "A" : "B") + " · " + CAT[cat] + "</h3>" +
+          '<span class="rfq-n">' + items.length + " 项</span></div>" +
+        '<p class="sub rfq-tip">文字可直接点开修改；「＋ 添加节点」可无限追加，「×」删除单条。改动自动存在本机浏览器。</p>' +
+        '<ol class="rfq">' + items.map(function (q, i) {
+          return '<li data-i="' + i + '">' +
+            '<div class="rfq-q" contenteditable="true" data-f="question" spellcheck="false">' + esc(q.question || "") + "</div>" +
+            '<div class="rfq-w"><span class="rfq-lbl">为什么问</span>' +
+              '<span class="rfq-why" contenteditable="true" data-f="why" spellcheck="false">' + esc(q.why || "") + "</span></div>" +
+            '<div class="rfq-w"><span class="rfq-lbl">期望</span>' +
+              '<span class="rfq-why" contenteditable="true" data-f="expected" spellcheck="false">' + esc(q.expected || "") + "</span></div>" +
+            '<button class="rfq-del" type="button" data-rfq-del="' + i + '" title="删除该节点">×</button>' +
+          "</li>";
+        }).join("") + "</ol>" +
+        '<button class="rfq-add" type="button" data-rfq-add="' + cat + '">＋ 添加节点</button>' +
+        '<button class="rfq-reset" type="button" data-rfq-reset="' + cat + '">恢复默认清单</button>' +
+      "</div>";
     }).join("");
+  }
+  function bindRFQ() {
+    var host = $("#rfq-cols"); if (!host) return;
+    var t = null;
+    host.addEventListener("input", function (e) {
+      var el = e.target, li = el.closest("li[data-i]");
+      if (!li || !el.getAttribute("data-f")) return;
+      var cat = el.closest(".rfq-card").getAttribute("data-cat"), i = +li.getAttribute("data-i");
+      if (!RFQ[cat] || !RFQ[cat][i]) return;
+      RFQ[cat][i][el.getAttribute("data-f")] = el.innerText.replace(/\u00a0/g, " ").trim();
+      clearTimeout(t); t = setTimeout(saveRFQ, 600);
+    });
+    host.addEventListener("click", function (e) {
+      var add = e.target.closest("[data-rfq-add]");
+      if (add) {
+        var cat = add.getAttribute("data-rfq-add");
+        RFQ[cat].push({ question: "新问询节点", why: "", expected: "" });
+        saveRFQ(); renderRFQ();
+        var card = host.querySelector('.rfq-card[data-cat="' + cat + '"]');
+        var last = card && card.querySelector("li:last-child .rfq-q");
+        if (last) { last.focus(); document.execCommand && document.execCommand("selectAll", false, null); }
+        return;
+      }
+      var del = e.target.closest("[data-rfq-del]");
+      if (del) {
+        var c2 = del.closest(".rfq-card").getAttribute("data-cat"), i = +del.getAttribute("data-rfq-del");
+        if (!window.confirm("删除这条问询节点？")) return;
+        RFQ[c2].splice(i, 1); saveRFQ(); renderRFQ(); return;
+      }
+      var rst = e.target.closest("[data-rfq-reset]");
+      if (rst) {
+        var c3 = rst.getAttribute("data-rfq-reset");
+        if (!window.confirm("把品类 " + (c3 === "fabricator" ? "A" : "B") + " 的清单恢复成默认问询项？自定义的节点会被清掉。")) return;
+        var d = defaultRFQ(); RFQ[c3] = d[c3]; saveRFQ(); renderRFQ();
+      }
+    });
   }
 
   /* ── 导出 ─────────────────────────────────────────────────────────── */
@@ -412,7 +619,10 @@
     load().then(function (res) {
       INTEL = res[0]; MAP = res[1];
       INTEL.sources.forEach(function (s) { SRC_INDEX[s.id] = s; });
-      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable(); renderRFQ(); bindDownload();
+      renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable();
+      loadTrack(); renderTrack(); bindTrack();
+      loadRFQ(); renderRFQ(); bindRFQ();
+      bindDownload();
       var method = $("#method-text");
       if (method) method.textContent = INTEL.method || "";
       var close = $("#dialog-close");
