@@ -53,6 +53,8 @@
 - 品类 B：`conveyor installation contractor` / `millwright` / `rigging contractor` / `material handling installation` / `BHS installation` / `airport conveyor installation` + 州名或机场名
 
 > 完整词库（角色 / 能力 / 垂直 / 规模资质 四层 + 可直接粘的检索式模板）见 `docs/keywords-expansion.md`（v3，2026-12-17）。
+>
+> 每日必跑的五组锚点（A1 Fabrication+conveyor / A2 Fabrication+sortation / A3 Fabrication+baggage / A4 Metal Work / A5 manufacturing）见 `docs/daily-search-anchors.md`。
 
 ## 七、拦截处理
 
