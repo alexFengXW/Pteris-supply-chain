@@ -252,6 +252,24 @@
    ]
   },
   {
+   "name": "SD Industries, LLC",
+   "x": 480.2,
+   "y": 193.6,
+   "city": "Alexandria, SD",
+   "city_cn": "亚历山德里亚",
+   "state": "SD",
+   "precision": "city",
+   "lat": 43.6536,
+   "lon": -97.7792,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "SD Industries, LLC"
+   ]
+  },
+  {
    "name": "Mac Metal Products of Wisconsin Inc.",
    "x": 646.6,
    "y": 198.4,
@@ -357,6 +375,24 @@
    "img_kind": "",
    "names": [
     "Turner Paschen Aviation Partners (Turner Construction Company 牵头 JV)"
+   ]
+  },
+  {
+   "name": "PTR Group",
+   "x": 784.7,
+   "y": 230.3,
+   "city": "Wheatland, PA",
+   "city_cn": "惠特兰",
+   "state": "PA",
+   "precision": "city",
+   "lat": 41.2001,
+   "lon": -80.499,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "PTR Group"
    ]
   },
   {
@@ -468,6 +504,24 @@
    ]
   },
   {
+   "name": "Stout Conveyors, LLC",
+   "x": 292.3,
+   "y": 304.3,
+   "city": "Montrose, CO",
+   "city_cn": "蒙特罗斯",
+   "state": "CO",
+   "precision": "city",
+   "lat": 38.4783,
+   "lon": -107.8762,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Stout Conveyors, LLC"
+   ]
+  },
+  {
    "name": "W. M. Kelley Company, Inc.",
    "x": 698.5,
    "y": 312.5,
@@ -540,7 +594,7 @@
    ]
   },
   {
-   "name": "Cupples' J&J Company Inc.",
+   "name": "杰克逊 · 2 家",
    "x": 648.3,
    "y": 381.5,
    "city": "Jackson, TN",
@@ -554,7 +608,8 @@
    "img_source": "",
    "img_kind": "",
    "names": [
-    "Cupples' J&J Company Inc."
+    "Cupples' J&J Company Inc.",
+    "Cupples' J&J Company, Inc."
    ]
   },
   {
@@ -667,6 +722,24 @@
    ]
   },
   {
+   "name": "First Coast Metalworks",
+   "x": 803.5,
+   "y": 491.0,
+   "city": "Jacksonville, FL",
+   "city_cn": "杰克逊维尔",
+   "state": "FL",
+   "precision": "city",
+   "lat": 30.3322,
+   "lon": -81.6557,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "First Coast Metalworks"
+   ]
+  },
+  {
    "name": "WyCo Services LLC",
    "x": 631.3,
    "y": 506.0,
@@ -682,6 +755,42 @@
    "img_kind": "",
    "names": [
     "WyCo Services LLC"
+   ]
+  },
+  {
+   "name": "AmeriTex Machine & Fabrication, LLC",
+   "x": 521.8,
+   "y": 513.6,
+   "city": "Conroe, TX",
+   "city_cn": "康罗",
+   "state": "TX",
+   "precision": "city",
+   "lat": 30.3119,
+   "lon": -95.456,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "AmeriTex Machine & Fabrication, LLC"
+   ]
+  },
+  {
+   "name": "Celtic Manufacturing, Inc.",
+   "x": 815.7,
+   "y": 532.3,
+   "city": "Orlando, FL",
+   "city_cn": "奥兰多",
+   "state": "FL",
+   "precision": "city",
+   "lat": 28.5383,
+   "lon": -81.3792,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Celtic Manufacturing, Inc."
    ]
   }
  ],
