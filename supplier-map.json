@@ -306,6 +306,24 @@
    ]
   },
   {
+   "name": "Equipment Erectors, Inc. (EEI)",
+   "x": 893.1,
+   "y": 226.0,
+   "city": "Somerset, NJ",
+   "city_cn": "萨默塞特",
+   "state": "NJ",
+   "precision": "city",
+   "lat": 40.4976,
+   "lon": -74.4885,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Equipment Erectors, Inc. (EEI)"
+   ]
+  },
+  {
    "name": "Richards Sheet Metal, Inc.",
    "x": 228.5,
    "y": 228.3,
@@ -429,6 +447,24 @@
    "img_kind": "",
    "names": [
     "Valco Industries, Inc."
+   ]
+  },
+  {
+   "name": "Darana Hybrid, Inc.",
+   "x": 718.5,
+   "y": 283.3,
+   "city": "Hamilton, OH",
+   "city_cn": "汉密尔顿",
+   "state": "OH",
+   "precision": "city",
+   "lat": 39.3995,
+   "lon": -84.5613,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Darana Hybrid, Inc."
    ]
   },
   {
