@@ -11,18 +11,18 @@
 
 | 指标 | 数值 |
 |---|---|
-| 候选供应商 | **38 家** |
-| 品类 A 精密钣金加工商 | 16 家 |
+| 候选供应商 | **41 家** |
+| 品类 A 精密钣金加工商 | 26 家 |
 | 品类 B BHS 安装承包商 | 15 家 |
-| 可入短名单 | **21 家** |
-| 已核实（含观察名单） | 38 家 |
+| 可入短名单 | **24 家** |
+| 已核实（含观察名单） | 41 家 |
 | 待核实 | **0 家**（17 条已于 2026-12-16 全部核实完毕） |
 | 观察名单（出局但保留） | 17 家 |
-| 来源台账 | **127 条** |
-| 地图点位 | 33 个（同城合并；3 家总部未公开） |
+| 来源台账 | **134 条** |
+| 地图点位 | 36 个（同城合并；3 家总部未公开） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
-覆盖 20 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS / NJ / CO / SD / FL。
+覆盖 21 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS / NJ / CO / SD / FL / OR。
 
 **已知局限**（都写进了记录的 `todo` 字段，不在页面上美化）：
 
@@ -30,6 +30,18 @@
 - 13 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据目前只有 IPC Lydon 拿到 20 余个（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
 - 3 家总部城市未在抓取页披露（Daifuku / BEUMER / Oshkosh），进 `unlocated`，不静默丢弃
+
+## 2026-12-17 第三轮：按客户指定锚点重跑（详见 docs/search-log-2026-12-17.md 第四节）
+
+客户指定三组每日检索锚点（`Fabrication + conveyor / sortation / baggage`、`Metal Work`、`manufacturing`），
+已落成 `docs/daily-search-anchors.md`（A1–A5 + 州轮转表），当天按锚点重跑，**新增 3 家**：
+
+- **American Conveyor Systems**（Levittown, PA，3/3）：官网自称同时服务 conveyor / material handling / metal fabrication 三个行业，
+  数控转塔冲 + 12 英尺 175 吨折弯 + MIG/TIG + 喷涂房 + 控制柜 PLC，含现场安装与 BISSC 卫生级许可。
+- **U.S. Metal Works**（Sandy, OR + Liberty, MS，2/2）：物料搬运与输送系统的设计、制造与完整现场安装，首次把池子推进到西海岸。
+- **Metal Fab Engineering**（Winamac, IN，1/3）：激光 + 折弯 + 焊 + 粉末涂装，第三方目录写它做输送机机架/侧板/护罩，垂直待证。
+
+锚点效果：`Fabrication + conveyor` 与 `Metal Work + material handling` 值得每日跑；`Fabrication + sortation` 目前只出同行，降为每周。
 
 ## 2026-12-17 内部初审名单入库（详见 docs/intake-2026-12-17.md）
 
