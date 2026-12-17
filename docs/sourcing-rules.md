@@ -52,6 +52,8 @@
 - 品类 A：`sheet metal fabricator` / `precision sheet metal` / `fiber laser cutting` / `CNC press brake` / `robotic welding` / `conveyor` / `baggage handling` / `sorting system` + 州名
 - 品类 B：`conveyor installation contractor` / `millwright` / `rigging contractor` / `material handling installation` / `BHS installation` / `airport conveyor installation` + 州名或机场名
 
+> 完整词库（角色 / 能力 / 垂直 / 规模资质 四层 + 可直接粘的检索式模板）见 `docs/keywords-expansion.md`（v3，2026-12-17）。
+
 ## 七、拦截处理
 
 官网被 Cloudflare / 403 / 429 拦时：直连 → 换 UA 重试 → 记 `access_status: blocked` + `blocked_reason`，**不要**把拦截当成「公司不存在」，也不要拿第三方数据库的数字替代官网事实。
