@@ -45,3 +45,58 @@
 - 来源台账 122 → 126 条
 - 地图点位 25 → 27 个（新增 Somerset NJ、Hamilton OH）
 - 覆盖州 16 → 17（新增 NJ）
+
+---
+
+## 四、按客户指定锚点重跑（同日第三轮）
+
+客户反馈「关键词范围偏窄」，指定加入三组每日锚点：**Fabrication + conveyor / sortation / baggage**、**Metal Work**、**manufacturing**。
+锚点已落成 `docs/daily-search-anchors.md`（A1–A5，含检索式与州轮转表），本节是当天按锚点重跑的记录。
+
+### 4.1 进池（3 家，品类 A）
+
+| 编号 | 公司 | 城市 | 判定 | 分数 | 命中锚点 |
+|---|---|---|---|---|---|
+| SL026 | American Conveyor Systems | Levittown, PA | 已核实 · 短名单 | 3 / 3 | A1 / A4 |
+| SL027 | U.S. Metal Works | Sandy, OR（+ Liberty, MS） | 已核实 · 短名单 | 2 / 2 | A4 / A5 |
+| SL028 | Metal Fab Engineering | Winamac, IN | 已核实 · 短名单 | 1 / 3 | A1 |
+
+- **American Conveyor Systems**：官网原话 "serving the conveyor, material handling, and metal fabrication industries since 1983"——三个行业一次占全。
+  能力页给了完整设备清单（Muratec/Weidemann 数控转塔冲、AccurPress 6'-76T 与 12'-175T 折弯、MIG/TIG、Timesavers 36" 砂光、OSHA 喷涂房、装配区），
+  另有控制柜与 PLC、现场安装，以及 BISSC 卫生级制造许可。属于「整机 + 供件 + 安装」三合一的厂，是本轮质量最高的一家。
+- **U.S. Metal Works**：俄勒冈 Sandy 与密西西比 Liberty 两厂，「design, fabrication and complete field installation」，
+  产品含气力/机械输送机、输送部件、除尘、压力容器、工艺撬装。首次把池子推进到**西海岸**（OR）。能力页没给设备参数，故工序给 2。
+- **Metal Fab Engineering**：1960 年前后建厂，激光 + 数控折弯 + 焊接 + 粉末涂装，OEM 单一窗口。**
+  垂直只到目录级**（Thomasnet 写它做输送机机架/侧板/支腿/护罩/耐磨件），官网首页没有 conveyor 字样，按规则垂直分给 1，todo 里写死「拿具名输送客户才能抬到 3」。
+
+### 4.2 未进池但值得记的（待核队列新增）
+
+| 公司 | 城市 | 情况 |
+|---|---|---|
+| Millard Manufacturing | La Vista, NE | 不锈钢食品加工设备（卫生级输送、灌装），设计+制造+安装一体，40 余年；但垂直是食品，不是 BHS，且 NE 属新州——待判是否按「相近行业」收录 |
+| Central Ohio Fabricators | Mount Vernon, OH | 物料搬运货架/料架 35 年，SolidWorks 设计 + 打样；无输送/分拣/行李证据，官网仅首页可读 |
+| HERR Industrial | Lititz, PA | 输送机与涂装线整机厂，含工程/制造/安装，50–99 人；属整机厂非代工厂，与「供应商」口径不同 |
+| Dickmann Manufacturing | Grafton, WI | 7 万平方英尺、约 50 人、ISO 9001:2015、PPAP、CMM；通用钣金冲压，无行业垂直证据 |
+| Industrial Fabrication Co. | Sultan, WA | Thomasnet 条目：定制输送机（皮带/链式/螺旋），10–49 人；官网未定位到，仅目录级 |
+| Austin Mac | Seattle, WA | 1929 年，纸浆/化工/砂石输送机；行业垂直不符（散料而非包裹/行李） |
+
+### 4.3 锚点效果
+
+| 锚点 | 命中质量 | 说明 |
+|---|---|---|
+| `"fabrication" "conveyor"` | **高** | 捞出 American Conveyor Systems、Metal Fab Engineering；前者是本周最好的一家 |
+| `"metal work" ("material handling" OR baggage)` | **中高** | 捞出 U.S. Metal Works；这个词能命中不投 SEO 的老厂，但噪声也大（装修金属件公司多） |
+| `"fabrication" "sortation"` | 低 | 结果几乎全是 OEM 与集成商（Honeywell、Fives、Vanderlande），没有加工厂 |
+| `"manufacturing" "baggage handling"` | 中 | 命中 G&T、Five Star、G&S 等 BHS 整机厂（Five Star 已在池），但都是同行不是供应商 |
+| `"metal work" + airport` | 低 | 命中机场航站楼的建筑金属件（扶手、幕墙）承包商，与 BHS 无关 |
+
+**结论**：`Fabrication + conveyor` 和 `Metal Work + material handling` 两组值得每天跑；
+`Fabrication + sortation` 暂时只出同行，改为每周一次；`baggage` 类词仍然只有整机厂与安装商，加工厂侧要回到「给 OEM 做件的厂」这条线。
+
+### 4.4 池子变化
+
+- 品类 A：23 → **26 家**；总计 38 → **41 家**
+- 来源：127 → **134 条**
+- 点位：33 → **36 个**（新增 Levittown PA、Sandy OR、Winamac IN）
+- 覆盖州：20 → **21 个**（新增 OR）
+- 短名单：21 → **24 家**；观察名单仍 17 家
