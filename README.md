@@ -11,18 +11,18 @@
 
 | 指标 | 数值 |
 |---|---|
-| 候选供应商 | **31 家** |
+| 候选供应商 | **38 家** |
 | 品类 A 精密钣金加工商 | 16 家 |
 | 品类 B BHS 安装承包商 | 15 家 |
-| 可入短名单 | **16 家** |
-| 已核实（含观察名单） | 31 家 |
+| 可入短名单 | **21 家** |
+| 已核实（含观察名单） | 38 家 |
 | 待核实 | **0 家**（17 条已于 2026-12-16 全部核实完毕） |
-| 观察名单（出局但保留） | 15 家 |
-| 来源台账 | **126 条** |
-| 地图点位 | 27 个（同城合并；3 家总部未公开） |
+| 观察名单（出局但保留） | 17 家 |
+| 来源台账 | **127 条** |
+| 地图点位 | 33 个（同城合并；3 家总部未公开） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
-覆盖 17 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS / NJ。
+覆盖 20 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS / NJ / CO / SD / FL。
 
 **已知局限**（都写进了记录的 `todo` 字段，不在页面上美化）：
 
@@ -30,6 +30,18 @@
 - 13 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据目前只有 IPC Lydon 拿到 20 余个（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
 - 3 家总部城市未在抓取页披露（Daifuku / BEUMER / Oshkosh），进 `unlocated`，不静默丢弃
+
+## 2026-12-17 内部初审名单入库（详见 docs/intake-2026-12-17.md）
+
+客户提供 17 家内部初审通过厂商，逐家回官网核实后：**新增 7 家、已在池 2 家、暂不入池 8 家**。
+
+- 新增：Cupples' J&J（TN，27 万平方英尺 + millwright 现场队）、AmeriTex（TX，20kW/1.5″ 厚板）、PTR Group（PA）、
+  Celtic Manufacturing（FL，ISO 9001 + AWS CWF）、Stout Conveyors（CO，观察）、SD Industries（SD，观察）、First Coast Metalworks（FL）。
+- 已在池：W. M. Kelley（SL004）、VALCO（SL005）。
+- 暂不入池的 8 家（SDG / All Metal Fabricating (Zonk Group) / Overkill / M&G Millwrights / MG Millright / The Router Mill /
+  N3xt Level / Longstanton）属「同名主体多、无法唯一定位」，补官网或所在城市即可当天判定。
+
+关键词库同步升级到 v3（四层结构 + 六条检索式模板）：`docs/keywords-expansion.md`。
 
 ## 2026-12-17 增补（详见 docs/search-log-2026-12-17.md）
 
