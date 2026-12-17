@@ -23,12 +23,12 @@
     WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "District of Columbia"
   };
   /* ── 专员跟进 / RFQ 本地台账 ──────────────────────────────────────── */
-  var TRACK_KEY = "pteris.track.v1", RFQ_KEY = "pteris.rfq.v1";
+  var TRACK_KEY = "pteris.track.v1", RFQ_KEY = "pteris.rfq.v1", DEL_KEY = "pteris.deleted.v1";
   var STAGES = [["S0", "待初筛"], ["S1", "待验证"], ["S2", "验证中"], ["S3", "已审厂"], ["S4", "已准入"],
     ["S5", "试单中"], ["S6", "合格供方"], ["H", "暂缓"], ["R", "淘汰"]];
   var TRACK_FIELDS = [["evidence", "已具备证据"], ["gap", "进下一状态的缺口"], ["next", "下一步动作"],
     ["quote", "报价可采信度"], ["owner", "负责人"], ["note", "备注"]];
-  var TRACK = [], RFQ = null, STORE_OK = true, saveTimer = null;
+  var TRACK = [], DELETED = [], RFQ = null, STORE_OK = true, saveTimer = null;
 
   function storeGet(k, dflt) {
     try { var s = window.localStorage.getItem(k); return s ? JSON.parse(s) : dflt; }
@@ -48,6 +48,71 @@
   }
   function findTrack(id) { for (var i = 0; i < TRACK.length; i++) if (TRACK[i].id === id) return TRACK[i]; return null; }
   function loadTrack() { var d = storeGet(TRACK_KEY, []); TRACK = Array.isArray(d) ? d : []; }
+  function loadDeleted() { var d = storeGet(DEL_KEY, []); DELETED = Array.isArray(d) ? d : []; }
+  function saveDeleted() { storeSet(DEL_KEY, DELETED); }
+  function isHidden(id) {
+    for (var i = 0; i < DELETED.length; i++) if (DELETED[i] === id) return true;
+    return !!findTrack(id);
+  }
+
+  /* 撤回提示条 */
+  var toastTimer = null;
+  function toast(msg, undo) {
+    var box = $("#toast"), txt = $("#toast-msg"), btn = $("#toast-undo");
+    if (!box) return;
+    txt.textContent = msg;
+    box.hidden = false;
+    box.classList.add("is-on");
+    if (btn) {
+      btn.hidden = !undo;
+      btn.onclick = undo ? function () {
+        undo(); hideToast(); toast("已撤回", null);
+      } : null;
+    }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 10000);
+  }
+  function hideToast() {
+    var box = $("#toast");
+    if (!box) return;
+    box.classList.remove("is-on");
+    setTimeout(function () { box.hidden = true; }, 220);
+  }
+
+  /* 确认弹窗 */
+  function askConfirm(title, text, okText) {
+    return new Promise(function (resolve) {
+      var dlg = $("#confirm-dialog");
+      if (!dlg || !dlg.showModal) { resolve(window.confirm(text)); return; }
+      $("#cf-title").textContent = title;
+      $("#cf-text").textContent = text;
+      $("#cf-ok").textContent = okText || "确认";
+      function done(v) {
+        dlg.close();
+        $("#cf-ok").onclick = null; $("#cf-cancel").onclick = null;
+        dlg.oncancel = null; dlg.onclick = null;
+        resolve(v);
+      }
+      $("#cf-ok").onclick = function () { done(true); };
+      $("#cf-cancel").onclick = function () { done(false); };
+      dlg.oncancel = function (e) { e.preventDefault(); done(false); };
+      dlg.onclick = function (e) { if (e.target === dlg) done(false); };
+      dlg.showModal();
+    });
+  }
+
+  function deleteSupplier(id) {
+    var r = byId(id);
+    if (!r) return;
+    askConfirm("从供应链清单删除", "删除「" + r.name + "」后，它不再出现在供应链清单里。删除后 10 秒内可以点「撤回」恢复，记录本身不会被改动。", "删除").then(function (ok) {
+      if (!ok) return;
+      DELETED.push(id); saveDeleted(); renderTable();
+      toast("已从清单删除「" + r.name + "」", function () {
+        DELETED = DELETED.filter(function (x) { return x !== id; });
+        saveDeleted(); renderTable();
+      });
+    });
+  }
   function saveTrack() { storeSet(TRACK_KEY, TRACK); var w = $("#tr-warn"); if (w) w.hidden = STORE_OK; }
   function autoGrow(el) { if (!el) return; el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight || 24, 150) + "px"; }
 
@@ -237,6 +302,7 @@
 
   function filtered() {
     return INTEL.supplier_links.filter(function (r) {
+      if (isHidden(r.id)) return false;   // 已转入跟进台账 / 已从清单删除
       if (STATE.cat !== "all" && r.vendor_category !== STATE.cat) return false;
       if (STATE.state !== "all" && r.state !== STATE.state) return false;
       if (STATE.evidence !== "all") {
@@ -263,10 +329,18 @@
   function renderTable() {
     var rows = filtered(), body = $("#sc-body"), cnt = $("#sc-count");
     var total = INTEL.supplier_links.length;
-    if (cnt) cnt.innerHTML = "显示 <b>" + rows.length + "</b> / " + total + " 家 · 短名单优先，同组内按两道门槛总分排序（A：垂直度 + 工序；B：live airport + BHS 实绩）";
+    var inList = total - DELETED.length - TRACK.length;
+    if (cnt) {
+      var extra = [];
+      if (TRACK.length) extra.push("跟进台账 " + TRACK.length + " 家");
+      if (DELETED.length) extra.push("已删除 " + DELETED.length + " 家");
+      cnt.innerHTML = "显示 <b>" + rows.length + "</b> / " + inList + " 家" +
+        (extra.length ? "（不在清单：<b>" + extra.join(" · ") + "</b>）" : "") +
+        " · 短名单优先，同组内按两道门槛总分排序（A：垂直度 + 工序；B：live airport + BHS 实绩）";
+    }
     $$("[data-kpi-total]").forEach(function (el) { el.textContent = total; });
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="8" class="sc-empty">没有符合条件的供应商，试试放宽筛选</td></tr>';
+      body.innerHTML = '<tr><td colspan="9" class="sc-empty">没有符合条件的供应商，试试放宽筛选</td></tr>';
       return;
     }
     body.innerHTML = rows.map(function (r) {
@@ -284,12 +358,19 @@
         '<td class="c-score">' + num(r.score_vertical) + " <i>/5</i></td>" +
         '<td class="c-score">' + num(r.score_process) + " <i>/5</i></td>" +
         "<td>" + evidenceBadge(r) + "</td>" +
-        '<td class="c-mono">' + dash(r.last_checked) + "</td></tr>";
+        '<td class="c-mono">' + dash(r.last_checked) + "</td>" +
+        '<td class="c-op"><button class="row-del" type="button" data-del-id="' + esc(r.id) + '" title="从清单删除">×</button></td>' + "</tr>";
     }).join("");
     $$("tr[data-id]", body).forEach(function (tr) {
       tr.addEventListener("click", function () {
         var rec = INTEL.supplier_links.filter(function (x) { return x.id === tr.getAttribute("data-id"); })[0];
         if (rec) openDialog(rec);
+      });
+    });
+    $$("[data-del-id]", body).forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        deleteSupplier(b.getAttribute("data-del-id"));
       });
     });
   }
@@ -394,8 +475,9 @@
       id: id, name: r.name, cat: r.vendor_category, status: "S0", statusDate: todayStr(),
       evidence: "", gap: "", next: "", quote: "", owner: "", target: "", note: "", startedAt: todayStr()
     });
-    saveTrack(); renderTrack(); gotoRow(id);
+    saveTrack(); renderTrack(); renderTable(); goToRowDelay(id);
   }
+  function goToRowDelay(id) { setTimeout(function () { gotoRow(id); }, 60); }
   function gotoRow(id) {
     var sec = $("#track");
     if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -496,9 +578,15 @@
       if (!b) return;
       var id = b.getAttribute("data-del"), rec = findTrack(id);
       if (!rec) return;
-      if (!window.confirm("把「" + rec.name + "」移出跟进台账？该行已填内容会一并删除。")) return;
-      TRACK = TRACK.filter(function (t) { return t.id !== id; });
-      saveTrack(); renderTrack();
+      askConfirm("移出跟进台账", "把「" + rec.name + "」移出跟进台账？移出后它会回到供应链清单，本行已填内容会被删除（10 秒内可撤回）。", "移出").then(function (ok) {
+        if (!ok) return;
+        var snapshot = JSON.parse(JSON.stringify(rec));
+        TRACK = TRACK.filter(function (t) { return t.id !== id; });
+        saveTrack(); renderTrack(); renderTable();
+        toast("「" + rec.name + "」已移出跟进，回到供应链清单", function () {
+          TRACK.push(snapshot); saveTrack(); renderTrack(); renderTable();
+        });
+      });
     });
   }
 
@@ -578,6 +666,113 @@
     });
   }
 
+  /* ── 跟进台账导出 .xlsx（前端直接写 OOXML，不依赖任何库） ──────────── */
+  var CRC_TABLE = (function () {
+    var t = new Array(256), c, n, k;
+    for (n = 0; n < 256; n++) {
+      c = n;
+      for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(buf) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(entries) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    entries.forEach(function (e) {
+      var name = enc.encode(e.name), data = e.data, crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+      dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0x21, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+      dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      parts.push(lh, data);
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0x21, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true);
+      ch.set(name, 46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    var all = parts.concat(central, [eocd]);
+    var total = all.reduce(function (s, x) { return s + x.length; }, 0);
+    var out = new Uint8Array(total), pos = 0;
+    all.forEach(function (x) { out.set(x, pos); pos += x.length; });
+    return out;
+  }
+  function xesc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function colName(i) {
+    var s = "";
+    i = i + 1;
+    while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+  function sheetXml(head, rows) {
+    var cols = [26, 14, 12, 13, 38, 34, 32, 18, 12, 13, 26];
+    var out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'];
+    cols.forEach(function (w, i) { out.push('<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'); });
+    out.push("</cols><sheetData>");
+    function row(cells, r) {
+      out.push('<row r="' + r + '">' + cells.map(function (v, i) {
+        var s = String(v === null || v === undefined ? "" : v);
+        if (s === "") return "";
+        return '<c r="' + colName(i) + r + '" t="inlineStr"><is><t xml:space="preserve">' + xesc(s) + "</t></is></c>";
+      }).join("") + "</row>");
+    }
+    row(head, 1);
+    rows.forEach(function (cells, i) { row(cells, i + 2); });
+    out.push("</sheetData></worksheet>");
+    return out.join("");
+  }
+  function downloadXlsx(filename, head, rows) {
+    var enc = new TextEncoder();
+    var files = [{
+      name: "[Content_Types].xml", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>')
+    }, {
+      name: "_rels/.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+    }, {
+      name: "xl/workbook.xml", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="跟进台账" sheetId="1" r:id="rId1"/></sheets></workbook>')
+    }, {
+      name: "xl/_rels/workbook.xml.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')
+    }, {
+      name: "xl/worksheets/sheet1.xml", data: enc.encode(sheetXml(head, rows))
+    }];
+    var bytes = zipStore(files);
+    var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function exportTrackXlsx() {
+    if (!TRACK.length) { toast("跟进台账还是空的，先点「开始跟进」", null); return; }
+    var head = ["供应商", "品类", "当前状态", "状态更新日", "已具备证据", "进下一状态的缺口",
+      "下一步动作", "报价可采信度", "负责人", "目标日", "备注"];
+    var rows = TRACK.map(function (t) {
+      return [t.name, CAT[t.cat] || t.cat, stageLabel(t.status), t.statusDate || "",
+        t.evidence || "", t.gap || "", t.next || "", t.quote || "", t.owner || "", t.target || "", t.note || ""];
+    });
+    downloadXlsx("跟进台账_" + todayStr() + ".xlsx", head, rows);
+    toast("已导出 " + rows.length + " 条跟进记录", null);
+  }
+
   /* ── 导出 ─────────────────────────────────────────────────────────── */
   function exportCSV() {
     var rows = filtered();
@@ -619,8 +814,11 @@
     load().then(function (res) {
       INTEL = res[0]; MAP = res[1];
       INTEL.sources.forEach(function (s) { SRC_INDEX[s.id] = s; });
+      loadTrack(); loadDeleted();     // 必须先读台账/删除名单，列表要据此排除
       renderKPI(); renderMap(); bindMapControls(); buildFilters(); renderTable();
-      loadTrack(); renderTrack(); bindTrack();
+      renderTrack(); bindTrack();
+      var exp = $("#tr-export");
+      if (exp) exp.addEventListener("click", exportTrackXlsx);
       loadRFQ(); renderRFQ(); bindRFQ();
       bindDownload();
       var method = $("#method-text");
