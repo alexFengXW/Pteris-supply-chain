@@ -198,6 +198,24 @@
  ],
  "points": [
   {
+   "name": "U.S. Metal Works, Inc.",
+   "x": 77.8,
+   "y": 92.1,
+   "city": "Sandy, OR",
+   "city_cn": "桑迪",
+   "state": "OR",
+   "precision": "city",
+   "lat": 45.3973,
+   "lon": -122.2615,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "U.S. Metal Works, Inc."
+   ]
+  },
+  {
    "name": "IPC Lydon",
    "x": 942.9,
    "y": 173.3,
@@ -414,6 +432,24 @@
    ]
   },
   {
+   "name": "American Conveyor Systems",
+   "x": 889.0,
+   "y": 235.4,
+   "city": "Levittown, PA",
+   "city_cn": "莱维敦",
+   "state": "PA",
+   "precision": "city",
+   "lat": 40.1551,
+   "lon": -74.8291,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "American Conveyor Systems"
+   ]
+  },
+  {
    "name": "On The Edge Fabrication, LLC",
    "x": 803.3,
    "y": 236.4,
@@ -465,6 +501,24 @@
    "img_kind": "",
    "names": [
     "Kottcamp Sheet Metal, Inc."
+   ]
+  },
+  {
+   "name": "Metal Fab Engineering, Inc.",
+   "x": 677.6,
+   "y": 248.0,
+   "city": "Winamac, IN",
+   "city_cn": "威纳马克",
+   "state": "IN",
+   "precision": "city",
+   "lat": 41.0514,
+   "lon": -86.6031,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "Metal Fab Engineering, Inc."
    ]
   },
   {
