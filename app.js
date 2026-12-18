@@ -350,6 +350,7 @@
         '<span class="map-hint">拖动平移 · 滚轮缩放 · 点击点位看详情</span>';
     }
     applyMapView();
+    bindMapSvg(host);
     scheduleCull(host);
   }
   function openPin(p) {
@@ -388,7 +389,12 @@
         scheduleRelabel();
       });
     }
-    var host = $("#supplier-us-map");
+  }
+
+  /* 地图 SVG 的拖动 / 滚轮绑定：每次 renderMap 重建 SVG 后都要重新调用，
+     否则缩放触发重建后，新 SVG 上没有 pointerdown，拖动就失效了。 */
+  function bindMapSvg(hostEl) {
+    var host = hostEl || $("#supplier-us-map");
     var svg = host && host.querySelector("svg");
     if (!svg || svg.getAttribute("data-bound")) return;
     svg.setAttribute("data-bound", "1");
