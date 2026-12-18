@@ -100,6 +100,7 @@ def main():
             cap = r.get("capability_json")
             links.append({
                 "id": r["id"], "name": name, "vendor_category": r["vendor_category"],
+                "address": (r.get("address") or None),
                 "city": norm_city(r.get("city")), "state": (r.get("state") or "").strip(),
                 "hq_country": "美国" if str(r.get("hq_country", "")).upper() in ("USA", "US", "美国") else as_text(r.get("hq_country")),
                 "founded_year": r.get("founded_year"), "employees": r.get("employees"),
