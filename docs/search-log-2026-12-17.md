@@ -100,3 +100,44 @@
 - 点位：33 → **36 个**（新增 Levittown PA、Sandy OR、Winamac IN）
 - 覆盖州：20 → **21 个**（新增 OR）
 - 短名单：21 → **24 家**；观察名单仍 17 家
+
+---
+
+## 五、客户澄清 7 家后的再入库（同日晚）
+
+客户把 8 家「无法唯一定位」的名称澄清了 7 家（MG Millright 经确认即 M&G Millwrights，Long stanton 即 Long-Stanton）。
+按澄清后的官网逐一核实，**6 家进池（其中 2 家观察名单）、1 家（All Metal Fabricating / Zonk Group）仍待澄清**。
+（注：本轮记录编号在与同日「第四轮」合并后统一为 SL034–SL038 / SL118、来源 S259–S266，下表已按合并后编号登记。）
+
+### 5.1 进池（6 家）
+
+| 编号 | 公司 | 城市 | 判定 | 分数 | 关键证据 |
+|---|---|---|---|---|---|
+| SL034 | The Router Mill | Lawrenceville, GA | 短名单 | 3 / 3 | 3&5 轴 CNC 路由（Onsrud 60×144 / 72×144、Mazak）、Bystronic 6kW 光纤激光、折弯装配；线上下单 nestcutbend |
+| SL035 | The Long-Stanton Group | West Chester, OH | 观察名单 | 1 / 3 | 六代家族冲压-钣金 job shop：连续模/传递模冲压、折弯、MIG/TIG、点焊、铆接、热处理、粉末涂装、模具自制、看板供货 |
+| SL036 | Next Level 3 LLC | El Paso, TX | 短名单 | 2 / 3 | CNC 机加 + 钣金 + 合同制造（装配、BOM 成本透明、供应商管理库存）；ISO 9001 认证进行中 |
+| SL038 | Seetin Design Group Inc. | Ellenville, NY | 观察名单 | 1 / 2 | 建筑金属（楼梯/栏杆/结构与装饰金属件），图纸深化+自有车间制造 |
+| SL118 | M&G Millwrights, LLC | 北佛罗里达（城市未披露） | 观察名单 | 1 / 3 | millwright 安装维护 + 自有 CNC 激光切割/设计/焊接加工 |
+| SL037 | Overkill Fab | 密歇根（城市未披露） | 观察名单 | 0 / 1 | 皮卡格栅/保险杠改装/车标，消费改装市场，行业不符 |
+
+**注意点（都写进了记录）**
+
+- Long-Stanton 官网被 Cloudflare 403 拦截，能力词取自第三方档案（Prospeo）与合作方案例（VertiGrille）：冲压件是 0.025″ 不锈钢走连续模、滚磨去毛刺；建厂年份 1835 与「内战时期起家」两说并存，已列入 todo。
+- The Router Mill 的主场是**塑料与铝板**（公差 .0005″、真空装夹），钢件能力未明，做 BHS 结构件前必须先问材料范围。
+- Next Level 3 的 ISO 9001 是「In Progress」，不算持证，不写进 certs 正面口径。
+- Seetin 是建筑金属（楼梯栏杆），垂直度只有 1 分；价值在深化设计（shop drawings）能力。
+- Overkill Fab 与 M&G Millwrights 城市未披露，进 unlocated，地图上不显示。
+
+### 5.2 仍待澄清（1 家）
+
+- **All Metal Fabricating (Zonk Group)**：与池内 SL001「All Metals Fabricating, Inc.」（Allen, TX）疑为同一家或其关联方，zonk.com 为电子元件代理。请给官网域名或所在城市，当天可判。
+
+### 5.3 词库扩到 v3.2
+
+按这 7 家的业务关键词补了 4 个词族（冲压与模具、二次工序与供货模式、路由加工与线上下单、millwright 复合词、合同制造词），并新增每日锚点 A6–A8。详见 `docs/keywords-expansion.md` 第九节。
+
+### 5.4 池子变化
+
+- 品类 A：26 → **31 家**；品类 B：15 → **16 家**；合计 41 → **47 家**（本节口径；与同日「第四轮」7 家合并去重后全池 **54 家 = 36 A + 18 B**）
+- 来源：134 → **142 条**；合并后全池 **154 条**；点位：36 → **40 个**（新增 Lawrenceville GA、West Chester OH、El Paso TX、Ellenville NY），合并后全池 **47 个**；未定位 5 家
+- 覆盖州：21 → **22 个**（新增 NY；GA 此前已覆盖），合并后全池 **24 州**；观察名单 17 → **19 家**，合并后全池 **23 家**（短名单 31 家）
