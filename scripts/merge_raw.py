@@ -91,11 +91,27 @@ def main():
         scale = 5
         for r in payload["supplier_links"]:
             name = (r.get("name") or "").strip()
-            key = re.sub(r"\s*[\(（].*?[\)）]", "", name).lower().strip()
+            # 名称归一：去括号注释，再把标点全部去掉（"Cupples' J&J Company Inc." 与
+            # "Cupples' J&J Company, Inc." 只差一个逗号，曾因此各建一条）
+            key = re.sub(r"\s*[\(（].*?[\)）]", "", name).lower()
+            key = re.sub(r"[^a-z0-9]+", "", key) or name.lower()
+            same_place = True
             if key in seen_names:
-                dropped.append("%s（%s 与 %s 重复，保留 %s）" % (name, r.get("id"), seen_names[key], seen_names[key]))
+                kept_id, kept = seen_names[key]
+                # 同名不同地 → 两家不同主体（如 GA 的 Accufab 与 NC 的 Accu-Fab），不合并
+                kc = (kept.get("city") or "").strip().lower()
+                ks = (kept.get("state") or "").strip().lower()
+                rc = (r.get("city") or "").strip().lower()
+                rs = (r.get("state") or "").strip().lower()
+                same_place = (not kc or not rc or kc == rc) and (not ks or not rs or ks == rs)
+            if key in seen_names and same_place:
+                dropped.append("%s（%s 与 %s 重复，保留 %s）" % (name, r.get("id"), kept_id, kept_id))
+                # 重复主体的来源并进保留那条，避免证据随去重丢失
+                have = list(kept.get("source_ids") or [])
+                extra = [sid for sid in (r.get("source_ids") or []) if sid not in have]
+                kept["source_ids"] = have + extra
                 continue
-            seen_names[key] = r.get("id")
+            seen_names[key] = (r.get("id"), r)
 
             cap = r.get("capability_json")
             links.append({
