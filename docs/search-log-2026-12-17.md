@@ -141,3 +141,20 @@
 - 品类 A：26 → **31 家**；品类 B：15 → **16 家**；合计 41 → **47 家**（本节口径；与同日「第四轮」7 家合并去重后全池 **54 家 = 36 A + 18 B**）
 - 来源：134 → **142 条**；合并后全池 **154 条**；点位：36 → **40 个**（新增 Lawrenceville GA、West Chester OH、El Paso TX、Ellenville NY），合并后全池 **47 个**；未定位 5 家
 - 覆盖州：21 → **22 个**（新增 NY；GA 此前已覆盖），合并后全池 **24 州**；观察名单 17 → **19 家**，合并后全池 **23 家**（短名单 31 家）
+
+
+---
+
+## 七、订正记录（2026-12-18）：SD Industries 识别错误
+
+客户指出 SL024「SD Industries」主体定位错误。核查确认：此前入库的是南达科他 Alexandria 的养猪设备厂
+（sdimfg.com，料槽/饮水/产床），与客户名单里的公司不是同一家。按客户给出的官网 **sd-ind.com** 重写记录：
+
+- **正确主体**：SD Industries, LLC——总部 250 Pehle Ave, Ste 200, Saddle Brook, NJ 07663；制造工厂 213 Porter Road, Conroe, TX 77301（官网 /contact 页）。
+- **业务**：建筑金属、结构钢、杂项金属、标识与玻璃定制制造，服务交通（含铁路）、政府、商业与机构项目。
+- **资质**（官网）：AISC Certified Building Fabricator、AWS 会员、MBE/DBE/ACDBE/SBE；Caltrans DBE、NYC SBS/SCA MBE、PANYNJ ACDBE/DBE/MBE/SBE、TxDOT SBE、TX HUB；CAGE 15HU7。
+- **判定**：垂直分 2（PANYNJ 机场特许 DBE、铁路/交通项目为邻近线索，但无输送/分拣/行李直接证据），工艺分 1（设备清单未公开），**观察名单不变**。
+- **来源**：S238 重写为 sd-ind.com 首页（原 sdimfg.com 指向作废）；新增 S267（/contact）、S268（Procore 档案，C 级，含 bonding $15M/$30M 待核）。
+- **影响**：地图点位 Alexandria SD → Saddle Brook NJ；覆盖州 24 → 23（SD 退出，NJ 增至 3 家）；来源 154 → 156。
+
+教训：内部名单只给公司名时，同名主体必须用官网或城市闭环才能入库；本次错误正是名字歧义导致的误匹配，与 §6 规则一致。
