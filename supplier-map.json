@@ -956,7 +956,7 @@
    ]
   },
   {
-   "name": "First Coast Metalworks",
+   "name": "杰克逊维尔 · 2 家",
    "x": 803.5,
    "y": 491.0,
    "city": "Jacksonville, FL",
@@ -970,7 +970,8 @@
    "img_source": "",
    "img_kind": "",
    "names": [
-    "First Coast Metalworks"
+    "First Coast Metalworks",
+    "M&G Millwrights, LLC"
    ]
   },
   {
@@ -1050,7 +1051,6 @@
   "Overkill Fab（未披露, MI）",
   "Daifuku Airport Technologies（未披露, 未披露）",
   "BEUMER Group（未披露, 未披露）",
-  "Oshkosh AeroTech（未披露, 未披露）",
-  "M&G Millwrights, LLC（未披露, FL）"
+  "Oshkosh AeroTech（未披露, 未披露）"
  ]
 }
