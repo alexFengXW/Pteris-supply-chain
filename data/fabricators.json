@@ -355,11 +355,11 @@
    "employees": 250,
    "facility_sqft": 270000,
    "revenue_range": "未披露",
-   "industries": "特种机械与自动化设备（含输送机结构件）/ 物料搬运 / 一般工业 OEM / 结构金属件 / 机械防护",
-   "role": "激光与等离子下料 / CNC 冲 / 折弯（39 台 CNC 折弯机）/ 卷板 / 机器人焊接（32 台 Panasonic 焊接单元）/ 机加工 / 装配 / millwright 现场安装",
-   "summary": "田纳西 Jackson 与 Dyersburg 双厂、合计 270,000 sq ft、约 250 人的金属加工与机加工联合体，设备规模本轮最大（50kW 光纤激光、39 台 CNC 折弯机、32 台机器人焊接单元、5 台 CMM），官网明确列出「Specialty Belt or Screw Conveyors」等产品，属核心圈 TN 的强能力厂；但行业垂直页只到通用物料搬运，BHS 直接证据缺失。",
-   "certs": "正在推进 ISO 9000 体系（官网原文「working toward ISO 9000:2008 compliance」，尚未持证）；5 名专职质量人员",
-   "bhs_customers": "未披露",
+   "industries": "特种机械与自动化设备（含输送机结构件）/ 物料搬运 / 一般工业 OEM / 结构金属件 / 机械防护与料斗料仓 / 工厂搬迁与产线吊装",
+   "role": "光纤激光（26 台，最高 50kW 带坡口；碳钢/不锈钢至 2″）+ 水刀（95,000 PSI，碳钢至 11″）+ 超高清等离子 + 激光冲复合与 CNC 冲（Trumpf TC2020R、TC3000 3kW/22t）+ 39 台 CNC 折弯（最高 250t×14ft、8 轴，带前托料臂）+ 400t 与 330t 压力机 + 四辊/双夹卷圆（7/16″×72″、5/8″×100″）+ 32 台 Panasonic 机器人焊接单元（350/500A）+ MIG/TIG/焊条/点焊/塞焊 + CNC 镗铣·卧加·立车·走心机·线切割·Blanchard 磨 + 装配与合约制造 + millwright/管道/电气/吊装搬迁现场服务",
+   "summary": "田纳西三家厂区（Jackson 精密钣金事业部 190,000 sq ft、Dyersburg 63,000 sq ft、Camden 分部）、约 250 人的金属加工 + 机加工 + 现场安装联合体，能力规模在本池最大：26 台光纤激光（50kW 4525 与 30kW 6030 均带坡口，2025 年 4 月起投产）、39 台 CNC 折弯、32 台机器人焊接、5 台 CMM + 3 台 FARO 臂；产品自述含 Specialty Belt or Screw Conveyors、料斗、机架、机械防护，另有独立的 millwright/电气/吊装队伍，既能供件也能进场安装。但垂直证据只到通用物料搬运与工业 OEM——客户门户是 Caterpillar、Toyota、Volvo、Kubota、Emerson、MTD、Motion，未见机场、航司或 BHS 集成商；质量体系仍在「working toward ISO 9000:2008」，无证书编号。",
+   "certs": "ISO 9000:2008 推进中（官网原文 working toward ISO 9000:2008 compliance，尚未持证）；5 名专职质量人员、5 台 CMM、3 台 FARO 臂；未见 AWS D1.1 / AISC 证书",
+   "bhs_customers": "未披露（官网客户门户仅列 Ariba / Caterpillar / Emerson / Kubota / Motion / MTD / TOYOTA / Volvo，无机场、航司或 BHS 集成商）",
    "capability_json": {
     "laser_max_carbon_mm": 50.8,
     "laser_max_ss_mm": 50.8,
@@ -372,10 +372,11 @@
      "stick",
      "spot",
      "stud",
+     "projection",
      "robotic"
     ],
     "brushing": "未披露",
-    "powder_coating": "未披露",
+    "powder_coating": "未披露（官网无涂装页与涂装设备清单，判为外协或不承接）",
     "film_thickness_gauge": null,
     "processes": {
      "laser": "inhouse",
@@ -383,12 +384,13 @@
      "welding": "inhouse",
      "brushing": "未披露",
      "coating": "未披露"
-    }
+    },
+    "note": "水刀 Flow 96″×156″ 五轴 95,000 PSI；管激光 3kW（4″方/4.625″圆）与 12kW Bodor 带坡口（14.17″）；CNC 冲 Trumpf TC2020R / TC3000 3kW·22t，行程 50″×100″（重定位至 120″+）；折弯 39 台最高 250t×14ft（部分 8 轴）；卷圆 Davi 四辊 7/16″×72″、Faccin 双夹 5/8″×100″；冲压 95/70/275t；机加含 5 轴桥式龙门（Mitsubishi MVR-30EX 204.7″×118.1″）。"
    },
    "score_vertical": 2,
    "score_process": 5,
    "evidence_level": "已核实",
-   "todo": "① 问是否为 BHS / 分拣集成商供过框架与滑槽件；② 确认 ISO 9001 取证进度（当前仅「推进中」）；③ 补喷塑能力（自有 or 外协 + 厂名）与膜厚仪；④ 索取 WPS/PQR 与 AWS 认证范围；⑤ 补成立年份与年营收。",
+   "todo": "① 问是否为 BHS / 分拣集成商供过框架、滑槽、护板与皮带机结构件（现有客户全是工程机械与汽车 OEM）；② 确认 ISO 9001 取证进度（官网仍是「推进中」，无证书号）；③ 补表面处理：喷塑/喷漆自制还是外协（外协写厂名）与膜厚仪；④ 索取 WPS/PQR 与 AWS D1.1 认证范围（官网仅列焊接工艺，未见证书）；⑤ 补 Camden 分部面积与人员、三厂各自的产能分工；⑥ 补成立年份与年营收。",
    "watchlist": 0,
    "reject_reason": "",
    "revive_condition": "",
@@ -399,10 +401,15 @@
     "S038",
     "S039",
     "S040",
-    "S041"
+    "S041",
+    "S270",
+    "S271",
+    "S272",
+    "S273"
    ],
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-18",
+   "address": "1063 Whitehall St, Jackson, TN 38302（Dyersburg 厂：2700 Hoff Road, Dyersburg, TN 38025；另有 Camden Division）"
   },
   {
    "id": "SL008",
@@ -936,60 +943,6 @@
    "source_url": "https://wmkelley.com/",
    "source_ids": [
     "S227"
-   ],
-   "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17"
-  },
-  {
-   "id": "SL018",
-   "name": "Cupples' J&J Company, Inc.",
-   "vendor_category": "fabricator",
-   "city": "Jackson",
-   "state": "TN",
-   "hq_country": "美国",
-   "founded_year": null,
-   "employees": 250,
-   "facility_sqft": 270000,
-   "revenue_range": "未披露",
-   "industries": "工业设备与机械 / 金属加工与机加工 / 现场安装（millwright、管道、电气、吊装搬迁）",
-   "role": "激光·水刀·等离子下料 + 数控冲 + 折弯 + 四辊卷圆 + 焊接（含机器人）+ 机加工 + 现场 millwright/rigging",
-   "summary": "田纳西 Jackson 与 Dyersburg 两厂合计 27 万平方英尺、约 250 人，是这份名单里工序最全的一家：50kW 光纤激光、水刀、超高清等离子、数控冲、折弯、四辊卷圆与双夹卷、短跑冲压、机器人焊，外加 CNC 镗铣/卧加/立车/走心机/线切割；更关键的是自带 millwright、管道、电气、吊装搬迁的现场服务队——既能供件也能进场安装，A、B 两类的接口都落在它身上。",
-   "certs": "未披露（官网未列 ISO/AWS 证书号）",
-   "bhs_customers": "官网未提机场或行李；明写服务 GA / AR / KY / AL / MS / NC / SC / MO",
-   "capability_json": {
-    "laser_max_carbon_mm": null,
-    "laser_max_ss_mm": null,
-    "laser_power_kw": 50,
-    "press_tonnage": null,
-    "press_bed_ft": null,
-    "welding": [
-     "MIG",
-     "TIG",
-     "robotic",
-     "production welding"
-    ],
-    "brushing": "未披露",
-    "powder_coating": "未披露",
-    "film_thickness_gauge": null,
-    "processes": {
-     "laser": "inhouse",
-     "bending": "inhouse",
-     "welding": "inhouse",
-     "brushing": "未披露",
-     "coating": "未披露"
-    },
-    "note": "另列 50kW 光纤激光、水刀、超高清等离子、数控冲、四辊卷圆、双夹卷、短跑冲压、Blanchard 磨；表面处理未披露。"
-   },
-   "score_vertical": 2,
-   "score_process": 3,
-   "evidence_level": "已核实",
-   "todo": "① 五项工序补全：拉丝与表面处理自制还是外协（外协写厂名）；② 折弯吨位与最大幅面；③ ISO 9001 / AWS D1.1 证书状态；④ 现场服务队规模、是否有机场 badge 与夜间天窗作业经验；⑤ 27 万平方英尺与 250 人请官网复核并留存原文。",
-   "watchlist": 0,
-   "reject_reason": "",
-   "revive_condition": "",
-   "source_url": "https://cupplesjandj.com/",
-   "source_ids": [
-    "S229"
    ],
    "first_seen": "2026-12-17",
    "last_checked": "2026-12-17"
@@ -2518,7 +2471,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "Jackson（1063 Whitehall）与 Dyersburg（2700 Hoff Road）双厂，合计 270,000+ sq ft，约 250 人。能力含 50kW 光纤激光、水刀、超高清等离子、CNC 冲、CNC 折弯、四辊卷板、机器人焊、机加工、millwright/电气/吊装现场服务。本轮实测 200。"
   },
@@ -2537,7 +2490,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "26 台光纤激光（3kW 激光冲复合至 50kW 带斜切）；Cutlite Penta 50kW/30kW/20kW、Power-Tech 20kW/15kW/12kW/6kW、Bystronic ByStar 15kW/12kW/10kW/6kW、Trumpf 1030 6kW；39 台 CNC 折弯 8 轴 x 14 英尺最大 250 吨；5 台 CMM、3 台 FARO 臂。"
   },
@@ -2556,7 +2509,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "32 台 Panasonic 机器人焊接单元（350/500A CV 与 Pulse MIG，旋转台最大 120\" 长 66\" 摆径 5,500 lb）；16 台 Miller 生产级 MIG、16 台 TIG 至 500A、8 台手工电弧；G.E. Schmidt 120KVA 压焊机。"
   },
@@ -2575,7 +2528,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "剪切至 3/8\"x10'；三辊与四辊卷板（至 7/16\"x6'-2\"）；型材卷制；折弯 400 吨 x 8' 与 330 吨 x 14'。产品列「Specialty Belt or Screw Conveyors」等。"
   },
@@ -2594,7 +2547,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "5 名专职质量人员；5 台 CMM、3 台 FARO 臂、光学比较仪、硬度计、镀层测厚仪。原文：「working toward ISO 9000:2008 compliance」——尚未持证。"
   },
@@ -2613,7 +2566,7 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-16",
-   "last_checked": "2026-12-16",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-16",
    "note": "兼营现场安装与吊装能力，可作为钣金件到场安装的延伸服务。"
   },
@@ -3416,25 +3369,6 @@
    "note": "官网自述金属加工件与物料搬运系统两条线；产品线含 Lauyans 顶置输送机、Chainveyor、Metal-Katcher 磁选。2026-12-17 实测 200。"
   },
   {
-   "id": "S229",
-   "url": "https://cupplesjandj.com/",
-   "title": "CNC Machine Shop | Tennessee - Cupples' J&J Company Inc.（首页）",
-   "publisher": "Cupples' J&J Company",
-   "kind": "官网",
-   "grade": "A",
-   "category": "首页",
-   "country_code": "USA",
-   "priority": 1,
-   "frequency_days": 90,
-   "active": 1,
-   "access_status": "ok",
-   "blocked_reason": "",
-   "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17",
-   "last_change": "2026-12-17",
-   "note": "原文列 50kW 光纤激光、水刀、超高清等离子、数控冲、折弯、四辊卷圆、机器人焊、CNC 镗铣与走心机、Blanchard 磨；两厂 27 万平方英尺、约 250 人；另有 millwright/管道/电气/吊装现场服务。"
-  },
-  {
    "id": "S231",
    "url": "https://www.ameritexllc.com/",
    "title": "AmeriTex Machine & Fabrication — Home",
@@ -4060,6 +3994,82 @@
    "last_checked": "2026-12-18",
    "last_change": "2026-12-18",
    "note": "服务范围 NY/NJ/CT/TX；trade 清单含 structural steel framing fabrication、canopies、moving ramps、railway construction；bonding $15M/项目、$30M 总额（C 级，待官网核实）。"
+  },
+  {
+   "id": "S270",
+   "url": "https://www.cupplesjandj.com/laser-waterjet-and-plasma-cutting/",
+   "title": "Cupples' J&J — 激光 / 水刀 / 管激光切割",
+   "publisher": "Cupples' J&J Company Inc.",
+   "kind": "官网",
+   "grade": "A",
+   "category": "能力页",
+   "country_code": "USA",
+   "priority": 1,
+   "frequency_days": 90,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "26 台光纤激光明细：50kW 4525 与 30kW 6030 均带全轮廓坡口（2025-04 起投产）、20kW/15kW/12kW/10kW/6kW 各型；切碳钢与不锈钢至 2″，台面至 120″×240″，450 PSI 氮气到切割点；水刀 Flow 96″×156″ 五轴 95,000 PSI，碳钢至 11″；管激光 3kW（4″方/4.625″圆）与 12kW Bodor 带坡口（14.17″）。本轮实测 200。"
+  },
+  {
+   "id": "S271",
+   "url": "https://www.cupplesjandj.com/rolling-and-forming/",
+   "title": "Cupples' J&J — 卷圆与成形（Rolling and Forming）",
+   "publisher": "Cupples' J&J Company Inc.",
+   "kind": "官网",
+   "grade": "A",
+   "category": "能力页",
+   "country_code": "USA",
+   "priority": 1,
+   "frequency_days": 90,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "39 台 CNC 折弯，最高 8 轴 × 14 ft × 250 t，带前托料臂；1 台 400 t CNC 直边液压（3 轴后挡）；2 台 330 t × 12 ft 常规折弯；冲压 95 t（带卷料送料）/70 t/275 t；Davi 四辊 7/16″×72″、Faccin 双夹 5/8″×100″、Faccin 初始夹 3/16″×60″。本轮实测 200。"
+  },
+  {
+   "id": "S272",
+   "url": "https://www.cupplesjandj.com/cnc-punching-and-short-run/",
+   "title": "Cupples' J&J — CNC 冲与短跑冲压",
+   "publisher": "Cupples' J&J Company Inc.",
+   "kind": "官网",
+   "grade": "A",
+   "category": "能力页",
+   "country_code": "USA",
+   "priority": 1,
+   "frequency_days": 90,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "Trumpf TC2020R CNC 冲 + TC3000 3kW/22t 激光冲复合；行程 50″×100″（重定位至 120″+）、420 冲次/分、冲切与激光切至 1/4″ 碳钢、攻丝 #6-32–5/16-18；Accurpress 400 t、Komatsu 275 t、Rousselle 95/70 t 冲压。本轮实测 200。"
+  },
+  {
+   "id": "S273",
+   "url": "https://www.cupplesjandj.com/cupples-jj-customer-sites-and-standards/",
+   "title": "Cupples' J&J — 客户 RFQ 门户与标准",
+   "publisher": "Cupples' J&J Company Inc.",
+   "kind": "官网",
+   "grade": "A",
+   "category": "客户页",
+   "country_code": "USA",
+   "priority": 1,
+   "frequency_days": 90,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "官网自列客户门户：Ariba、Caterpillar Supplier Network、Emerson Ariba、Kubota KSLII、Motion、MTD、TOYOTA、Volvo。无机场、航司、BHS/分拣集成商——作为「垂直度只有通用工业」的反向证据留档。本轮实测 200。"
   }
  ]
 }
