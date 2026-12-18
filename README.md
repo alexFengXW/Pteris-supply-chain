@@ -7,29 +7,47 @@
 - 每条供应商记录都指回原始来源；缺失信息写「未披露 / 待核实」，不编造
 - 不设合同额口径：寻源阶段没有授标金额，不拿第三方数据库的估算值充数
 
-## 现状（数据快照 2026-12-17）
+## 现状（数据快照 2026-12-18）
 
 | 指标 | 数值 |
 |---|---|
-| 候选供应商 | **41 家** |
-| 品类 A 精密钣金加工商 | 26 家 |
-| 品类 B BHS 安装承包商 | 15 家 |
-| 可入短名单 | **24 家** |
-| 已核实（含观察名单） | 41 家 |
-| 待核实 | **0 家**（17 条已于 2026-12-16 全部核实完毕） |
-| 观察名单（出局但保留） | 17 家 |
-| 来源台账 | **134 条** |
-| 地图点位 | 36 个（同城合并；3 家总部未公开） |
+| 候选供应商 | **48 家** |
+| 品类 A 精密钣金加工商 | 31 家 |
+| 品类 B BHS 安装承包商 | 17 家 |
+| 可入短名单 | **26 家** |
+| 已核实 | 43 家（含观察名单 17 家） |
+| 待核实 | 5 家 |
+| 观察名单（出局但保留） | 21 家 |
+| 来源台账 | **146 条** |
+| 地图点位 | 43 个（同城合并；3 家总部未公开） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
-覆盖 21 个州：TX / GA / IN / OH / UT / TN / WI / AL / MI / PA / NV / CT / MA / LA / IL / KS / NJ / CO / SD / FL / OR。
+覆盖 24 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，GA / IN / UT / MI / NJ 各 2 家，
+AL / NV / CO / SD / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 三家总部城市未公开。
+
+本轮（12-18）新增的州：**MO / NC / NJ（第二家）/ WI（第三家）/ FL（第三家）**。
 
 **已知局限**（都写进了记录的 `todo` 字段，不在页面上美化）：
 
-- 16 家钣金厂中，**拉丝（No.4 面）工序无一家在官网披露**；膜厚仪型号、WPS/PQR 覆盖清单同样全缺——按五项闭环严格口径，当前完全达标 0 家，只能靠 RFQ 补证
-- 13 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据目前只有 IPC Lydon 拿到 20 余个（详见 `docs/verification-2026-12-16.md`）
+- 31 家钣金厂中，官网明写**拉丝（No.4 面）设备**的只有 EVS Metal（SL029，Timesavers 线）一家；膜厚仪型号、WPS/PQR 覆盖清单全池 0 家披露——按五项闭环严格口径，完全达标仍为 0 家，只能靠 RFQ 补证
+- 17 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据集中度：IPC Lydon 20+ 个机场、ASI 1 个（FWA CBIS），其余均无（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
 - 3 家总部城市未在抓取页披露（Daifuku / BEUMER / Oshkosh），进 `unlocated`，不静默丢弃
+
+## 2026-12-18 第四轮：补空白州 + 安装商换路径（详见 docs/search-log-2026-12-18.md）
+
+本轮**新增 7 家**（品类 A 5 家 / 品类 B 2 家），其中 2 家直接进短名单：
+
+- **EVS Metal**（Riverdale, NJ，品类 A，已核实）——官网把 Warehouse Automation 单列成页，明写 conveyor frames & supports、chutes / diverters / sortation components；
+  四个美国厂区合计 27 万平方英尺，Timesavers 拉丝 + 就地喷塑，五项工序全自有。是全池唯一把「分拣与输送件」写成产品目录条目的钣金厂。
+- **Automatic Systems / ASI Conveyors**（Kansas City, MO，品类 B，已核实）——turnkey BHS，官网明写「designed, installed, tested, and commissioned by our very own experts」；
+  **Fort Wayne International Airport (FWA) CBIS** 项目由 Mead & Hunt 工程师具名证言，并与 Concourse Expansion 一同获 AAAE Great Lakes 年度商业项目奖。
+  这是本轮唯一同时拿齐「机场点名项目 + 自有安装队」的新增安装商。
+
+其余 5 家进待核实 / 观察名单：LMI Manufacturing（WI，垂直成立但表面处理外协且拉丝未披露）、Metal Works of High Point（NC，工序强但零行业垂直）、
+Accu-Fab（NC，被 MEC 收购后叙事转向数据中心）、Reid Fabricators（NC，官网不可达）、W.L. Installers（FL，输送机安装 30 年但无机场记录）。
+
+方法论变化：品类 B 不再优先找纯 millwright / rigging 分包商（这类几乎无机场记录），改为优先找**自带安装队伍的中小型 BHS / 输送系统厂**——ASI 与 Five Star 属同一形态，命中率最高。
 
 ## 2026-12-17 第三轮：按客户指定锚点重跑（详见 docs/search-log-2026-12-17.md 第四节）
 

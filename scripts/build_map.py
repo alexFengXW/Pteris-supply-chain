@@ -56,6 +56,13 @@ CITY_COORDS = {
     "Wichita, KS": (37.6872, -97.3301, "Wichita, KS", "威奇托"),
     "Somerset, NJ": (40.4976, -74.4885, "Somerset, NJ", "萨默塞特"),
     "Hamilton, OH": (39.3995, -84.5613, "Hamilton, OH", "汉密尔顿"),
+    "Riverdale, NJ": (40.9893, -74.3140, "Riverdale, NJ", "里弗代尔"),
+    "Hartford, WI": (43.3178, -88.3790, "Hartford, WI", "哈特福德"),
+    "High Point, NC": (35.9557, -80.0053, "High Point, NC", "海波因特"),
+    "Raleigh, NC": (35.7796, -78.6382, "Raleigh, NC", "罗利"),
+    "Hudson, NC": (35.8485, -81.4959, "Hudson, NC", "哈德森"),
+    "Kansas City, MO": (39.0997, -94.5786, "Kansas City, MO", "堪萨斯城"),
+    "Hollywood, FL": (26.0112, -80.1495, "Hollywood, FL", "好莱坞"),
 }
 
 
