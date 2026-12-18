@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS supplier_links (
   id              TEXT PRIMARY KEY,
   name            TEXT NOT NULL,
   vendor_category TEXT NOT NULL,
+  address         TEXT,
   city            TEXT,
   state           TEXT,
   hq_country      TEXT DEFAULT '美国',
