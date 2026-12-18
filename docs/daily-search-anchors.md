@@ -13,11 +13,15 @@
 | A4 | **Metal Work** | `"metal work" (conveyor OR "material handling" OR "baggage") <state>` | 用「metal work」自称的厂（美国中小厂常用这个词，比 fabricator 覆盖更广） | 每工作日 |
 | A5 | **manufacturing** | `"manufacturing" ("conveyor" OR "sortation") company (<state> OR USA)` | 自称 manufacturing company 而非 fabricator 的主体 | 每工作日 |
 | B1 | 安装侧（既有） | `("conveyor installation" OR millwright) ("airport" OR baggage) <state>` | 品类 B 承包商 | 每周一 |
+| A6 | **stamping / job shop** | `("metal stamping" OR "progressive die" OR "job shop") ("conveyor" OR "sortation" OR stainless) <state>` | 冲压-钣金 job shop（Long-Stanton 类） | 每工作日 |
+| A7 | **millwright + 加工** | `millwright ("custom fabrication" OR "CNC laser" OR welding) <state>` | 安装+自制复合厂（Cupples、M&G 类） | 每工作日 |
+| A8 | **线上接单厂** | `("upload" OR "instant quote") ("laser" OR "press brake") fabrication <state>` | 线上下单+实体车间（Router Mill 类） | 每周三 |
+| B1 | 安装侧（既有） | `("conveyor installation" OR millwright) ("airport" OR baggage) <state>` | 品类 B 承包商 | 每周一 |
 | B2 | 反向验证 | `site:<domain> ("conveyor" OR "sortation" OR "baggage")` | 已入池记录的垂直证据复核 | 每周 |
 
-`<state>` 按州轮转：一周覆盖 10 州，两周覆盖全池 20 州 + 空白州（NY / WA / CA / NC / SC / MS / NE / MO / AZ / MD）。
+`<state>` 按州轮转：一周覆盖 10 州，两周覆盖全池 21 州 + 空白州（NY / WA / CA / NC / SC / MS / NE / MO / AZ / MD）。
 
-## 二、为什么加这三组（2026-12-17 的实证）
+## 二、为什么加这些锚点（2026-12-17 的实证）
 
 - 原库只有 `sheet metal fabricator` / `precision sheet metal` 一类**角色词**，命中的多是「什么都能做、什么行业都不精」的通用加工厂。
 - 用户给的三个锚点全是**更宽、更口语的词**：`Fabrication`（比 fabricator 覆盖更多动词用法）、`Metal Work`（美国中小厂首页原话）、
