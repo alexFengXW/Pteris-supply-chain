@@ -11,28 +11,42 @@
 
 | 指标 | 数值 |
 |---|---|
-| 候选供应商 | **48 家** |
-| 品类 A 精密钣金加工商 | 31 家 |
-| 品类 B BHS 安装承包商 | 17 家 |
-| 可入短名单 | **26 家** |
-| 已核实 | 43 家（含观察名单 17 家） |
+| 候选供应商 | **54 家** |
+| 品类 A 精密钣金加工商 | 36 家 |
+| 品类 B BHS 安装承包商 | 18 家 |
+| 可入短名单 | **31 家** |
+| 已核实 | 49 家（含观察名单 23 家） |
 | 待核实 | 5 家 |
-| 观察名单（出局但保留） | 21 家 |
-| 来源台账 | **146 条** |
-| 地图点位 | 43 个（同城合并；3 家总部未公开） |
+| 观察名单（出局但保留） | 23 家 |
+| 来源台账 | **154 条** |
+| 地图点位 | 47 个（同城合并；5 家总部未公开或仅披露州） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
-覆盖 24 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，GA / IN / UT / MI / NJ 各 2 家，
-AL / NV / CO / SD / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 三家总部城市未公开。
+覆盖 24 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，GA / IN / UT / MI / NJ / NY 各 2 家，
+AL / NV / CO / SD / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 总部城市未公开，
+Overkill Fab（MI）、M&G Millwrights（FL）官网仅披露州。
 
-本轮（12-18）新增的州：**MO / NC / NJ（第二家）/ WI（第三家）/ FL（第三家）**。
+12-18 两轮合计新增的州：**MO / NC / NJ（第二家）/ WI（第三家）/ FL（第三家）/ NY（第二家）**。
 
 **已知局限**（都写进了记录的 `todo` 字段，不在页面上美化）：
 
-- 31 家钣金厂中，官网明写**拉丝（No.4 面）设备**的只有 EVS Metal（SL029，Timesavers 线）一家；膜厚仪型号、WPS/PQR 覆盖清单全池 0 家披露——按五项闭环严格口径，完全达标仍为 0 家，只能靠 RFQ 补证
-- 17 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据集中度：IPC Lydon 20+ 个机场、ASI 1 个（FWA CBIS），其余均无（详见 `docs/verification-2026-12-16.md`）
+- 36 家钣金厂中，官网明写**拉丝（No.4 面）设备**的只有 EVS Metal（SL029，Timesavers 线）一家；膜厚仪型号、WPS/PQR 覆盖清单全池 0 家披露——按五项闭环严格口径，完全达标仍为 0 家，只能靠 RFQ 补证
+- 18 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据集中度：IPC Lydon 20+ 个机场、ASI 1 个（FWA CBIS），其余均无（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
-- 3 家总部城市未在抓取页披露（Daifuku / BEUMER / Oshkosh），进 `unlocated`，不静默丢弃
+- 5 家总部城市未公开（Daifuku / BEUMER / Oshkosh 全未公开；Overkill Fab / M&G Millwrights 仅披露州），进 `unlocated`，不静默丢弃
+
+## 2026-12-18 第五轮：客户补全 6 家官网 → 当天入池 + 关键词库 v3.2
+
+客户把内部初审名单里「无法唯一定位」的厂商补了官网，当天核实入池 **6 家**（品类 A 5 家 / 品类 B 1 家，「MG Millright」按拼写变体并入 M&G）：
+
+- **The Router Mill**（Lawrenceville, GA，3/3 短名单）——3&5 轴 CNC + **Bystronic 6kW 光纤激光** + 折弯 + 装配，尺寸公差 ±0.0005″。
+- **Next Level 3 LLC**（El Paso, TX，2/3 短名单）——CNC + 钣金 + 装配三线齐全，ISO 9001 在认证中，航空航天 / 数据中心。
+- **M&G Millwrights**（北佛罗里达，1/3 观察）——安装 + CNC 激光切割 + 焊接 + 装配，但无点名机场 BHS 项目，留待转正条件。
+- **The Long-Stanton Group**（West Chester, OH，1/3 观察）——1835 年起家的冲压 + 模具 + 机加工 job shop（与 SL001 Allen TX 同名不同主体）。
+- **Overkill Fab**（密歇根，0/1 观察）——激光 + 折弯 + 焊，但产品是定制卡车中网，行业不符。
+- **Seetin Design Group**（Ellenville, NY，1/3 观察）——建筑金属（楼梯栏杆 / 结构件），工艺全但行业跨度大。
+
+只余「All Metal Fabricating (Zonk Group)」一家待补域名或城市。关键词库增补 **v3.2**（四类新词 + 三条新每日锚点 A6–A8）：`docs/keywords-expansion.md`、`docs/daily-search-anchors.md`。
 
 ## 2026-12-18 第四轮：补空白州 + 安装商换路径（详见 docs/search-log-2026-12-18.md）
 
@@ -69,7 +83,8 @@ Accu-Fab（NC，被 MEC 收购后叙事转向数据中心）、Reid Fabricators�
   Celtic Manufacturing（FL，ISO 9001 + AWS CWF）、Stout Conveyors（CO，观察）、SD Industries（SD，观察）、First Coast Metalworks（FL）。
 - 已在池：W. M. Kelley（SL004）、VALCO（SL005）。
 - 暂不入池的 8 家（SDG / All Metal Fabricating (Zonk Group) / Overkill / M&G Millwrights / MG Millright / The Router Mill /
-  N3xt Level / Longstanton）属「同名主体多、无法唯一定位」，补官网或所在城市即可当天判定。
+  N3xt Level / Longstanton）属「同名主体多、无法唯一定位」；12-18 客户补全官网后其中 7 家已入池（见上「第五轮」），
+  只余 **All Metal Fabricating (Zonk Group)** 待补域名或城市。
 
 关键词库同步升级到 v3（四层结构 + 六条检索式模板）：`docs/keywords-expansion.md`。
 
