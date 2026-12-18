@@ -270,24 +270,6 @@
    ]
   },
   {
-   "name": "SD Industries, LLC",
-   "x": 480.2,
-   "y": 193.6,
-   "city": "Alexandria, SD",
-   "city_cn": "亚历山德里亚",
-   "state": "SD",
-   "precision": "city",
-   "lat": 43.6536,
-   "lon": -97.7792,
-   "img": "",
-   "img_note": "暂无公开实景图",
-   "img_source": "",
-   "img_kind": "",
-   "names": [
-    "SD Industries, LLC"
-   ]
-  },
-  {
    "name": "LMI Manufacturing",
    "x": 641.8,
    "y": 196.7,
@@ -375,6 +357,24 @@
    "img_kind": "",
    "names": [
     "EVS Metal Inc."
+   ]
+  },
+  {
+   "name": "SD Industries, LLC",
+   "x": 898.1,
+   "y": 214.9,
+   "city": "Saddle Brook, NJ",
+   "city_cn": "萨德尔布鲁克",
+   "state": "NJ",
+   "precision": "city",
+   "lat": 40.9012,
+   "lon": -74.0771,
+   "img": "",
+   "img_note": "暂无公开实景图",
+   "img_source": "",
+   "img_kind": "",
+   "names": [
+    "SD Industries, LLC"
    ]
   },
   {
