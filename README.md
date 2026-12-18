@@ -18,13 +18,13 @@
 | 已核实 | 49 家（含观察名单 23 家） |
 | 待核实 | 5 家 |
 | 观察名单（出局但保留） | 23 家 |
-| 来源台账 | **156 条** |
-| 地图点位 | 47 个（同城合并；5 家总部未公开或仅披露州） |
+| 来源台账 | **157 条** |
+| 地图点位 | 47 个（同城合并；4 家总部未公开） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
 覆盖 23 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，NJ / GA / IN / UT / MI / NY 各 2–3 家，
 AL / NV / CO / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 总部城市未公开，
-Overkill Fab（MI）、M&G Millwrights（FL）官网仅披露州。
+Overkill Fab（MI）官网仅披露州。
 
 12-18 两轮合计新增的州：**MO / NC / NJ（第二家）/ WI（第三家）/ FL（第三家）/ NY（第二家）**。
 
@@ -34,6 +34,12 @@ Overkill Fab（MI）、M&G Millwrights（FL）官网仅披露州。
 - 18 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据集中度：IPC Lydon 20+ 个机场、ASI 1 个（FWA CBIS），其余均无（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
 - 5 家总部城市未公开（Daifuku / BEUMER / Oshkosh 全未公开；Overkill Fab / M&G Millwrights 仅披露州），进 `unlocated`，不静默丢弃
+
+## 2026-12-18 补全：M&G Millwrights 地址
+
+M&G Millwrights, LLC 从「仅披露北佛州」落到具体地址：**836 Mamie Road, Jacksonville, FL 32205**（公司经理发布的 LinkedIn 招聘帖写明工作地点与工时 M-F 7:30–16:00，C 级来源）。
+官网 mgmillusa.com 的联系页 Location 区块是地图嵌入，站点由 Cloudflare 人机验证保护，未直接读到街道地址；同址在商业名录中另有他企（Kimball Plumbing）登记，已在 `todo` 标注需直联确认。
+记录层面：新增 `address` 字段并在详情卡展示；地图点位由 `unlocated` 并入 Jacksonville（与 First Coast Metalworks 同城合并）；新增来源 S269。
 
 ## 2026-12-18 订正：SD Industries 识别错误已修复
 
