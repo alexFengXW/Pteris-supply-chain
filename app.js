@@ -207,6 +207,82 @@
       return DELETED.indexOf(r.id) < 0;
     });
   }
+  var cullTimer = 0;
+  /* 标签摆放：每个点位按「右 → 左 → 上 → 下」四个候选位置试摆，
+     与已摆好的标签或其它点位冲突就换下一个位置，四处都放不下才隐藏（悬停/聚焦仍显示）。 */
+  function cullMapLabels(host) {
+    if (!host) return 0;
+    var u = 1 / (mapView.k || 1), LH = 9.8 * u, fs = 8 * u;
+    var items = [], placed = [], hidden = 0;
+    $$(".pin", host).forEach(function (g, idx) {
+      var ts = $$("text", g);
+      if (!ts.length) return;
+      var pri = ((g.classList.contains("ok") ? 0 : 2) + (g.classList.contains("multi") ? 0 : 1)) * 10000 + idx;
+      items.push({ g: g, ts: ts, pri: pri });
+      var core = g.querySelector(".core");
+      if (core) {
+        var cr = core.getBoundingClientRect();
+        placed.push([cr.left - 1, cr.top - 1, cr.right + 1, cr.bottom + 1]);
+      }
+    });
+    function place(it, c) {
+      var n = it.ts.length;
+      it.ts.forEach(function (t, i) {
+        var x, y, anc;
+        if (c === 0) { x = 9 * u; y = 3.4 * u - (n - 1) * LH / 2 + i * LH; anc = "start"; }
+        else if (c === 1) { x = -9 * u; y = 3.4 * u - (n - 1) * LH / 2 + i * LH; anc = "end"; }
+        else if (c === 2) { x = 0; y = -5 * u - (n - 1 - i) * LH; anc = "middle"; }
+        else { x = 0; y = 13 * u + fs * 0.86 + i * LH; anc = "middle"; }
+        t.setAttribute("x", x.toFixed(1));
+        t.setAttribute("y", y.toFixed(1));
+        t.setAttribute("text-anchor", anc);
+      });
+    }
+    function boxOf(it) {
+      var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      it.ts.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        if (!r.width) return;
+        x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top);
+        x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+      });
+      return x1 < x0 ? null : [x0, y0, x1, y1];
+    }
+    function hit(b) {
+      for (var i = 0; i < placed.length; i++) {
+        var q = placed[i];
+        if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return true;
+      }
+      return false;
+    }
+    items.sort(function (a, b) { return a.pri - b.pri; });
+    items.forEach(function (it) {
+      var done = false;
+      for (var c = 0; c < 4 && !done; c++) {
+        place(it, c);
+        var b = boxOf(it);
+        if (b && !hit(b)) { placed.push(b); it.g.classList.remove("label-off"); done = true; }
+      }
+      if (!done) { place(it, 0); it.g.classList.add("label-off"); hidden++; }
+    });
+    return hidden;
+  }
+  var relabelTimer = 0, pendingRelabel = false, drag = null;
+  function scheduleRelabel() {
+    clearTimeout(relabelTimer);
+    relabelTimer = setTimeout(function () {
+      if (drag) { pendingRelabel = true; return; }
+      renderMap();
+    }, 150);
+  }
+  function scheduleCull(host) {
+    clearTimeout(cullTimer);
+    cullTimer = setTimeout(function () { cullMapLabels(host || $("#supplier-us-map")); }, 90);
+  }
+  function shortName(nm, max) {
+    nm = String(nm || "");
+    return nm.length > max ? nm.slice(0, max - 1).replace(/[\s,.;:'&-]+$/, "") + "\u2026" : nm;
+  }
   function pinKind(p) {
     var recs = keptNames(p).map(byName).filter(Boolean);
     if (!recs.length) return null;
@@ -226,12 +302,24 @@
       var kind = pinKind(p);
       if (!kind) return;                 // 该点位上的供应商已在清单里被删除
       shown++;
-      var label = p.city_cn || p.city || "";
-      var n = keptNames(p).length;
+      var recs = keptNames(p).map(byName).filter(Boolean);
+      var multi = recs.length > 1;
+      var shownNames = recs.slice(0, 3).map(function (r) { return shortName(r.name, multi ? 26 : 32); });
+      if (recs.length > 3) shownNames.push("\u2026 等 " + recs.length + " 家");
+      var u = 1 / (mapView.k || 1);              // 标签反向缩放：屏幕上字号恒定
+      var LH = 9.8 * u, y0 = 3.4 * u - (shownNames.length - 1) * LH / 2;
+      var labelSvg = shownNames.map(function (nm, k) {
+        return '<text x="' + (9 * u).toFixed(1) + '" y="' + (y0 + k * LH).toFixed(1) +
+          '" font-size="' + (8 * u).toFixed(2) + '">' + esc(nm) + "</text>";
+      }).join("");
+      var tip = recs.map(function (r) {
+        return r.name + (r.city && r.city !== "未披露" ? " \u00b7 " + r.city : "") + (r.state && r.state !== "未披露" ? ", " + r.state : "");
+      }).join("\n");
       parts.push(
-        '<g class="pin ' + kind + '" data-pin="' + i + '" transform="translate(' + p.x + "," + p.y + ')" tabindex="0" role="button">' +
-        '<circle class="halo" r="11"></circle><circle class="core" r="4.6"></circle>' +
-        (n > 1 ? '<text x="9" y="3.6">' + esc(label) + " · " + n + " 家</text>" : '<text x="9" y="3.6">' + esc(label) + "</text>") +
+        '<g class="pin ' + kind + (multi ? " multi" : "") + '" data-pin="' + i + '" transform="translate(' + p.x + "," + p.y + ')" tabindex="0" role="button">' +
+        '<title>' + esc(tip) + "</title>" +
+        '<circle class="halo" r="' + (11 * u).toFixed(1) + '"></circle>' +
+        '<circle class="core" r="' + (4.6 * u).toFixed(1) + '"></circle>' + labelSvg +
         "</g>");
     });
     parts.push("</g></svg>");
@@ -256,12 +344,13 @@
     if (foot) {
       var un = (MAP.unlocated || []).length;
       var hiddenPins = (MAP.points || []).length - shown;
-      foot.innerHTML = "<span>点位 " + shown + " 个 · 同城合并 · 美国 48 州 Albers 等积投影</span>" +
+      foot.innerHTML = "<span>点位 " + shown + " 个 · 标注为供应商英文名 · 美国 48 州 Albers 等积投影</span>" +
         "<span>" + (un ? "未定位 " + un + " 家（总部地址未公开）" : "全部记录已定位") +
         (hiddenPins > 0 ? " · 已从清单删除 " + DELETED.length + " 家，数据点已同步移除" : "") + "</span>" +
         '<span class="map-hint">拖动平移 · 滚轮缩放 · 点击点位看详情</span>';
     }
     applyMapView();
+    scheduleCull(host);
   }
   function openPin(p) {
     var names = keptNames(p);
@@ -283,6 +372,7 @@
     mapView.cx = (nx + nw / 2 - b[0]) / w;
     mapView.cy = (ny + nh / 2 - b[1]) / h;
     svg.setAttribute("viewBox", [nx, ny, nw, nh].map(function (v) { return v.toFixed(1); }).join(" "));
+    scheduleCull();
   }
   function bindMapControls() {
     var ctrl = $("#us-map-ctrl");
@@ -295,13 +385,13 @@
         if (act === "out") mapView.k = Math.max(1, mapView.k / 1.3);
         if (act === "reset") { mapView.k = 1; mapView.cx = 0.5; mapView.cy = 0.5; }
         applyMapView();
+        scheduleRelabel();
       });
     }
     var host = $("#supplier-us-map");
     var svg = host && host.querySelector("svg");
     if (!svg || svg.getAttribute("data-bound")) return;
     svg.setAttribute("data-bound", "1");
-    var drag = null;
     function onPointerMove(e) {
       if (!drag) return;
       var b = mapBase(), scale = drag.vb[2] / (svg.clientWidth || 1);
@@ -326,6 +416,7 @@
       drag = null;
       svg.classList.remove("dragging");
       settleView(svg);
+      if (pendingRelabel) { pendingRelabel = false; scheduleRelabel(); }
     }
     function settleView(svgEl) {
       var b = mapBase();
@@ -366,6 +457,7 @@
       e.preventDefault();
       mapView.k = Math.min(6, Math.max(1, mapView.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
       applyMapView();
+      scheduleRelabel();
     }, { passive: false });
   }
 
