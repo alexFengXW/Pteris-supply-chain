@@ -316,18 +316,44 @@
       var dx = (e.clientX - drag.x) * scale, dy = (e.clientY - drag.y) * scale;
       var moved = Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
       if (moved > drag.moved) drag.moved = moved;
-      var nx = Math.min(Math.max(drag.vb[0] - dx, b[0]), b[0] + b[2] - drag.vb[2]);
-      var ny = Math.min(Math.max(drag.vb[1] - dy, b[1]), b[1] + b[3] - drag.vb[3]);
+      // 允许 8% 的越界余量：即使当前是 1 倍（整幅可见）也能拖动，松手后回弹
+      var overX = b[2] * 0.08, overY = b[3] * 0.08;
+      var nx = Math.min(Math.max(drag.vb[0] - dx, b[0] - overX), b[0] + b[2] - drag.vb[2] + overX);
+      var ny = Math.min(Math.max(drag.vb[1] - dy, b[1] - overY), b[1] + b[3] - drag.vb[3] + overY);
       mapView.cx = (nx + drag.vb[2] / 2 - b[0]) / b[2];
       mapView.cy = (ny + drag.vb[3] / 2 - b[1]) / b[3];
       svg.setAttribute("viewBox", [nx, ny, drag.vb[2], drag.vb[3]].map(function (v) { return v.toFixed(1); }).join(" "));
       if (drag.moved > 4 && e.cancelable) e.preventDefault();
     });
+    function settleView(svgEl) {
+      var b = mapBase();
+      var vb = (svgEl.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+      if (vb.length < 4) return;
+      var nx = Math.min(Math.max(vb[0], b[0]), b[0] + b[2] - vb[2]);
+      var ny = Math.min(Math.max(vb[1], b[1]), b[1] + b[3] - vb[3]);
+      if (Math.abs(nx - vb[0]) < 0.3 && Math.abs(ny - vb[1]) < 0.3) {
+        mapView.cx = (nx + vb[2] / 2 - b[0]) / b[2];
+        mapView.cy = (ny + vb[3] / 2 - b[1]) / b[3];
+        return;
+      }
+      var fromX = vb[0], fromY = vb[1], t0 = (window.performance || Date).now();
+      function step(t) {
+        var p = Math.min(1, ((window.performance || Date).now() - t0) / 180);
+        var e = 1 - Math.pow(1 - p, 3);
+        var cx = fromX + (nx - fromX) * e, cy = fromY + (ny - fromY) * e;
+        svgEl.setAttribute("viewBox", [cx, cy, vb[2], vb[3]].map(function (v) { return v.toFixed(1); }).join(" "));
+        if (p < 1) { requestAnimationFrame(step); return; }
+        mapView.cx = (nx + vb[2] / 2 - b[0]) / b[2];
+        mapView.cy = (ny + vb[3] / 2 - b[1]) / b[3];
+      }
+      requestAnimationFrame(step);
+    }
     function endDrag() {
       if (!drag) return;
       if (drag.moved > 4) mapDragMoved = true;
       drag = null;
       svg.classList.remove("dragging");
+      settleView(svg);
     }
     svg.addEventListener("pointerup", endDrag);
     svg.addEventListener("pointercancel", endDrag);
