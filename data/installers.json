@@ -832,7 +832,7 @@
    "id": "SL118",
    "name": "M&G Millwrights, LLC",
    "vendor_category": "installer",
-   "city": "未披露",
+   "city": "Jacksonville",
    "state": "FL",
    "hq_country": "美国",
    "founded_year": null,
@@ -841,7 +841,7 @@
    "revenue_range": "未披露",
    "industries": "制造业 / 农业 / 食品饮料 / 分销与履约 / 工业生产",
    "role": "millwright 设备安装与维护 + 自有加工（CNC 激光切割、设计、焊接）",
-   "summary": "服务北佛罗里达及周边的 millwright 承包商，做精密设备安装与维护，行业覆盖制造、农业、食品饮料、分销与工业生产；同时带自有加工能力——CNC 激光切割、设计、焊接与其他加工。角色是「安装 + 供件」组合，官网没有机场、行李或输送系统字样，客户场景是混凝土、食品加工与产线扩容等工业设施。按品类 B 门槛进观察名单。",
+   "summary": "总部与加工车间在佛罗里达杰克逊维尔（836 Mamie Road, Jacksonville, FL 32205，来源为公司 LinkedIn 招聘帖；同址在商业名录中另有他企登记，建议直联确认）。服务北佛罗里达及周边的 millwright 承包商，做精密设备安装与维护，行业覆盖制造、农业、食品饮料、分销与工业生产；同时带自有加工能力——CNC 激光切割、设计、焊接与其他加工。角色是「安装 + 供件」组合，官网没有机场、行李或输送系统字样，客户场景是混凝土、食品加工与产线扩容等工业设施。按品类 B 门槛进观察名单。",
    "certs": "未披露",
    "bhs_customers": "未提及机场或行李；客户行业为制造、农业、食品饮料、分销、工业生产",
    "capability_json": {
@@ -862,16 +862,18 @@
    "score_vertical": 1,
    "score_process": 2,
    "evidence_level": "已核实",
-   "todo": "① 是否有输送/分拣线安装经历（食品饮料分销仓常见）；② 机场 badge 与夜间作业经验；③ EMR、OSHA 30、bonding capacity；④ 加工侧设备清单与产能；⑤ 团队规模与持照范围（佛州承包商执照）。",
+   "todo": "① 直联确认街道地址与厂址（836 Mamie Road 的来源为招聘帖，官网 Location 区块为地图嵌入、被 Cloudflare 拦截未读到）；① 是否有输送/分拣线安装经历（食品饮料分销仓常见）；② 机场 badge 与夜间作业经验；③ EMR、OSHA 30、bonding capacity；④ 加工侧设备清单与产能；⑤ 团队规模与持照范围（佛州承包商执照）。",
    "watchlist": 1,
    "reject_reason": "角色接近（安装+自制加工），但公开材料无任何机场、行李或输送系统证据，行业是通用工业设施，按品类 B 门槛不满足。",
    "revive_condition": "拿到任一机场 BHS 分包合同、或具名输送/分拣系统安装记录（含物流分拨中心）。",
    "source_url": "https://www.mgmillusa.com/",
    "source_ids": [
-    "S266"
+    "S266",
+    "S269"
    ],
    "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-18",
+   "address": "836 Mamie Road, Jacksonville, FL 32205"
   },
   {
    "id": "SL116",
@@ -1828,9 +1830,9 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17",
+   "last_checked": "2026-12-18",
    "last_change": "2026-12-17",
-   "note": "原文：serves businesses throughout North Florida；precise installation and dependable maintenance；industries such as manufacturing, agriculture, food and beverage, distribution, and industrial production；custom fabrication、CNC laser cutting、design、welding。"
+   "note": "官网（首页/About/Careers）确认服务北佛罗里达及周边、CNC 激光切割与焊接能力；联系页 Location 区块为地图嵌入，受 Cloudflare 拦截未能直接读到街道地址。"
   },
   {
    "id": "S255",
@@ -1907,6 +1909,25 @@
    "last_checked": "2026-12-18",
    "last_change": "2026-12-18",
    "note": "原文：『As a turnkey baggage handling systems (BHS) provider』，设备含值机/排队输送、power turn、spiral turn、合流、高速分流、垂直分拣、运输输送、plough merge、make-up 转盘、滑槽与辊道；『designed, installed, tested, and commissioned by our very own experts』。客户证言署 Mead & Hunt 的 Mitchell Walker：ASI 的 BHS 方案在 Fort Wayne International Airport CBIS 项目中起关键作用，该项目与 Concourse Expansion 一同被 AAAE Great Lakes Chapter 评为 Commercial Project of the Year。"
+  },
+  {
+   "id": "S269",
+   "url": "https://www.linkedin.com/jobs/view/laser-table-operator-cad-programmer-fabrication-technician-4345272611",
+   "title": "M&G Millwrights LLC — Laser Table Operator / CAD Programmer 招聘帖",
+   "publisher": "LinkedIn",
+   "kind": "招聘平台",
+   "grade": "C",
+   "category": "招聘帖",
+   "country_code": "USA",
+   "priority": 3,
+   "frequency_days": 180,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "公司经理 Matt Kraemer 发布；工作地点 836 Mamie Road, Jacksonville FL 32205，全职 M-F 7:30-4:00（C 级，地址待直联确认）。"
   }
  ]
 }
