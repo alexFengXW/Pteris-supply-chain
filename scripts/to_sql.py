@@ -11,7 +11,7 @@ import sqlite3
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(BASE, "db", "schema.sql")
 
-SL_FIELDS = ["id", "name", "vendor_category", "city", "state", "hq_country", "founded_year",
+SL_FIELDS = ["id", "name", "vendor_category", "address", "city", "state", "hq_country", "founded_year",
              "employees", "facility_sqft", "revenue_range", "industries", "role", "summary",
              "certs", "bhs_customers", "capability_json", "score_vertical", "score_process",
              "evidence_level", "todo", "watchlist", "reject_reason", "revive_condition",
