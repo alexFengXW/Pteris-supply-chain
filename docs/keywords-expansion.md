@@ -92,3 +92,28 @@ site:<domain> ("baggage" OR "sortation" OR "conveyor")
 
 这三个词单用都会退化（`Metal Work` 单搜出装修公司，`manufacturing` 单搜出上市公司财报），
 **必须与 conveyor / sortation / baggage / material handling 之一 AND，并带州名**。
+
+## 九、v3.2 增补（按 7 家澄清厂商的业务词扩展，2026-12-17 晚）
+
+客户澄清了 7 家（Seetin Design Group、Overkill Fab、The Router Mill、Next Level 3、Long-Stanton、M&G Millwrights；另 Long stanton 即 Long-Stanton）。
+逐家扒出它们描述自己用的词，抽出以下**还没在词库里的**，按厂商归因：
+
+| 来源厂商 | 新增词族 | 具体词 |
+|---|---|---|
+| Long-Stanton（冲压-钣金 job shop） | 冲压与模具 | `metal stamping` / `progressive die` / `transfer die` / `tool and die` / `wire cut-off` / `deep draw` / `short-run stamping` |
+| Long-Stanton | 二次工序与供货模式 | `powder coat` / `riveting` / `heat treating` / `spot welding` / `Kanban` / `retail-ready packaging` / `long & short production runs` |
+| The Router Mill（CNC 路由+激光） | 路由加工 | `CNC routing` / `3-axis & 5-axis routing` / `nest cutting` / `vacuum hold-down` / `machined plastic & aluminum plate` |
+| The Router Mill | 下单模式 | `upload your file` / `online instant quote` / `nest-cut-bend`（线上下单+套料+折弯一体） |
+| Next Level 3（合同制造） | 合同制造词 | `contract manufacturing` / `on-site assembly` / `supplier-owned & managed inventory` / `transparent B.O.M.` / `DFM` |
+| M&G Millwrights（安装+自制） | 安装侧复合词 | `millwright` + `custom fabrication` / `CNC laser cutting` / `equipment installation` / `maintenance` / `production capacity expansion` |
+| Seetin Design Group（建筑金属） | 金属work 细分 | `architectural metal` / `stairs and railings` / `structural and finish metalwork` / `shop drawings`（深化设计） |
+| Overkill Fab（改装件） | 识别噪声用 | `custom grilles` / `bumper conversions` / `emblems`——**命中这类词直接判「消费改装」，不进池** |
+
+用法要点（本轮实证）：
+
+1. **`metal work` 类查询必须带「结构性」限定**：`"metal work" structural` / `"metal fabrication" job shop`；
+   裸词会被改装店、铁艺、艺术金属淹没（Overkill、Seetin 就是这么进来的）。
+2. **冲压-钣金 job shop 是 BHS 结构件的现实产能池**：`progressive die` + `stainless` + `short run` 能捞到 Long-Stanton 这类六代老厂。
+3. **「millwright + 加工」复合词是 B 类最优检索式**：`millwright ("CNC laser" OR "custom fabrication")` 一搜一个准（Cupples、M&G 都符合）。
+4. **`contract manufacturing` 要配行业词**：`("contract manufacturing" OR "job shop") ("conveyor" OR "sortation" OR "parcel")`，否则全是航空航天/医疗件。
+5. **线上下单平台是新形态**：`upload file instant quote laser bend` 能找到 Router Mill 这类「线上接单+实体车间」的厂，适合小批急件。
