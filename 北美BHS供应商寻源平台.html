@@ -903,15 +903,7 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
     if (!svg || svg.getAttribute("data-bound")) return;
     svg.setAttribute("data-bound", "1");
     var drag = null;
-    svg.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      var vb = (svg.getAttribute("viewBox") || "0 0 1000 626").split(/\s+/).map(Number);
-      drag = { x: e.clientX, y: e.clientY, vb: vb, moved: 0 };
-      mapDragMoved = false;
-      svg.classList.add("dragging");
-      if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (err) { /* noop */ } }
-    });
-    svg.addEventListener("pointermove", function (e) {
+    function onPointerMove(e) {
       if (!drag) return;
       var b = mapBase(), scale = drag.vb[2] / (svg.clientWidth || 1);
       var dx = (e.clientX - drag.x) * scale, dy = (e.clientY - drag.y) * scale;
@@ -925,7 +917,17 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
       mapView.cy = (ny + drag.vb[3] / 2 - b[1]) / b[3];
       svg.setAttribute("viewBox", [nx, ny, drag.vb[2], drag.vb[3]].map(function (v) { return v.toFixed(1); }).join(" "));
       if (drag.moved > 4 && e.cancelable) e.preventDefault();
-    });
+    }
+    function onPointerUp() {
+      if (!drag) return;
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      if (drag.moved > 4) mapDragMoved = true;   // 拖动过就不当作点击
+      drag = null;
+      svg.classList.remove("dragging");
+      settleView(svg);
+    }
     function settleView(svgEl) {
       var b = mapBase();
       var vb = (svgEl.getAttribute("viewBox") || "").split(/\s+/).map(Number);
@@ -949,15 +951,17 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
       }
       requestAnimationFrame(step);
     }
-    function endDrag() {
-      if (!drag) return;
-      if (drag.moved > 4) mapDragMoved = true;
-      drag = null;
-      svg.classList.remove("dragging");
-      settleView(svg);
-    }
-    svg.addEventListener("pointerup", endDrag);
-    svg.addEventListener("pointercancel", endDrag);
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var vb = (svg.getAttribute("viewBox") || "0 0 1000 626").split(/\s+/).map(Number);
+      drag = { x: e.clientX, y: e.clientY, vb: vb, moved: 0 };
+      mapDragMoved = false;
+      svg.classList.add("dragging");
+      // 不用 setPointerCapture：捕获会把后续 click 重定向到 <svg>，点位就点不开了
+      window.addEventListener("pointermove", onPointerMove, { passive: false });
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+    });
     svg.addEventListener("wheel", function (e) {
       if (!e.deltaY) return;
       e.preventDefault();
