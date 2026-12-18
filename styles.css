@@ -102,7 +102,9 @@ p { margin: 0 0 8px; }
 .us-map .pin.ok circle.core { fill: var(--green); }
 .us-map .pin.todo circle.core { fill: var(--violet); }
 .us-map .pin.watch circle.core { fill: var(--amber); }
-.us-map .pin text { font-family: var(--font); font-size: 8.4px; fill: var(--txt-1); pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 2.4px; stroke-linejoin: round; }
+.us-map .pin text { font-family: var(--font); fill: var(--txt-1); pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 2.4px; stroke-linejoin: round; }
+.us-map .pin.label-off text { visibility: hidden; }
+.us-map .pin:hover text, .us-map .pin:focus text { visibility: visible; }
 .us-map .pin:hover circle.core { r: 7; }
 .map-ctrl { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
 .map-ctrl button { width: 26px; height: 26px; border: 1px solid var(--line-strong); background: #fff; border-radius: 6px; color: var(--txt-1); font-size: 13px; line-height: 1; cursor: pointer; }
