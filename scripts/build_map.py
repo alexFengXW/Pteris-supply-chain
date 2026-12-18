@@ -59,6 +59,7 @@ CITY_COORDS = {
     "Chicago, IL": (41.8781, -87.6298, "Chicago, IL", "芝加哥"),
     "Wichita, KS": (37.6872, -97.3301, "Wichita, KS", "威奇托"),
     "Somerset, NJ": (40.4976, -74.4885, "Somerset, NJ", "萨默塞特"),
+    "Saddle Brook, NJ": (40.9012, -74.0771, "Saddle Brook, NJ", "萨德尔布鲁克"),
     "Hamilton, OH": (39.3995, -84.5613, "Hamilton, OH", "汉密尔顿"),
     "Riverdale, NJ": (40.9893, -74.3140, "Riverdale, NJ", "里弗代尔"),
     "Hartford, WI": (43.3178, -88.3790, "Hartford, WI", "哈特福德"),
