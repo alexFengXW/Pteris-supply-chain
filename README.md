@@ -14,16 +14,16 @@
 | 候选供应商 | **54 家** |
 | 品类 A 精密钣金加工商 | 36 家 |
 | 品类 B BHS 安装承包商 | 18 家 |
-| 可入短名单 | **31 家** |
+| 可入短名单 | **30 家**（页面口径：非观察且已核实） |
 | 已核实 | 49 家（含观察名单 23 家） |
 | 待核实 | 5 家 |
 | 观察名单（出局但保留） | 23 家 |
-| 来源台账 | **154 条** |
+| 来源台账 | **156 条** |
 | 地图点位 | 47 个（同城合并；5 家总部未公开或仅披露州） |
 | RFQ 问询项 | 15 项（A 七问 / B 八问） |
 
-覆盖 24 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，GA / IN / UT / MI / NJ / NY 各 2 家，
-AL / NV / CO / SD / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 总部城市未公开，
+覆盖 23 个州：TN / PA / TX / OH / WI / FL / NC 各 3–5 家，NJ / GA / IN / UT / MI / NY 各 2–3 家，
+AL / NV / CO / OR / CT / MA / KS / LA / IL / MO 各 1 家；Daifuku / BEUMER / Oshkosh 总部城市未公开，
 Overkill Fab（MI）、M&G Millwrights（FL）官网仅披露州。
 
 12-18 两轮合计新增的州：**MO / NC / NJ（第二家）/ WI（第三家）/ FL（第三家）/ NY（第二家）**。
@@ -34,6 +34,15 @@ Overkill Fab（MI）、M&G Millwrights（FL）官网仅披露州。
 - 18 家安装商**没有一家公开 EMR 值、OSHA 30 持证人数、bonding capacity 或州执照编号**；点名机场的项目级证据集中度：IPC Lydon 20+ 个机场、ASI 1 个（FWA CBIS），其余均无（详见 `docs/verification-2026-12-16.md`）
 - `bhs_customers` 多数字段为「未披露」：美国中型厂不在官网点名客户，这一维度只能靠招标分包公示反查
 - 5 家总部城市未公开（Daifuku / BEUMER / Oshkosh 全未公开；Overkill Fab / M&G Millwrights 仅披露州），进 `unlocated`，不静默丢弃
+
+## 2026-12-18 订正：SD Industries 识别错误已修复
+
+内部名单里的「SD Industries」此前误匹配到南达科他 Alexandria 的养猪设备厂（sdimfg.com，料槽/饮水/产床），主体错了。
+客户给出正确官网 **sd-ind.com** 后已重写记录（SL024）：**SD Industries, LLC**，总部新泽西 Saddle Brook（250 Pehle Ave）、
+制造工厂得州 Conroe（213 Porter Road）；MBE/DBE/ACDBE/SBE、AISC Certified Building Fabricator、AWS 会员，
+持 Caltrans DBE、NYC SBS/SCA MBE、PANYNJ ACDBE/DBE/MBE/SBE、TxDOT SBE 与 TX HUB，CAGE 15HU7。
+主业是交通/公共基础设施的建筑金属、结构钢、标识与玻璃——PANYNJ 机场特许 DBE 是机场侧邻近线索，
+但暂无输送/分拣/行李直接证据，仍留观察名单（2/1）。地图点位由 Alexandria SD 改到 Saddle Brook NJ，覆盖州 24 → 23。
 
 ## 2026-12-18 第五轮：客户补全 6 家官网 → 当天入池 + 关键词库 v3.2
 
