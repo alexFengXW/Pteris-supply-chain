@@ -1258,18 +1258,18 @@
    "id": "SL024",
    "name": "SD Industries, LLC",
    "vendor_category": "fabricator",
-   "city": "Alexandria",
-   "state": "SD",
+   "city": "Saddle Brook",
+   "state": "NJ",
    "hq_country": "美国",
-   "founded_year": 2006,
-   "employees": 18,
+   "founded_year": null,
+   "employees": null,
    "facility_sqft": null,
    "revenue_range": "未披露",
-   "industries": "畜牧养殖设备（不锈钢）/ 汽车零件 / 食品加工设备",
-   "role": "不锈钢钣金与焊接加工、养殖设备整机（料槽、饮水、定位栏、产床）",
-   "summary": "南达科他 Alexandria 的不锈钢加工厂（2006 年，约 18 人），主业是养猪设备整机——料槽、饮水系统、妊娠槽、产床，客户是养殖场与经销商；同时给汽车与食品加工行业做零件。工艺以不锈钢激光/折弯/焊为主，但行业垂直度与 BHS 完全不搭，按门槛进观察名单。",
-   "certs": "未披露",
-   "bhs_customers": "未提及输送、分拣或行李；官网定位为 Hog Tested / Farmer Approved",
+   "industries": "建筑金属 / 结构钢与杂项金属 / 标识 / 玻璃；交通（含铁路）、政府、商业与公共机构项目",
+   "role": "定制建筑金属、结构钢、杂项金属、标识与玻璃的设计-制造；设计协助、工程、BIM 协调、深化图纸、制造与安装（第三方档案口径）",
+   "summary": "正确的 SD Industries, LLC：总部在新泽西 Saddle Brook（250 Pehle Ave），制造工厂在得州 Conroe（213 Porter Road），是 MBE/DBE/ACDBE/SBE 认证的建筑金属、结构钢、杂项金属、标识与玻璃定制制造商，AISC 认证 Building Fabricator、AWS 会员，持有 Caltrans DBE、NYC SBS/SCA MBE、PANYNJ ACDBE/DBE/MBE/SBE、TxDOT SBE 与 TX HUB，CAGE Code 15HU7。此前误入库的南达科他 Alexandria 养猪设备厂（sdimfg.com）不是同一家，已作废。业务是交通与公共基础设施的建筑金属（PANYNJ 机场特许 DBE 是邻近线索），但官网与公开材料没有输送、分拣或行李系统的直接证据，按门槛仍进观察名单。",
+   "certs": "AISC Member & Certified Building Fabricator；AWS Member；MBE / DBE / ACDBE / SBE 认证；DBE-Caltrans；MBE-NYC SBS；MBE-NYC SCA；ACDBE / DBE / MBE / SBE-PANYNJ；HUB-TX Comptroller；SBE-TxDOT；CAGE Code 15HU7（均官网口径）",
+   "bhs_customers": "未提及输送、分拣或行李系统；官网项目为交通/政府/商业/机构的建筑金属、标识与玻璃，PANYNJ ACDBE（机场特许企业 DBE）为机场侧邻近资质",
    "capability_json": {
     "laser_max_carbon_mm": null,
     "laser_max_ss_mm": null,
@@ -1283,25 +1283,27 @@
     "processes": {
      "laser": "未披露",
      "bending": "未披露",
-     "welding": "inhouse",
+     "welding": "未披露",
      "brushing": "未披露",
      "coating": "未披露"
     },
-    "note": "不锈钢焊接与成形为主，设备清单未公开。"
+    "note": "官网仅称 advanced manufacturing facility，设备清单未公开；第三方（Procore）称自有制造与安装、bonding $15M/项目、$30M 总额（C 级，待核）。"
    },
-   "score_vertical": 1,
+   "score_vertical": 2,
    "score_process": 1,
    "evidence_level": "已核实",
-   "todo": "① 设备清单（激光/折弯/焊接）；② 是否有非养殖行业的批量件能力与案例；③ 员工数与产值（第三方 18 人 / $11.6M，C 级）。",
+   "todo": "① Conroe 工厂设备清单（激光/折弯/焊/表面处理）；② PANYNJ ACDBE 资质对应的机场项目清单——是否做过航站楼建筑金属、登机桥/活动廊道相关金属件；③ 是否有输送机/分拣设备结构件或机架类订单；④ 确认 bonding $15M/$30M（Procore，C 级）；⑤ 员工数与产值。",
    "watchlist": 1,
-   "reject_reason": "行业垂直度不符：主业为不锈钢畜牧养殖设备整机（料槽、饮水、产床），兼做汽车与食品加工零件，官网与公开材料均无输送、分拣或行李系统证据。",
-   "revive_condition": "拿到输送/分拣/行李行业的零件供货记录，或明确承接第三方不锈钢钣金代工并有设备清单。",
-   "source_url": "https://sdimfg.com/",
+   "reject_reason": "无输送、分拣或行李系统的直接证据，主业为建筑金属/结构钢/标识/玻璃",
+   "revive_condition": "出现机场航站楼或 BHS 相关金属件（机架、护罩、滑槽、走道平台）的供货证据；或拿到输送/分拣集成商的分包合同。",
+   "source_url": "https://www.sd-ind.com/",
    "source_ids": [
-    "S238"
+    "S238",
+    "S267",
+    "S268"
    ],
    "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-18"
   },
   {
    "id": "SL025",
@@ -3567,9 +3569,9 @@
   },
   {
    "id": "S238",
-   "url": "https://sdimfg.com/",
-   "title": "SDI — Hog Tested. Farmer Approved.（首页）",
-   "publisher": "SD Industries",
+   "url": "https://www.sd-ind.com/",
+   "title": "SD Industries | Architectural metal fabrication（首页）",
+   "publisher": "SD Industries, LLC",
    "kind": "官网",
    "grade": "A",
    "category": "首页",
@@ -3580,9 +3582,9 @@
    "access_status": "ok",
    "blocked_reason": "",
    "first_seen": "2026-12-17",
-   "last_checked": "2026-12-17",
-   "last_change": "2026-12-17",
-   "note": "定位为养猪设备（料槽、饮水、妊娠槽、产床）不锈钢制造；第三方资料称 2006 年成立、约 18 人、兼做汽车与食品加工零件。"
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "正确主体：建筑金属/结构钢/杂项金属/标识/玻璃定制制造商；MBE/DBE/ACDBE/SBE、AISC Building Fabricator、AWS；此前误指 sdimfg.com（南达科他养猪设备厂），已订正。"
   },
   {
    "id": "S239",
@@ -4020,6 +4022,44 @@
    "last_checked": "2026-12-18",
    "last_change": "2026-12-18",
    "note": "名录口径列 Products and Services：Conveyor Systems / Sheet Metal Fabrication / Steel Fabrication / Lumber Handling Systems / Industrial Equipment；1984 年经营（公司 1979 年注册）。官网 reidfabricators.com 本轮抓取失败，需人工复核。"
+  },
+  {
+   "id": "S267",
+   "url": "https://www.sd-ind.com/contact",
+   "title": "Contact | SD Industries",
+   "publisher": "SD Industries, LLC",
+   "kind": "官网",
+   "grade": "A",
+   "category": "联系页",
+   "country_code": "USA",
+   "priority": 1,
+   "frequency_days": 90,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "总部 250 Pehle Ave, Ste 200, Saddle Brook, NJ 07663；制造工厂 213 Porter Road, Conroe, TX 77301。"
+  },
+  {
+   "id": "S268",
+   "url": "https://network.procore.com/us/nj/hamilton/architectural-design-and-engineering?page=71",
+   "title": "SD Industries, LLC — Procore 承包商网络档案",
+   "publisher": "Procore",
+   "kind": "第三方平台",
+   "grade": "C",
+   "category": "企业档案",
+   "country_code": "USA",
+   "priority": 3,
+   "frequency_days": 180,
+   "active": 1,
+   "access_status": "ok",
+   "blocked_reason": "",
+   "first_seen": "2026-12-18",
+   "last_checked": "2026-12-18",
+   "last_change": "2026-12-18",
+   "note": "服务范围 NY/NJ/CT/TX；trade 清单含 structural steel framing fabrication、canopies、moving ramps、railway construction；bonding $15M/项目、$30M 总额（C 级，待官网核实）。"
   }
  ]
 }
