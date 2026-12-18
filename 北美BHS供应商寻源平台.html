@@ -99,7 +99,9 @@ p { margin: 0 0 8px; }
 .dot-watch { background: var(--amber); }
 .us-map-shell { position: relative; margin-top: 6px; }
 .us-map { width: 100%; height: auto; display: block; }
-.us-map svg { width: 100%; height: auto; display: block; }
+.us-map svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; user-select: none; }
+.us-map svg.dragging { cursor: grabbing; }
+.us-map svg.dragging .pin { cursor: grabbing; }
 .us-map .state { fill: #e1edf3; stroke: #ffffff; stroke-width: .8; }
 .us-map .state.hl { fill: #b4d7e6; }
 .us-map .pin { cursor: pointer; }
@@ -115,6 +117,15 @@ p { margin: 0 0 8px; }
 .map-ctrl { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
 .map-ctrl button { width: 26px; height: 26px; border: 1px solid var(--line-strong); background: #fff; border-radius: 6px; color: var(--txt-1); font-size: 13px; line-height: 1; cursor: pointer; }
 .map-ctrl button:hover { color: var(--cyan); border-color: var(--cyan); }
+.map-hint { margin-left: auto; color: var(--txt-2); }
+.dlg-tabs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.dlg-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-1); color: var(--txt-1); font: inherit; font-size: 13px; line-height: 1.35; cursor: pointer; text-align: left; }
+.dlg-tab:hover { border-color: var(--green); color: var(--txt-0); }
+.dlg-tab.on { background: var(--green); border-color: var(--green); color: #fff; }
+.dlg-tab-name { font-weight: 600; }
+.dlg-tab-meta { font-size: 11px; color: var(--txt-2); }
+.dlg-tab.on .dlg-tab-meta { color: rgba(255, 255, 255, .84); }
+.dlg-tabs-note { align-self: center; margin-left: auto; font-size: 11.5px; color: var(--txt-2); }
 .map-foot { display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; color: var(--txt-2); padding: 4px 2px 10px; }
 
 /* ── 表格 ───────────────────────────────────────────────────────────── */
@@ -599,7 +610,8 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
   var CAT = { fabricator: "钣金加工商", installer: "安装承包商" };
   var STATE = { cat: "all", state: "all", evidence: "all", process: "all", watchOnly: false, q: "" };
   var INTEL = null, MAP = null, SRC_INDEX = {};
-  var mapView = { k: 1 };
+  var mapView = { k: 1, cx: 0.5, cy: 0.5 };
+  var mapDragMoved = false;
   var STATE_NAMES = {
     AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
     CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho",
@@ -739,6 +751,12 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
     return city + (r.state && r.state !== "未披露" ? ", " + r.state : "");
   }
   function stateName(abbr) { return STATE_NAMES[abbr] || abbr; }
+  function byId(id) {
+    for (var i = 0; i < INTEL.supplier_links.length; i++) {
+      if (INTEL.supplier_links[i].id === id) return INTEL.supplier_links[i];
+    }
+    return null;
+  }
   function byName(name) {
     for (var i = 0; i < INTEL.supplier_links.length; i++) {
       if (INTEL.supplier_links[i].name === name) return INTEL.supplier_links[i];
@@ -821,7 +839,7 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
     host.innerHTML = parts.join("");
     $$(".pin", host).forEach(function (g) {
       var p = MAP.points[+g.getAttribute("data-pin")];
-      g.addEventListener("click", function () { openPin(p); });
+      g.addEventListener("click", function () { if (mapDragMoved) return; openPin(p); });
       g.addEventListener("keydown", function (e) { if (e.key === "Enter") openPin(p); });
       g.addEventListener("mouseenter", function () {
         keptNames(p).forEach(function (nm) {
@@ -841,30 +859,85 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
       var hiddenPins = (MAP.points || []).length - shown;
       foot.innerHTML = "<span>点位 " + shown + " 个 · 同城合并 · 美国 48 州 Albers 等积投影</span>" +
         "<span>" + (un ? "未定位 " + un + " 家（总部地址未公开）" : "全部记录已定位") +
-        (hiddenPins > 0 ? " · 已从清单删除 " + DELETED.length + " 家，数据点已同步移除" : "") + "</span>";
+        (hiddenPins > 0 ? " · 已从清单删除 " + DELETED.length + " 家，数据点已同步移除" : "") + "</span>" +
+        '<span class="map-hint">拖动平移 · 滚轮缩放 · 点击点位看详情</span>';
     }
+    applyMapView();
   }
   function openPin(p) {
     var names = keptNames(p);
     if (!names.length) return;
-    openDialog(byName(names[0]));
+    var group = names.map(byName).filter(Boolean);
+    openDialog(group[0], group.length > 1 ? { group: group } : null);
+  }
+  function mapBase() {
+    return (MAP && MAP.viewBox ? MAP.viewBox : "0 0 1000 626").split(/\s+/).map(Number);
+  }
+  function applyMapView() {
+    var svg = $("#supplier-us-map svg");
+    if (!svg) return;
+    var b = mapBase(), w = b[2], h = b[3];
+    var nw = w / mapView.k, nh = h / mapView.k;
+    var cx = b[0] + mapView.cx * w, cy = b[1] + mapView.cy * h;
+    var nx = Math.min(Math.max(cx - nw / 2, b[0]), b[0] + w - nw);
+    var ny = Math.min(Math.max(cy - nh / 2, b[1]), b[1] + h - nh);
+    mapView.cx = (nx + nw / 2 - b[0]) / w;
+    mapView.cy = (ny + nh / 2 - b[1]) / h;
+    svg.setAttribute("viewBox", [nx, ny, nw, nh].map(function (v) { return v.toFixed(1); }).join(" "));
   }
   function bindMapControls() {
     var ctrl = $("#us-map-ctrl");
-    if (!ctrl) return;
-    ctrl.addEventListener("click", function (e) {
-      var act = e.target.getAttribute("data-map-act");
-      if (!act) return;
-      if (act === "in") mapView.k = Math.min(4, mapView.k * 1.3);
-      if (act === "out") mapView.k = Math.max(1, mapView.k / 1.3);
-      if (act === "reset") mapView.k = 1;
-      var svg = $("#supplier-us-map svg");
-      if (!svg) return;
-      var base = (MAP.viewBox || "0 0 1000 626").split(/\s+/).map(Number);
-      var w = base[2], h = base[3], nw = w / mapView.k, nh = h / mapView.k;
-      var nx = base[0] + (w - nw) / 2, ny = base[1] + (h - nh) / 2;
-      svg.setAttribute("viewBox", [nx, ny, nw, nh].map(function (v) { return v.toFixed(1); }).join(" "));
+    if (ctrl && !ctrl.getAttribute("data-bound")) {
+      ctrl.setAttribute("data-bound", "1");
+      ctrl.addEventListener("click", function (e) {
+        var act = e.target.getAttribute && e.target.getAttribute("data-map-act");
+        if (!act) return;
+        if (act === "in") mapView.k = Math.min(6, mapView.k * 1.3);
+        if (act === "out") mapView.k = Math.max(1, mapView.k / 1.3);
+        if (act === "reset") { mapView.k = 1; mapView.cx = 0.5; mapView.cy = 0.5; }
+        applyMapView();
+      });
+    }
+    var host = $("#supplier-us-map");
+    var svg = host && host.querySelector("svg");
+    if (!svg || svg.getAttribute("data-bound")) return;
+    svg.setAttribute("data-bound", "1");
+    var drag = null;
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var vb = (svg.getAttribute("viewBox") || "0 0 1000 626").split(/\s+/).map(Number);
+      drag = { x: e.clientX, y: e.clientY, vb: vb, moved: 0 };
+      mapDragMoved = false;
+      svg.classList.add("dragging");
+      if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (err) { /* noop */ } }
     });
+    svg.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var b = mapBase(), scale = drag.vb[2] / (svg.clientWidth || 1);
+      var dx = (e.clientX - drag.x) * scale, dy = (e.clientY - drag.y) * scale;
+      var moved = Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+      if (moved > drag.moved) drag.moved = moved;
+      var nx = Math.min(Math.max(drag.vb[0] - dx, b[0]), b[0] + b[2] - drag.vb[2]);
+      var ny = Math.min(Math.max(drag.vb[1] - dy, b[1]), b[1] + b[3] - drag.vb[3]);
+      mapView.cx = (nx + drag.vb[2] / 2 - b[0]) / b[2];
+      mapView.cy = (ny + drag.vb[3] / 2 - b[1]) / b[3];
+      svg.setAttribute("viewBox", [nx, ny, drag.vb[2], drag.vb[3]].map(function (v) { return v.toFixed(1); }).join(" "));
+      if (drag.moved > 4 && e.cancelable) e.preventDefault();
+    });
+    function endDrag() {
+      if (!drag) return;
+      if (drag.moved > 4) mapDragMoved = true;
+      drag = null;
+      svg.classList.remove("dragging");
+    }
+    svg.addEventListener("pointerup", endDrag);
+    svg.addEventListener("pointercancel", endDrag);
+    svg.addEventListener("wheel", function (e) {
+      if (!e.deltaY) return;
+      e.preventDefault();
+      mapView.k = Math.min(6, Math.max(1, mapView.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+      applyMapView();
+    }, { passive: false });
   }
 
   /* ── 筛选与表格 ───────────────────────────────────────────────────── */
@@ -1029,12 +1102,23 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
         (p.amount && p.amount !== "未披露" ? " · " + esc(p.amount) : "") + "</span></li>";
     }).join("") + "</ul>";
   }
-  function openDialog(r) {
+  function openDialog(r, ctx) {
     if (!r) return;
     var c = cap(r);
     $("#detail-kind").textContent = (CAT[r.vendor_category] || "") + " · " + r.id;
     var srcs = (r.source_ids || []).map(srcById).filter(Boolean);
     var html = [];
+    var group = ctx && ctx.group ? ctx.group : null;
+    if (group && group.length > 1) {
+      html.push('<div class="dlg-tabs" role="tablist" aria-label="同城供应商">' + group.map(function (g) {
+        var on = g.id === r.id;
+        return '<button type="button" role="tab" class="dlg-tab' + (on ? " on" : "") + '" data-id="' + esc(g.id) +
+          '" aria-selected="' + (on ? "true" : "false") + '"><span class="dlg-tab-name">' + esc(g.name) + "</span>" +
+          '<span class="dlg-tab-meta">' + esc(CAT[g.vendor_category] || "") +
+          (g.state && g.state !== "未披露" ? " · " + esc(g.state) : "") +
+          (g.watchlist ? " · 观察" : "") + "</span></button>";
+      }).join("") + '<span class="dlg-tabs-note">同一城市 ' + group.length + ' 家</span></div>');
+    }
     html.push('<div class="dlg-title"><h3>' + esc(r.name) + "</h3>" + catBadge(r.vendor_category) + evidenceBadge(r) + "</div>");
     html.push('<div class="dlg-meta"><span>总部：' + esc(loc(r)) + "</span>" +
       (r.address ? '<span>地址：' + esc(r.address) + "</span>" : "") + "<span>成立：" + num(r.founded_year) +
@@ -1066,10 +1150,20 @@ table.sc-table td.c-op { width: 32px; text-align: center; padding-left: 0; paddi
           (s.access_status !== "ok" ? " · " + esc(s.access_status) : "") + "</span>" +
           (s.note && s.note !== "未披露" ? '<br><span class="src-meta">' + esc(s.note) + "</span>" : "") + "</li>";
       }).join("") + "</ul></div>");
-    $("#dialog-body").innerHTML = html.join("");
+    var body = $("#dialog-body");
+    body.innerHTML = html.join("");
+    if (group && group.length > 1) {
+      $$(".dlg-tab", body).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var rec = byId(b.getAttribute("data-id"));
+          if (rec && rec.id !== r.id) openDialog(rec, ctx);
+        });
+      });
+    }
+    body.scrollTop = 0;
     bindFollow(r.id);
     var dlg = $("#detail-dialog");
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else if (!dlg.hasAttribute("open")) dlg.setAttribute("open", "");
   }
 
   /* ── 跟进台账 ─────────────────────────────────────────────────────── */
