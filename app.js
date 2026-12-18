@@ -446,7 +446,8 @@
     var srcs = (r.source_ids || []).map(srcById).filter(Boolean);
     var html = [];
     html.push('<div class="dlg-title"><h3>' + esc(r.name) + "</h3>" + catBadge(r.vendor_category) + evidenceBadge(r) + "</div>");
-    html.push('<div class="dlg-meta"><span>总部：' + esc(loc(r)) + "</span><span>成立：" + num(r.founded_year) +
+    html.push('<div class="dlg-meta"><span>总部：' + esc(loc(r)) + "</span>" +
+      (r.address ? '<span>地址：' + esc(r.address) + "</span>" : "") + "<span>成立：" + num(r.founded_year) +
       "</span><span>员工：" + num(r.employees) + "</span><span>厂房：" +
       (r.facility_sqft ? Number(r.facility_sqft).toLocaleString() + " sq ft" : "未披露") + "</span></div>");
     var lab = r.vendor_category === "installer"
